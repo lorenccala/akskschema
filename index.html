@@ -107,7 +107,7 @@ header p b{color:var(--ink)}
 .ctl button:hover,.pctl button:hover{color:var(--ink)}
 .ctl button[aria-pressed=true],.pctl button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .ctl .sp{flex:1}
-.pctl{display:none;position:absolute;top:12px;right:12px;z-index:4;align-items:center}
+.pctl{display:none;position:absolute;top:12px;right:12px;z-index:6;align-items:center;--ink:#e6edf3;--mute:#8d99a6;--line:#1e2833;--bg:#0a0e13}
 .pctl small{color:var(--mute);font-size:12.5px;padding:0 10px}
 #mini{position:absolute;right:12px;top:12px;width:220px;height:118px;background:rgba(10,14,19,.88);border:1px solid var(--line);border-radius:10px;z-index:3;cursor:pointer}
 #mini .mz{fill:none;stroke:#2a3746;stroke-width:8}
@@ -143,6 +143,8 @@ body.pres .clock{font-size:clamp(40px,5vw,60px);color:#d46b00}
 body.pres .steps b{font-size:clamp(22px,2.4vw,30px)}
 body.pres .steps p{font-size:clamp(16px,1.5vw,20px);opacity:.85}
 body.pres #pbv{padding-top:64px}
+body.pres .skf,body.pres .skp{max-height:100svh;height:100svh;padding-top:66px}
+body.pres #skv{min-height:100svh}
 /* drawer */
 #drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 40px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .3s;z-index:40;overflow:auto;padding:22px 24px 40px}
 #drawer.open{transform:none}
@@ -355,6 +357,10 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 
 <main class="wrap">
   <div class="stage" id="stage">
+<div class="pctl" id="pctl" role="group" aria-label="Kontrollet e prezantimit">
+          <button data-pm="net">Struktura</button><button data-pm="inc">Incidenti</button><button data-pm="cri">Kriza</button><button data-pm="sk">Skema</button><button data-pm="pb">Playbooks</button>
+          <small>← → hapat · Hapësira luaj/ndal · 1–5 pamjet</small><button data-pres="0">Dil (Esc)</button>
+        </div>
     <div class="console" id="console">
       <div class="vp" id="vp">
         <svg id="map" role="img" aria-label="Harta e strukturës së AKSK dhe e rrjetit të CSIRT-eve" preserveAspectRatio="xMidYMid meet"></svg>
@@ -363,10 +369,7 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
           <div class="grp"><button data-z="out" aria-label="Zvogëlo">−</button><button data-z="in" aria-label="Zmadho">+</button><button data-z="fit" aria-label="Përshtat në ekran">⤢</button></div>
           <div class="grp lvg"><button data-lvt="1">Lista</button></div>
         </div>
-        <div class="pctl" id="pctl" role="group" aria-label="Kontrollet e prezantimit">
-          <button data-pm="net">Struktura</button><button data-pm="inc">Incidenti</button><button data-pm="cri">Kriza</button><button data-pm="sk">Skema</button><button data-pm="pb">Playbooks</button>
-          <small>← → hapat · Hapësira luaj/ndal · 1–5 pamjet</small><button data-pres="0">Dil (Esc)</button>
-        </div>
+
         <svg id="mini" viewBox="0 0 2440 1300" aria-label="Harta e vogël: klikoni për të lëvizur"></svg>
       </div>
       <div class="legend" id="legend">
