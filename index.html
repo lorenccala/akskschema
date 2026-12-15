@@ -66,6 +66,9 @@ header p b{color:var(--ink)}
 #map.lo .ov{display:inline}
 #map.lo .dt{display:none}
 #map .ovd{font:700 28px 'Saira Semi Condensed',sans-serif}
+#map .ovp{display:none;font:700 27px 'Saira Semi Condensed',sans-serif;paint-order:stroke;stroke:var(--card);stroke-width:6px}
+#map .ovp.o{fill:var(--orgt)}#map .ovp.b{fill:var(--blut)}#map .ovp.r{fill:var(--red)}
+@media(max-width:600px){#map.lo .ovp{display:inline}#map.lo .ovd{display:none}}
 #map .ovs{font:600 22px 'Saira Semi Condensed',sans-serif}
 #map .ovh{font:700 25px 'Saira Semi Condensed',sans-serif;letter-spacing:.03em}
 #map .ov.o{fill:var(--orgt)}#map .ov.b{fill:var(--blut)}#map .ov.k{fill:var(--ink)}#map .ov.r{fill:var(--red)}#map .ov.g{fill:var(--mute)}
@@ -112,7 +115,9 @@ header p b{color:var(--ink)}
 #mini{position:absolute;right:12px;top:12px;width:220px;height:118px;background:rgba(10,14,19,.88);border:1px solid var(--line);border-radius:10px;z-index:3;cursor:pointer}
 #mini .mz{fill:none;stroke:#2a3746;stroke-width:8}
 #mini #mvr{fill:rgba(78,168,255,.12);stroke:var(--blu);stroke-width:14}
-.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:11px 18px;border-top:1px solid var(--line);font-size:13.5px}
+.lgd{border-top:1px solid var(--line)}
+.lgd summary{padding:10px 18px;font-size:13.5px;font-weight:600;color:var(--mute);cursor:pointer;min-height:40px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0 18px 12px;font-size:13.5px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{display:inline-block;flex:none}
 .steps{position:sticky;bottom:0;z-index:15;display:none;margin-top:12px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 18px;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
@@ -130,7 +135,7 @@ header p b{color:var(--ink)}
 .steps nav button.pl{width:auto;padding:0 16px;background:var(--bg);color:var(--ink)}
 /* presentation mode */
 body.pres{overflow:hidden}
-body.pres header,body.pres .bar,body.pres main>section,body.pres .legend,body.pres .ctl .pre,body.pres .lvg{display:none}
+body.pres header,body.pres .bar,body.pres main>section,body.pres #legend,body.pres .ctl .pre,body.pres .lvg{display:none}
 body.pres .stage{position:fixed;inset:0;margin:0;border:0;border-radius:0;z-index:30;overflow:auto}
 body.pres .vp{height:100svh}
 body.pres .pctl{display:flex}
@@ -264,6 +269,7 @@ table.mx{border-collapse:separate;border-spacing:3px;min-width:980px}
 .mx td{border:0;padding:0}
 .mx td button{width:100%;min-width:56px;height:40px;border:0;border-radius:7px;font:700 15px 'Saira Semi Condensed',sans-serif;font-variant-numeric:tabular-nums}
 .mx td button:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.mx tbody th,.mx thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:-8px 0 0 var(--card),4px 0 0 var(--card)}
 .mx td.tot{font:700 16px 'Saira Semi Condensed',sans-serif;text-align:right;padding:0 6px;vertical-align:middle}
 .hits{list-style:none;margin:0;padding:0}
 .hits li{border-bottom:1px solid var(--line)}
@@ -328,8 +334,38 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 @media(max-width:900px){#skv:not([hidden]){grid-template-columns:minmax(0,1fr)}.skf{max-height:none;border-right:0;border-bottom:1px solid var(--line)}.skp{max-height:none}}
 @media(max-width:1180px){.lanes{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){.pbbody{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:700px){#mini{display:none}.ctl .pre{display:none}.vp{height:70svh}}
-@media(max-width:600px){.bar{position:static}.steps{grid-template-columns:minmax(0,1fr);gap:10px}.chips{flex-basis:100%}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-size:13px;color:var(--mute)}td.n{white-space:normal}}
+/* skema as a list of steps */
+.skvt{margin:0 0 12px}
+.skg{font-size:16px;color:var(--mute);margin:18px 0 8px}
+.ski{border:1px solid var(--line);border-radius:12px;margin-bottom:6px;background:rgba(255,255,255,.025)}
+.ski summary{display:flex;gap:11px;align-items:center;padding:12px 14px;min-height:48px;cursor:pointer;font-weight:600;font-size:15px}
+.ski[open] summary{border-bottom:1px solid var(--line)}
+.skb{padding:12px 14px 14px}
+.skb p{margin:0;font-size:14.5px}
+.skb h4{font-size:13.5px;margin:12px 0 6px}
+.skb .tagl{display:flex;flex-wrap:wrap;gap:6px}
+.skb .tagl span{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
+.skm{width:12px;height:12px;border-radius:3px;flex:none}
+.sk-h,.sk-d{background:#ffb000}.sk-d{transform:rotate(45deg);border-radius:2px}
+.sk-g{background:#3fcf86}.sk-c{background:#ffcf70}.sk-p,.sk-l{background:#ff8fa3}.sk-m{background:#ff3ea5}.sk-s{background:#8d99a6}
+.sk-e{background:#d92b35;border-radius:50%}.sk-py{background:#f5d90a}.sk-po{background:#ff8a00}.sk-pr{background:#e8262f}.sk-pk{background:#05070a;box-shadow:0 0 0 1px #e6edf3}
+#skv.lst .skp #skd{display:none}
+#skv.lst .kat{margin-top:0;padding-top:0;border-top:0}
+@media(max-width:700px){#mini{display:none}.vp{height:70svh}.lg2{display:none}
+ .pctl{left:8px;right:8px;top:8px;flex-wrap:wrap;justify-content:center}.pctl small{display:none}.pctl button{min-height:34px;padding:0 8px;font-size:12.5px}
+ body.pres #pbv,body.pres .skf,body.pres .skp{padding-top:96px}
+ .mx tbody th{white-space:normal;min-width:118px;max-width:132px;font-size:12.5px;line-height:1.25}}
+@media(max-width:600px){.ctl{gap:4px;left:8px;right:8px;top:8px}.ctl [data-z=fit]{display:none}.ctl button{padding:0 8px;min-width:34px;min-height:36px;font-size:13px}
+ header{padding-block:12px 8px}header p{font-size:14.5px}
+ .kpi{flex-wrap:nowrap;overflow-x:auto;gap:4px 18px;padding-bottom:4px;width:100%}.kpi div{flex:none;display:block}.kpi b{font-size:22px}.kpi span{display:block;max-width:9em}
+ .seg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:1 1 100%}.seg button{padding:8px 2px;font-size:13px;min-height:40px}
+ .search{order:1;flex:1 1 0;max-width:none}.presb{order:2;padding:0 13px}.presb .ptx{display:none}.chips{order:3}
+ .steps{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c n" "t t";gap:6px 10px;padding:10px 12px;border-radius:14px}
+ .clock{grid-area:c;font-size:20px;min-width:0}.steps>div:nth-child(2){grid-area:t}.steps nav{grid-area:n}
+ .steps b{font-size:15px}.steps p{font-size:13.5px}.steps .lw{margin-top:6px}.steps .lw span{font-size:11.5px;padding:1px 7px}.pips{display:none}
+ .steps nav button{width:40px;height:40px}.steps nav button.pl{padding:0 12px}.chs{margin-top:8px}.chs button{padding:7px 11px;font-size:13.5px;min-height:36px}
+ .bar{position:static}.chips{flex-basis:100%}
+ body.pres .steps{left:8px;right:8px;bottom:8px;padding:12px 14px}body.pres .clock{font-size:24px}body.pres .steps b{font-size:17px}body.pres .steps p{font-size:14px}body.pres .chs button{font-size:14px;padding:8px 12px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-size:13px;color:var(--mute)}td.n{white-space:normal}}
 @media(prefers-reduced-motion:reduce){.blink{animation:none}#drawer{transition:none}.gridbg{animation:none}}
 </style>
 </head>
@@ -352,7 +388,7 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
   </div>
   <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="Kërko: neni 16, OSINT, VKM 531…" aria-label="Kërko në hartë"><small id="qn"></small></label>
   <div class="chips" id="chips"></div>
-  <button class="presb" id="presb" title="Prezantim në ekran të plotë (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Prezantim</button>
+  <button class="presb" id="presb" title="Prezantim në ekran të plotë (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="ptx">Prezantim</span></button>
 </div></div>
 
 <main class="wrap">
@@ -365,14 +401,15 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
       <div class="vp" id="vp">
         <svg id="map" role="img" aria-label="Harta e strukturës së AKSK dhe e rrjetit të CSIRT-eve" preserveAspectRatio="xMidYMid meet"></svg>
         <div class="ctl" id="ctl">
-          <div class="grp pre" role="group" aria-label="Pamja e kamerës"><button data-cam="all" aria-pressed="true">Gjithçka</button><button data-cam="aksk" aria-pressed="false">AKSK</button><button data-cam="net" aria-pressed="false">Rrjeti CSIRT</button></div>
+          <div class="grp pre" role="group" aria-label="Pamja e kamerës"><button data-cam="all" aria-pressed="true">Gjithçka</button><button data-cam="aksk" aria-pressed="false">AKSK</button><button data-cam="net" aria-pressed="false">Rrjeti<span class="lg2"> CSIRT</span></button></div>
           <div class="grp"><button data-z="out" aria-label="Zvogëlo">−</button><button data-z="in" aria-label="Zmadho">+</button><button data-z="fit" aria-label="Përshtat në ekran">⤢</button></div>
           <div class="grp lvg"><button data-lvt="1">Lista</button></div>
         </div>
 
         <svg id="mini" viewBox="0 0 2440 1300" aria-label="Harta e vogël: klikoni për të lëvizur"></svg>
       </div>
-      <div class="legend" id="legend">
+      <details class="lgd" id="legend" open><summary>Legjenda</summary>
+      <div class="legend">
         <span><i style="width:26px;height:4px;background:var(--org);border-radius:2px"></i>Qeverisja dhe mbështetja</span>
         <span><i style="width:26px;height:4px;background:var(--blu);border-radius:2px"></i>Operacionet dhe CSIRT-et sektoriale</span>
         <span><i style="width:26px;border-top:3px dotted var(--red)"></i>E kuqe: CSIRT-i Kombëtar dhe raportimi drejt tij</span>
@@ -380,6 +417,7 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
         <span><i style="width:10px;height:10px;background:var(--grey)"></i>Operator IKI (CSIRT) · <i style="width:9px;height:9px;border-radius:50%;background:var(--grey)"></i> IRI (person)</span>
         <span><svg width="22" height="22" viewBox="0 0 22 22"><circle cx="11" cy="11" r="8" fill="none" stroke="#223040" stroke-width="3"/><path d="M11 3a8 8 0 0 1 7.6 10.5" fill="none" stroke="#4ea8ff" stroke-width="3" stroke-linecap="round"/></svg>Harku = pesha e stafit (35 = plot) · numri = punonjës</span>
       </div>
+      </details>
     </div>
     <div id="skv" class="console" hidden></div>
     <div id="lv" hidden></div>
@@ -655,7 +693,7 @@ function draw(){
  DIRS.forEach(d=>{const L=d.s==='L',col=hc(d.s),arc=d.id==='soc'?'var(--red)':col,tx=L?d.x-d.r-12:d.x+d.r+14,an=L?'end':null;
   d.t.forEach((ln,j)=>{s+=txt(tx,d.y-8*(d.t.length-1)+j*17+5,ln,'ttl dt '+(L?'o':'b'),an,d.id)});
   s+=txt(tx,d.y+8*(d.t.length-1)+28,d.staff+' punonjës · '+d.u.length+' sektorë','sub dt',an,d.id);
-  s+=txt(tx,d.y+10,OVN[d.id],'ovd ov '+(d.id==='soc'?'r':L?'o':'b'),an,d.id);
+  s+=txt(tx,d.y+10,OVN[d.id],'ovd ov '+(d.id==='soc'?'r':L?'o':'b'),an,d.id)+txt(d.x,d.y-d.r-14,OVN[d.id],'ovp '+(d.id==='soc'?'r':L?'o':'b'),'middle',d.id);
   s+='<path class="lst'+(d.id==='ks'?'':' dt')+'" data-n="'+d.id+'" stroke="'+col+'" d="M'+d.x+' '+(d.y+d.r)+' V'+(d.id==='ks'?d.end:d.end+4)+'"/>';
   d.u.forEach((u,j)=>{const y=d.y+d.f+j*24;s+='<g class="it dt" data-n="'+d.id+'" data-open="'+d.id+'"><circle cx="'+d.x+'" cy="'+y+'" r="4.2" fill="'+col+'" stroke="var(--card)" stroke-width="2"/>'+
    txt(L?d.x-14:d.x+14,y+5,u[0],'',L?'end':null)+txt(L?d.x+14:d.x-14,y+5,u[1],'cnt',L?null:'end')+'</g>'});
@@ -712,7 +750,9 @@ function boxTo(b,maxS,ms){if(!b)return;const[W,H0]=VS(),pad=64;const st=$('steps
 function boxOf(keys){let b=null;(keys||[]).forEach(k=>{const r=BOX(k);if(!r)return;b=b?[Math.min(b[0],r[0]),Math.min(b[1],r[1]),Math.max(b[2],r[2]),Math.max(b[3],r[3])]:r.slice()});return b}
 function zoomBy(k){go({x:cam.x,y:cam.y,s:cam.s*k},260)}
 function setCamBtn(v){document.querySelectorAll('[data-cam]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cam===v)))}
-const CAMBOX={aksk:[0,20,1460,1290],net:[1480,226,2420,1292]};
+const CAMBOX={aksk:[0,20,1460,1290],net:[1480,226,2420,1292]},CAMP={aksk:[250,20,1150,1290],net:[1480,226,1960,1292]};
+const phoneVP=()=>vp.clientWidth<600;
+function home(ms){const w=vp.clientWidth;if(w<600){boxTo(CAMP.aksk,1.2,ms);setCamBtn('aksk')}else if(w<1000){boxTo(CAMBOX.aksk,1.2,ms);setCamBtn('aksk')}else fit(ms)}
 function sw(cx,cy){const r=vp.getBoundingClientRect(),[W,H]=VS();return{x:cam.x+(cx-r.left-W/2)/cam.s,y:cam.y+(cy-r.top-H/2)/cam.s}}
 vp.addEventListener('wheel',e=>{e.preventDefault();flight=null;const p=sw(e.clientX,e.clientY),r=vp.getBoundingClientRect(),[W,H]=VS();cam.s*=Math.exp(-e.deltaY*(e.ctrlKey?.01:.0016));clampCam();cam.x=p.x-(e.clientX-r.left-W/2)/cam.s;cam.y=p.y-(e.clientY-r.top-H/2)/cam.s;cam.fit=false;setCamBtn('');apply()},{passive:false});
 const pts=new Map();let g0=null,moved=false;
@@ -729,7 +769,7 @@ mini.addEventListener('pointerdown',e=>{mdown=true;try{mini.setPointerCapture(e.
 mini.addEventListener('pointermove',e=>{if(mdown)miniGo(e,0)});
 mini.addEventListener('pointerup',()=>{mdown=false});
 $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
- if(d.cam){if(d.cam==='all')fit(800);else{boxTo(CAMBOX[d.cam],1.2,800);setCamBtn(d.cam)}}
+ if(d.cam){if(d.cam==='all')fit(800);else{boxTo((phoneVP()?CAMP:CAMBOX)[d.cam],1.2,800);setCamBtn(d.cam)}}
  else if(d.z){d.z==='fit'?fit(600):zoomBy(d.z==='in'?1.35:1/1.35)}
  else if(d.lvt)setLV(true)});
 new ResizeObserver(()=>{if(cam.fit)fit(0);else apply()}).observe(vp);
@@ -819,12 +859,12 @@ function setLV(v){lv=v;showStep(true)}
 function showStep(changed){document.querySelectorAll('.blink').forEach(e=>e.classList.remove('blink'));
  document.querySelectorAll('[data-mode],[data-pm]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode||b.dataset.pm)===mode)));
  pulses.splice(0).forEach(q=>{q.p.remove();q.g.remove()});
- const isPB=mode==='pb',isSK=mode==='sk',showLV=lv&&!isPB&&!isSK&&!isPres();
+ const isPB=mode==='pb',isSK=mode==='sk',showLV=lv&&mode==='net'&&!isPres();
  $('console').hidden=isPB||isSK||showLV;$('lv').hidden=!showLV;$('pbv').hidden=!isPB;$('skv').hidden=!isSK;
  if(showLV&&!$('lv').innerHTML)renderLV();
  if(isPB){$('steps').classList.remove('on');renderPB();return}
  if(isSK){$('steps').classList.remove('on');renderSK();return}
- if(mode==='net'){$('steps').classList.remove('on');search($('q').value);if(changed&&!showLV)fit(900);return}
+ if(mode==='net'){$('steps').classList.remove('on');search($('q').value);if(changed&&!showLV)home(900);return}
  const s=curStep(),n=mode==='inc'?incPath.length:step+1;$('steps').classList.add('on');$('clock').textContent=s.c;$('st').textContent=n+'. '+s.t;$('sd').textContent=s.d;
  $('sl').innerHTML=s.law.map(x=>'<span>'+esc(x)+'</span>').join('');
  $('pips').innerHTML=mode==='inc'?incPath.map(()=>'<i class="on"></i>').join(''):STEPS.cri.map((x,i)=>'<i class="'+(i<=step?'on':'')+'"></i>').join('');
@@ -1000,7 +1040,8 @@ const PCOL={y:'#f5d90a',o:'#ff8a00',r:'#ff3b3b'},LVL={y:'minimal',o:'mesatar',r:
 const SCOPE={c:'Shërbime kritike',i:'Shërbime të rëndësishme',t:'Shërbime të tjera'};
 const TFX={y:'Të paktën 2 ekspertë në gatishmëri; koordinim me Policinë dhe ligjzbatuesit.',o:'Të paktën 4 ekspertë: rikuperim i sistemit, siguri rrjeti, mbrojtje e të dhënave; koordinim me Policinë.',r:'Të paktën 6 ekspertë: monitorim e reagim, mbrojtje e menaxhim, simulime, hetim, plus përfaqësues të infrastrukturës; Policia, partnerët dhe, me propozim të Drejtorit, CERT-i.'};
 const PBT=['Përmbajtja abuzive','Kod keqdashës','Mbledhja e informacionit','Përpjekjet për ndërhyrje','Ndërhyrjet','Sulmet vëllimore','Siguria e përmbajtjes së informacionit','Mashtrimi','Dobësitë','Kriptominimi','Rrjedhja e të dhënave','Të tjera'];
-let skSel='r0',kc=1,ksi=6,kscope='c';
+let skSel='r0',kc=1,ksi=6,kscope='c',skView=innerWidth<900?'list':'dia';
+const SKG=[['Hyrja e njoftimeve',['r0','s1','s2','s3','s4','s5']],['Rruga nga infrastruktura',['q1','a1','d1']],['Alarmi',['d2']],['Rruga kryesore',['r1','g1','d3','tf','crime','police','an','cat','inc']],['Nën kontroll apo jashtë?',['d4','d5']],['Kriza',['crisis','ccp','sup']],['Protokollet',['kp','py','po','pr','pk']],['Trajtimi dhe mbyllja',['ctrl','rec','close','inv','rev','ll']]];
 const nodeName=id=>D[id]?D[id].full:TOP[id]?TOP[id].t:id==='rep'?'Linja e raportimit te CSIRT-i Kombëtar':id==='busA'?'CSIRT-et sektoriale në AKSK':id==='busB'?'CSIRT-et sektoriale pranë institucioneve të linjës':/^[ab]\d/.test(id)?(id[0]==='a'?SA:SB)[+id.slice(1)].n:id;
 function fcNode(n){const on=n.id===skSel?' on':'';let sh,cx,cy;
  if(n.k==='d'){cx=n.cx;cy=n.cy;sh='<polygon points="'+cx+','+(cy-n.hh)+' '+(cx+n.hw)+','+cy+' '+cx+','+(cy+n.hh)+' '+(cx-n.hw)+','+cy+'"/>'}
@@ -1010,7 +1051,7 @@ function fcNode(n){const on=n.id===skSel?' on':'';let sh,cx,cy;
 function fcSVG(){let s='<svg viewBox="0 0 1000 1630" role="group" aria-label="Skema e menaxhimit të incidentit kibernetik"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f7f91"/></marker></defs>';
  FE.forEach(e=>{s+='<path class="fe" d="'+rp(e.p,10)+'"'+(e.na?'':' marker-end="url(#fa)"')+(e.both?' marker-start="url(#fa)"':'')+'/>';if(e.l)s+='<text class="fel" x="'+e.l[1]+'" y="'+e.l[2]+'">'+esc(e.l[0])+'</text>'});
  FC.forEach(n=>{s+=fcNode(n)});return s+'</svg>'}
-function skDetail(id){const n=FCI[id];return '<div class="kind">Hapi në skemë</div><h3>'+esc(n.l.join(' '))+'</h3><p>'+esc(n.d)+'</p><h4>Baza</h4><div class="tagl">'+n.b.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+
+function skDetail(id,inl){const n=FCI[id];return (inl?'':'<div class="kind">Hapi në skemë</div><h3>'+esc(n.l.join(' '))+'</h3>')+'<p>'+esc(n.d)+'</p><h4>Baza</h4><div class="tagl">'+n.b.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+
  (n.who&&n.who.length?'<h4>Kush vepron</h4><div class="tagl">'+n.who.map(w=>'<span>'+esc(nodeName(w))+'</span>').join('')+'</div><button class="btn2" data-see="'+id+'">Shiko në hartë</button>':'')}
 function katHTML(){const c=CAT[kc];if(ksi>=c.s.length)ksi=0;const sb=c.s[ksi],keys=Object.keys(sb.k);if(!keys.includes(kscope))kscope=keys[0];const col=sb.k[kscope],sig=kc<11&&col!=='y';
  return '<label for="kc">Kategoria (neni 6)</label><select id="kc">'+CAT.map((x,i)=>'<option value="'+i+'"'+(i===kc?' selected':'')+'>'+(i+1)+'. '+esc(x.t)+'</option>').join('')+'</select>'+
@@ -1018,11 +1059,13 @@ function katHTML(){const c=CAT[kc];if(ksi>=c.s.length)ksi=0;const sb=c.s[ksi],ke
  (keys[0]!=='a'?'<div class="scope" role="group" aria-label="Shërbimet e prekura">'+keys.map(k=>'<button data-scope="'+k+'" aria-pressed="'+(k===kscope)+'">'+SCOPE[k]+'</button>').join('')+'</div>':'')+
  '<div class="kres" style="--pc:'+PCOL[col]+'"><div class="kband"><b>Ndikim '+LVL[col]+'</b><span>Protokolli '+PNM[col]+'</span></div><dl><dt>Task Force</dt><dd>'+TFX[col]+'</dd><dt>Raportimi</dt><dd>4 orë te CSIRT-i Kombëtar dhe sektorial'+(sig?'; incident i rëndësishëm: përditësim brenda 72 orëve':'; pa raport 72-orësh')+'; raport përfundimtar brenda 1 muaji.</dd><dt>Playbook</dt><dd>'+(kc<11?(kc+1)+'. '+PBT[kc]:'12. Të tjera (Urdhri 458 nuk ka playbook të veçantë për ambientin e testimit)')+'</dd></dl><button class="btn2" data-openpb="'+Math.min(kc+1,12)+'">Hap playbook-un</button></div>'+
  '<p class="knote">Ngjyra sipas tabelës 2 të Urdhrit 299; protokolli sipas ngjyrave të Aneksit 1 të Urdhrit 458. Incident i rëndësishëm: kategoritë 1–11 me ndikim të lartë ose mesatar (neni 8.2).</p>'}
-function renderSK(){const V=$('skv');
- V.innerHTML='<div class="skf"><div class="skh"><h2>Skema e menaxhimit të incidentit</h2><p>Urdhri 458, Aneksi 1. Klikoni çdo hap për të parë kush vepron, bazën ligjore dhe vendin në hartë.</p></div>'+fcSVG()+'</div><div class="skp"><div id="skd">'+skDetail(skSel)+'</div><div class="kat"><h3>Kategorizuesi i incidentit</h3><p class="knote">Urdhri 299: kategoria, nënkategoria dhe shërbimi i prekur japin ndikimin, protokollin dhe Task Force-in.</p><div id="katb">'+katHTML()+'</div></div></div>'}
-function skSelect(id){skSel=id;$('skv').querySelectorAll('.fn').forEach(g=>g.classList.toggle('on',g.dataset.fc===id));$('skd').innerHTML=skDetail(id)}
-$('skv').addEventListener('click',e=>{const t=e.target.closest('[data-fc],[data-see],[data-scope],[data-openpb]');if(!t)return;const d=t.dataset;
- if(d.fc)skSelect(d.fc);
+function skListHTML(){return SKG.map(g=>'<h3 class="skg">'+g[0]+'</h3>'+g[1].map(id=>{const n=FCI[id];return '<details class="ski"'+(id===skSel?' open':'')+'><summary><i class="skm sk-'+n.k+'"></i><span>'+esc(n.l.join(' '))+'</span></summary><div class="skb">'+skDetail(id,1)+'</div></details>'}).join('')).join('')}
+function renderSK(){const V=$('skv');V.classList.toggle('lst',skView==='list');
+ V.innerHTML='<div class="skf"><div class="skh"><h2>Skema e menaxhimit të incidentit</h2><p>Urdhri 458, Aneksi 1. Klikoni çdo hap për të parë kush vepron, bazën ligjore dhe vendin në hartë.</p></div><div class="rsw skvt" role="group" aria-label="Pamja e skemës"><button data-skv="list" aria-pressed="'+(skView==='list')+'">Lista e hapave</button><button data-skv="dia" aria-pressed="'+(skView==='dia')+'">Diagrami</button></div>'+(skView==='list'?skListHTML():fcSVG())+'</div><div class="skp"><div id="skd">'+skDetail(skSel)+'</div><div class="kat"><h3>Kategorizuesi i incidentit</h3><p class="knote">Urdhri 299: kategoria, nënkategoria dhe shërbimi i prekur japin ndikimin, protokollin dhe Task Force-in.</p><div id="katb">'+katHTML()+'</div></div></div>'}
+function skSelect(id){skSel=id;$('skv').querySelectorAll('.fn').forEach(g=>g.classList.toggle('on',g.dataset.fc===id));$('skd').innerHTML=skDetail(id);if(matchMedia('(max-width:900px)').matches)$('skd').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+$('skv').addEventListener('click',e=>{const t=e.target.closest('[data-fc],[data-see],[data-scope],[data-openpb],[data-skv]');if(!t)return;const d=t.dataset;
+ if(d.skv){skView=d.skv;renderSK()}
+ else if(d.fc)skSelect(d.fc);
  else if(d.see){const who=FCI[d.see].who;setMode('net');paint(who);requestAnimationFrame(()=>boxTo(boxOf(who),1.1,900))}
  else if(d.scope){kscope=d.scope;$('katb').innerHTML=katHTML()}
  else if(d.openpb){pbI=+d.openpb;phK=1;pbVar=false;pbRole='all';pbView='dt';setMode('pb')}});
@@ -1056,6 +1099,7 @@ document.addEventListener('keydown',e=>{
  if(isPres()&&/^[1-5]$/.test(k)){setMode(['net','inc','cri','sk','pb'][+k-1]);return}
  if(mode!=='pb'&&!$('console').hidden){if(k==='+'||k==='=')zoomBy(1.35);else if(k==='-')zoomBy(1/1.35);else if(k==='0')fit(600)}});
 if(location.hash==='#playbooks')mode='pb';
+if(innerWidth<700)$('legend').open=false;
 showStep(true);
 }
 </script>
