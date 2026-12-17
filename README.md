@@ -5,7 +5,7 @@ Hartë interaktive e strukturës së Autoritetit Kombëtar për Sigurinë Kibern
 ## Çfarë përmban
 
 - **Struktura:** Drejtori i Përgjithshëm, 9 drejtoritë dhe sektorët e tyre, të lidhura me nenet e ligjit dhe aktet zbatuese (VKM dhe urdhra).
-- **Rrjeti CSIRT:** CSIRT-et sektoriale sipas projekt-VKM për ngritjen e tyre: 15 pranë Autoritetit, 4 pranë ministrive përgjegjëse dhe CSIRT-i qeveritar pranë AKSHI, me operatorët poshtë tyre. Grupi i bashkëpunimit për inteligjencën kibernetike (neni 33/1).
+- **Rrjeti CSIRT:** 10 CSIRT sektoriale sipas organigramës së AKSK, një për çdo sektor të Drejtorisë së Koordinimit Sektorial. 7 funksionojnë pranë Autoritetit; Transporti dhe Uji pranë Ministrisë së Transportit dhe Energjisë; Arsimi pranë Ministrisë së Arsimit. CSIRT-i qeveritar funksionon pranë AKSHI (projekt-VKM, pika 3). 7 sektorë të projekt-VKM që nuk kanë sektor në organigramë shfaqen veçmas, si "pa CSIRT të caktuar" (pika 6). Në hartë është edhe grupi i bashkëpunimit për inteligjencën kibernetike (neni 33/1).
 - **Incidenti dhe Kriza:** rrjedha e raportimit dhe e përshkallëzimit, hap pas hapi.
 - **Playbooks:** 12 playbook-ët e Urdhrit 458, datë 18.12.2024, sipas 11 fazave dhe 3 roleve.
 - **Harta ligjore:** neni, akti zbatues, drejtoria përgjegjëse dhe statusi, përfshirë aktet e reja që kërkon neni 20 i Ligjit 147/2026.
@@ -21,7 +21,9 @@ Tekstet ligjore në aplikacion janë fjalë për fjalë; `[…]` shënon pjesë 
 ## Versionet
 
 - `v1.0-para-ligjit-147`: versioni para ndryshimeve të Ligjit 147/2026 dhe projekt-VKM.
-- Dega `ligji-147-2026`: versioni i përditësuar.
+- `v2.0-ligji-147`: përditësimi i parë, me 15 CSIRT pranë Autoritetit sipas shkronjave të projekt-VKM.
+- `v2.1-10-csirt`: versioni aktual, me 10 CSIRT sipas organigramës së AKSK.
+- Dega `ligji-147-2026` mban versionet e reja; `main` mbetet si më parë.
 
 Për t'u kthyer te versioni i mëparshëm:
 
