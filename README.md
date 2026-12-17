@@ -10,10 +10,12 @@ Hartë interaktive e strukturës së Autoritetit Kombëtar për Sigurinë Kibern
 - **Playbooks:** 12 playbook-ët e Urdhrit 458, datë 18.12.2024, sipas 11 fazave dhe 3 roleve.
 - **Harta ligjore:** neni, akti zbatues, drejtoria përgjegjëse dhe statusi, përfshirë aktet e reja që kërkon neni 20 i Ligjit 147/2026.
 - **Kundërvajtjet dhe gjobat:** neni 44 dhe neni 45.1, fjalë për fjalë.
+- **Detyrat:** çdo strukturë ka skedën "Detyrat", me detyrat fjalë për fjalë nga ligji, nga VKM 783/2024 dhe nga projekt-VKM. VKM 783/2024 nuk i ndan detyrat sipas drejtorive; këtë e bën rregullorja e brendshme, që miratohet nga Kryeministri (pika III.10). Prandaj ndarja sipas drejtorive është propozim.
 
 ## Burimet
 
 - Ligji 25/2024, teksti i përditësuar me Ligjin 147/2026 (ndryshimet u krahasuan me tekstin zyrtar të Ligjit 147/2026).
+- VKM nr. 783, datë 18.12.2024, "Për organizimin dhe funksionimin e Autoritetit Kombëtar për Sigurinë Kibernetike" (teksti nga qti.al).
 - Projekt-VKM "Për mënyrën e ngritjes së ekipeve të përgjigjes ndaj incidenteve të sigurisë kibernetike në nivel sektorial" dhe relacioni i tij. **Është ende projektakt.**
 
 Tekstet ligjore në aplikacion janë fjalë për fjalë; `[…]` shënon pjesë të lëna jashtë. Në projekt-VKM janë korrigjuar vetëm gabimet e shtypit: "Autritetit", "pranë pranë", "qe" (që), "numrin operatorëve" (numrin e operatorëve) dhe "përpunimin dhe shpërndarja e kimikateve" (përpunimit dhe shpërndarjes së kimikateve). Referenca e gabuar "ligjin nr.24/2025" në pikat 2 dhe 4 nuk citohet.
@@ -22,7 +24,8 @@ Tekstet ligjore në aplikacion janë fjalë për fjalë; `[…]` shënon pjesë 
 
 - `v1.0-para-ligjit-147`: versioni para ndryshimeve të Ligjit 147/2026 dhe projekt-VKM.
 - `v2.0-ligji-147`: përditësimi i parë, me 15 CSIRT pranë Autoritetit sipas shkronjave të projekt-VKM.
-- `v2.1-10-csirt`: versioni aktual, me 10 CSIRT sipas organigramës së AKSK.
+- `v2.1-10-csirt`: 10 CSIRT sipas organigramës së AKSK.
+- `v2.2-detyrat`: versioni aktual, me skedën "Detyrat" për çdo strukturë.
 - Dega `ligji-147-2026` mban versionet e reja; `main` mbetet si më parë.
 
 Për t'u kthyer te versioni i mëparshëm:
