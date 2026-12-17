@@ -26,7 +26,8 @@ Tekstet ligjore në aplikacion janë fjalë për fjalë; `[…]` shënon pjesë 
 - `v2.0-ligji-147`: përditësimi i parë, me 15 CSIRT pranë Autoritetit sipas shkronjave të projekt-VKM.
 - `v2.1-10-csirt`: 10 CSIRT sipas organigramës së AKSK.
 - `v2.2-detyrat`: skeda "Detyrat" për çdo strukturë.
-- `v2.3-ministrite-vendndodhje`: versioni aktual. Të 10 CSIRT-et varen nga Koordinimi Sektorial; ministritë janë vetëm vendndodhja.
+- `v2.3-ministrite-vendndodhje`: të 10 CSIRT-et varen nga Koordinimi Sektorial; ministritë janë vetëm vendndodhja.
+- `v2.4-koka-institucionale`: versioni aktual. Koka e re institucionale ka statusin e burimeve, kartat e numrave dhe filtrat e shpejtë në rresht më vete.
 - Dega `ligji-147-2026` mban versionet e reja; `main` mbetet si më parë.
 
 Për t'u kthyer te versioni i mëparshëm:
