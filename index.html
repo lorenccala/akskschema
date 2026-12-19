@@ -326,7 +326,10 @@ table.mx{border-collapse:separate;border-spacing:3px;min-width:980px}
 #skv .rsw button,#skv .scope button{background:var(--card);color:var(--mute)}
 #skv .rsw button[aria-pressed=true],#skv .scope button[aria-pressed=true]{background:rgba(252,110,32,.13);border-color:var(--acc);color:#ffb493}
 .fn{cursor:pointer}
-.fn .fb,.fn polygon{fill:#101011;stroke:#3a3a3e;stroke-width:1.4;stroke-linejoin:round;transition:stroke .18s}
+.skf>svg{user-select:none;-webkit-user-select:none}
+svg [tabindex]:focus:not(:focus-visible){outline:none}
+#skv .fn:focus-visible{outline:3px solid #ffe7d0;outline-offset:3px}
+.fn .fb,.fn polygon{fill:#101011;stroke:#3a3a3e;stroke-width:1.4;stroke-linejoin:round}
 .fn text{pointer-events:none}
 .fn .ft{font:600 16.5px 'Saira Semi Condensed',Inter,sans-serif;letter-spacing:.015em;fill:var(--ink)}
 .fn .fs{font:400 14.2px Inter,sans-serif;fill:var(--mute)}
@@ -1135,9 +1138,9 @@ function pathTo(t){const q=[['det']],seen=new Set(['det']),pc='p'+katCol();while
 const scen=()=>mode==='cri'||(mode==='sk'&&skSel in F2C)?'cri':'inc';
 function ivBtns(){document.querySelectorAll('[data-iv]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.iv==='sk')===(mode==='sk'))));document.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===scen())))}
 function setIV(v){if((v==='sk')===(mode==='sk'))return;
- if(v==='sk'){skSel=mode==='cri'?C2F[step]:I2F[incPath[incPath.length-1]];setMode('sk');skScroll()}
+ if(v==='sk'){skTrail=[];skSel=mode==='cri'?C2F[step]:I2F[incPath[incPath.length-1]];setMode('sk');skScroll()}
  else if(skSel in F2C)setMode('cri',{step:F2C[skSel]});else setMode('inc',{path:pathTo(F2I[skSel])})}
-function setSc(v){if(scen()===v)return;if(mode==='sk'){skSel=v==='cri'?'crisis':'r0';renderSK();ivBtns();syncH();skScroll()}else setMode(v)}
+function setSc(v){if(scen()===v)return;if(mode==='sk'){skTrail=[];skSel=v==='cri'?'crisis':'r0';renderSK();ivBtns();syncH();skScroll()}else setMode(v)}
 const goTab=t=>{if(t==='inc'){if(TABOF[mode]!=='inc')setMode(incLast)}else setMode(t)};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-iv],[data-sc]');if(b)b.dataset.iv?setIV(b.dataset.iv):setSc(b.dataset.sc)});
 function setLV(v){lv=v;closeD();showStep(true)}
@@ -1347,6 +1350,12 @@ const PBT=['Përmbajtja abuzive','Kod keqdashës','Mbledhja e informacionit','P�
 let kc=1,ksi=6,kscope='c',skView=innerWidth<900?'list':'dia',skSel=skView==='list'?'r0':'pr';
 const katCol=()=>{const k=(CAT[kc].s[ksi]||CAT[kc].s[0]).k;return k[kscope]||Object.values(k)[0]};
 function skRoute(id){const r=[];let c=id;while(c&&!r.includes(c)){r.unshift(c);c=c==='ctrl'?'p'+katCol():SKPREV[c]}return r}
+/* rruga ndjek hapat që klikon përdoruesi; kur nuk lidhen me ta, shfaqet rruga kryesore */
+let skTrail=[];
+const skNext=id=>FE.filter(e=>e.f===id&&!e.both).map(e=>e.t);
+function skPath(a,b){const Q=[[a]],seen=new Set([a]),pc='p'+katCol();while(Q.length){const p=Q.shift(),k=p[p.length-1];if(k===b)return p;skNext(k).forEach(n=>{if(seen.has(n)||(k==='kp'&&n!==b&&n!==pc))return;seen.add(n);Q.push([...p,n])})}return null}
+function skWalk(id){const T=skTrail,i=T.indexOf(id);if(i>=0)return T.slice(0,i+1);if(T.length&&skNext(T[T.length-1]).includes(id))return [...T,id];
+ const M=skRoute(id);for(let k=T.length-1;k>0;k--){const j=M.indexOf(T[k]);if(j>=0)return [...T.slice(0,k+1),...M.slice(j+1)];const p=skPath(T[k],id);if(p)return [...T.slice(0,k),...p]}return M}
 const upq=s=>s.toLocaleUpperCase('sq');
 const skIcon=n=>n.ic?'<svg class="ski-ic" viewBox="0 0 24 24" aria-hidden="true">'+SKIC[n.ic]+'</svg>':n.k==='d'?'<svg class="ski-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 8.5-8.5 8.500L3.5 12z"/></svg>':'<i class="skm sk-'+n.k+'"></i>';
 const SKG=[['Hyrja e njoftimeve',['r0','s1','s2','s3','s4','s5']],['Rruga nga infrastruktura',['q1','a1','d1']],['Alarmi',['d2']],['Rruga kryesore',['r1','g1','d3','tf','crime','police','an','cat','inc']],['Nën kontroll apo jashtë?',['d4','d5']],['Kriza',['crisis','ccp','sup']],['Protokollet',['kp','py','po','pr','pk']],['Trajtimi dhe mbyllja',['ctrl','rec','close','inv','rev','ll']]];
@@ -1361,7 +1370,7 @@ function fcSVG(){const mk=(id,c)=>'<marker id="'+id+'" viewBox="0 0 10 10" refX=
  FE.forEach((e,i)=>{s+='<g class="fe" data-e="'+i+'"><path d="'+rp(e.p,10)+'"'+(e.both?' class="both"':'')+'/>'+(e.l?'<text x="'+e.l[1]+'" y="'+e.l[2]+'">'+esc(e.l[0])+'</text>':'')+'</g>'});
  s+='</g>';FC.forEach(n=>{s+=fcNode(n)});return s+'</svg>'}
 /* ndez rrugën nga njoftimi deri te hapi i zgjedhur */
-function skLit(){const V=$('skv'),g=V.querySelector('#fes');if(!g)return;const r=skRoute(skSel);
+function skLit(){const V=$('skv'),g=V.querySelector('#fes');if(!g)return;if(skTrail[skTrail.length-1]!==skSel)skTrail=skWalk(skSel);const r=skTrail;
  V.querySelectorAll('.fn').forEach(e=>{e.classList.toggle('lit',r.includes(e.dataset.fc));e.classList.toggle('on',e.dataset.fc===skSel)});
  g.querySelectorAll('.fe').forEach(e=>{const x=FE[+e.dataset.e],k=r.indexOf(x.t);e.classList.toggle('lit',k>0&&r[k-1]===x.f)});
  g.querySelectorAll('.fe.lit').forEach(e=>g.appendChild(e))}
@@ -1379,16 +1388,20 @@ function renderSK(){const V=$('skv');V.classList.toggle('lst',skView==='list');
 function skScroll(){const L=skView==='list',f=$('skv').querySelector('.skf'),e=f.querySelector(L?'.ski[open]':'.fn.on');if(!e)return;const g=e.getBoundingClientRect(),r=f.getBoundingClientRect();
  if(f.scrollHeight>f.clientHeight+2){if(g.top<r.top||g.bottom>r.bottom)f.scrollTop+=g.top-r.top-f.clientHeight*(L?.2:.62)}else if(g.top<60||g.bottom>innerHeight)scrollBy({top:g.top-innerHeight*(L?.2:.5),behavior:reduce?'auto':'smooth'});
  if(!L)f.scrollLeft+=g.left-r.left-(f.clientWidth-g.width)/2}
-$('skv').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.st&&d.open){skSel=d.dataset.st;ivBtns();syncH()}},true);
+$('skv').addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.st&&d.open){skTrail=[];skSel=d.dataset.st;ivBtns();syncH()}},true);
+function skKat(){skTrail=skTrail.map(x=>/^p[yor]$/.test(x)&&x!==skSel?'p'+katCol():x);skLit()}
 function skSelect(id){skSel=id;skLit();ivBtns();syncH();$('skd').innerHTML=skDetail(id);if(matchMedia('(max-width:900px)').matches)$('skd').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+let skDown=null;
+$('skv').addEventListener('pointerdown',e=>{const g=e.pointerType==='mouse'&&e.button===0&&e.target.closest('.fn');skDown=g?{id:g.dataset.fc,x:e.clientX,y:e.clientY}:null});
+addEventListener('pointerup',e=>{const d=skDown;skDown=null;if(!d||mode!=='sk'||Math.hypot(e.clientX-d.x,e.clientY-d.y)>16)return;const g=e.target.closest&&e.target.closest('.fn');if(!g||g.dataset.fc!==d.id)skSelect(d.id)});
 $('skv').addEventListener('click',e=>{const t=e.target.closest('[data-fc],[data-see],[data-scope],[data-openpb],[data-skv],[data-kroute]');if(!t)return;const d=t.dataset;
  if(d.skv){skView=d.skv;renderSK()}
  else if(d.fc)skSelect(d.fc);
  else if(d.see){const who=FCI[d.see].who;setMode('net');paint(who);requestAnimationFrame(()=>boxTo(boxOf(who),1.1,900))}
- else if(d.scope){kscope=d.scope;$('katb').innerHTML=katHTML();skLit()}
- else if(d.kroute){skSel=d.kroute;skView='dia';renderSK();skScroll();ivBtns();syncH()}
+ else if(d.scope){kscope=d.scope;$('katb').innerHTML=katHTML();skKat()}
+ else if(d.kroute){skTrail=[];skSel=d.kroute;skView='dia';renderSK();skScroll();ivBtns();syncH()}
  else if(d.openpb){pbI=+d.openpb;phK=1;pbVar=false;pbRole='all';pbView='dt';setMode('pb')}});
-$('skv').addEventListener('change',e=>{if(e.target.id==='kc'){kc=+e.target.value;ksi=0;kscope='c'}else if(e.target.id==='ksb'){ksi=+e.target.value;kscope='c'}else return;$('katb').innerHTML=katHTML();skLit()});
+$('skv').addEventListener('change',e=>{if(e.target.id==='kc'){kc=+e.target.value;ksi=0;kscope='c'}else if(e.target.id==='ksb'){ksi=+e.target.value;kscope='c'}else return;$('katb').innerHTML=katHTML();skKat()});
 $('skv').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.fc){e.preventDefault();skSelect(e.target.dataset.fc)}});
 
 /* ---------- skeda Ligji ---------- */
@@ -1437,7 +1450,7 @@ const toWork=()=>{if(wide.matches)scrollTo({top:$('work').getBoundingClientRect(
 function route(h){try{h=decodeURIComponent(h)}catch(_){}const[a,b,c]=h.replace(/^#/,'').toLowerCase().split('/');
  if(a==='njesia'&&UNSLUG[b]){setMode('net');openN(UNSLUG[b],c);toWork()}
  else if(a==='neni'&&b&&NEN[b.replace('-','/')]){lgS='nen';lgN='all';lgA=b.replace('-','/');setMode('lig');const d=$('lgv').querySelector('[data-nen="'+lgA+'"]');requestAnimationFrame(()=>d.scrollIntoView({block:'start'}))}
- else if(a==='incidenti'){if(b==='skema'&&FCI[c])skSel=c;setMode(b==='skema'?'sk':b==='krize'?'cri':'inc');if(mode==='sk')skScroll()}
+ else if(a==='incidenti'){if(b==='skema'&&FCI[c]){skTrail=[];skSel=c}setMode(b==='skema'?'sk':b==='krize'?'cri':'inc');if(mode==='sk')skScroll()}
  else if(a==='ligji'){lgS=(LGS.find(s=>s[2]===b)||LGS[0])[0];lgA=null;setMode('lig')}
  else setMode(a==='playbooks'?'pb':'net')}
 addEventListener('hashchange',()=>{if(location.hash==='#hapja')location.reload();else route(location.hash)});
