@@ -26,41 +26,21 @@ button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
 .wrap{max-width:1600px;margin:0 auto;padding-inline:max(2vw,16px)}
-.hd{padding-block:22px 16px}
-.hd-top{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-start;justify-content:space-between}
-.hd-id{display:flex;gap:14px;align-items:flex-start;flex:1 1 420px}
-.hd-mark{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;color:var(--blut);background:color-mix(in srgb,var(--blu) 13%,var(--card));border:1px solid color-mix(in srgb,var(--blu) 28%,var(--line))}
-.hd-eye{margin:0 0 4px;font-size:12.5px;font-weight:600;letter-spacing:.02em;color:var(--mute)}
-.hd h1{font-size:clamp(26px,2.6vw,34px)}.nw{white-space:nowrap}
-.hd-lede{margin:6px 0 0;font-size:15px;color:var(--mute);max-width:70ch}
-.hd-st{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;flex:0 1 auto}
-.hd-st li{font-size:12.5px;font-weight:600;padding:4px 11px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mute);white-space:nowrap}
-.hd-st li.w{color:var(--orgt);border-color:color-mix(in srgb,var(--org) 45%,var(--line));background:color-mix(in srgb,var(--org) 9%,var(--card))}
-.kpi{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:16px}
-.kc{display:flex;flex-direction:column;align-items:stretch;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;text-align:left;color:var(--ink);font:inherit}
-p.kq{margin:0}button.kc,button.kq{cursor:pointer}button.kc:hover,button.kq:hover{border-color:color-mix(in srgb,var(--blu) 45%,var(--line))}
-.kl{font-size:12.5px;font-weight:600;color:var(--mute);margin-bottom:2px}
-.kn{font:700 34px/1.05 'Saira Semi Condensed',sans-serif;font-variant-numeric:tabular-nums}
-.kbar{display:flex;gap:3px;height:8px;border-radius:4px;overflow:hidden;margin-top:6px}
-.kbar i{background:var(--blu)}.kbar i+i{background:color-mix(in srgb,var(--blu) 38%,var(--card))}
-.kleg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13px;color:var(--mute);margin-top:7px}
-.kleg i{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--blu);margin-right:6px;vertical-align:-1px}
-.kleg i.l2{background:color-mix(in srgb,var(--blu) 38%,var(--card))}
-.kq{display:flex;align-items:baseline;gap:9px;border:1px solid transparent;background:none;border-radius:8px;padding:2px 6px;margin-inline:-6px;font-size:14px;text-align:left;color:var(--ink)}
-.kq b{font:700 24px/1.15 'Saira Semi Condensed',sans-serif;font-variant-numeric:tabular-nums;min-width:1.9em}
-.kq span{color:var(--mute)}
-.qf{display:flex;align-items:center;gap:10px;margin-top:12px}
-.qfl{flex:none;font-size:12.5px;font-weight:600;color:var(--mute)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ft{display:flex;flex-wrap:wrap;gap:2px 18px;padding-block:8px 12px;font-size:12.5px;line-height:1.5;color:var(--mute)}
+.ft span:first-child{margin-right:auto}.ft .w{color:var(--orgt);font-weight:600}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:9px}
 .seg{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{border:0;background:none;border-radius:9px;padding:8px 14px;font-weight:600;font-size:14.5px;min-height:40px;color:var(--mute)}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.search{position:relative;flex:1 1 220px;max-width:320px;margin-left:auto}
+.sbox{position:relative;flex:1 1 220px;max-width:320px;margin-left:auto}
+.search{position:relative;display:block}
 .search input{width:100%;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 64px 0 40px;font-size:16px}
 .search svg{position:absolute;left:13px;top:13px;stroke:var(--mute)}
 .search small{position:absolute;right:12px;top:12px;font-size:13px;color:var(--mute)}
-.chips{display:flex;gap:6px;overflow-x:auto;flex:1 1 300px}
+.chips{display:none;position:absolute;top:calc(100% + 6px);left:0;right:0;flex-wrap:wrap;gap:6px;padding:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.2)}
+.sbox:focus-within .chips{display:flex}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:36px}
 .chips button[aria-pressed=true]{border-color:var(--blu);color:var(--blut);background:color-mix(in srgb,var(--blu) 12%,var(--card))}
 .presb{border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
@@ -153,11 +133,11 @@ p.kq{margin:0}button.kc,button.kq{cursor:pointer}button.kc:hover,button.kq:hover
 .steps nav button.pl{width:auto;padding:0 16px;background:var(--bg);color:var(--ink)}
 /* presentation mode */
 body.pres{overflow:hidden}
-body.pres header,body.pres .bar,body.pres .qf,body.pres .ivb,body.pres #legend,body.pres .ctl .pre,body.pres .lvg{display:none}
+body.pres .ft,body.pres .bar,body.pres .ivb,body.pres #legend,body.pres .ctl .pre,body.pres .lvg{display:none}
 body.pres .stage{position:fixed;inset:0;margin:0;border:0;border-radius:0;z-index:30;overflow:auto}
 body.pres .vp{height:100svh}
 body.pres .pctl{display:flex}
-body.pres #mini{top:66px}
+body.pres #mini{top:66px}body.pres .whole #mini{display:none}
 body.pres .steps{position:fixed;left:20px;right:20px;bottom:20px;z-index:35;margin:0;padding:20px 26px;background:rgba(230,237,243,.96);color:#0a0e13}
 body.pres .steps nav button{color:#0a0e13;border-color:rgba(10,14,19,.25)}
 body.pres .steps nav button.pl{background:#0a0e13;color:#fff}
@@ -409,20 +389,19 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
  body.pres #pbv,body.pres #lgv,body.pres .skf,body.pres .skp{padding-top:140px}
  .mx tbody th{white-space:normal;min-width:118px;max-width:132px;font-size:12.5px;line-height:1.25}}
 @media(max-width:600px){.ctl{gap:4px;left:8px;right:8px;top:8px}.ctl [data-z=fit]{display:none}.ctl button{padding:0 8px;min-width:34px;min-height:36px;font-size:13px}
- .hd{padding-block:14px 10px}.hd-mark{width:38px;height:38px;border-radius:10px}.hd-lede{font-size:14px}.hd-st{justify-content:flex-start}
- .kpi{grid-template-columns:minmax(0,1fr);gap:8px;margin-top:12px}.kc:not(.kc-main){flex-direction:row;flex-wrap:wrap;column-gap:18px}.kc:not(.kc-main) .kl{flex-basis:100%}.kq b{min-width:0}.kc{padding:10px 12px}.kn{font-size:30px}.kq{font-size:13px}.kq b{font-size:20px}
- .qf{margin-top:10px}.qfl{display:none}
  .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 100%}.seg button{padding:8px 2px;font-size:13px;min-height:40px}
- .search{order:1;flex:1 1 0;max-width:none}.presb{order:2;padding:0 13px}.presb .ptx{display:none}.chips{order:3}
+ .sbox{order:1;flex:1 1 0;max-width:none}.presb{order:2;padding:0 13px}.presb .ptx{display:none}
  .steps{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c n" "t t";gap:6px 10px;padding:10px 12px;border-radius:14px}
  .clock{grid-area:c;font-size:20px;min-width:0}.steps>div:nth-child(2){grid-area:t}.steps nav{grid-area:n}
  .steps b{font-size:15px}.steps p{font-size:13.5px}.steps .lw{margin-top:6px}.steps .lw span{font-size:11.5px;padding:1px 7px}.pips{display:none}
  .steps nav button{width:40px;height:40px}.steps nav button.pl{padding:0 12px}.chs{margin-top:8px}.chs button{padding:7px 11px;font-size:13.5px;min-height:36px}
- .bar{position:static}.chips{flex-basis:100%}
+ .bar{position:relative}
  body.pres .steps{left:8px;right:8px;bottom:8px;padding:12px 14px}body.pres .clock{font-size:24px}body.pres .steps b{font-size:17px}body.pres .steps p{font-size:14px}body.pres .chs button{font-size:14px;padding:8px 12px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-size:13px;color:var(--mute)}td.n{white-space:normal}}
 /* skeda Incidenti: skenari dhe pamja */
-main{padding-bottom:36px}
-.qf[hidden],.ivb[hidden],.pin[hidden]{display:none}
+/* harta dhe legjenda zënë ekranin, pa rrëshqitje */
+@media(min-width:701px){body:not(.pres) #console:not([hidden]){display:flex;flex-direction:column;height:clamp(540px,calc(100svh - 122px),1110px)}body:not(.pres) #console .vp{flex:1 1 0;height:auto;min-height:0}
+ body:not(.pres) .ivb:not([hidden])~.work #console:not([hidden]){height:clamp(540px,calc(100svh - 178px),1110px)}}
+.ivb[hidden],.pin[hidden]{display:none}
 .ivb{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:12px}
 .ivb p{margin:0;font-size:13.5px;color:var(--mute)}
 .ivb .rsw{gap:3px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
@@ -504,25 +483,7 @@ main{padding-bottom:36px}
 </style>
 </head>
 <body>
-<header class="wrap hd">
-  <div class="hd-top">
-    <div class="hd-id">
-      <span class="hd-mark" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
-      <div>
-        <p class="hd-eye">Autoriteti Kombëtar për Sigurinë Kibernetike · material i brendshëm pune</p>
-        <h1>Rrjeti i <span class="nw">CSIRT-eve</span> sektoriale</h1>
-        <p class="hd-lede">Struktura, raportimi dhe detyrat sipas ligjit dhe organigramës së AKSK.</p>
-      </div>
-    </div>
-    <ul class="hd-st" aria-label="Burimet dhe statusi">
-      <li>Ligji 25/2024 · ndr. 147/2026</li>
-      <li class="w">Projekt-VKM · në hartim</li>
-      <li id="upd" title="Data kur u publikua kjo faqe, merret automatikisht"></li>
-    </ul>
-  </div>
-  <div class="kpi" id="kpi"></div>
-</header>
-
+<h1 class="vh">Rrjeti i CSIRT-eve sektoriale</h1>
 <div class="bar"><div class="wrap">
   <div class="seg" role="group" aria-label="Pamja">
     <button data-mode="net" aria-pressed="true">Struktura</button>
@@ -530,13 +491,12 @@ main{padding-bottom:36px}
     <button data-mode="pb" aria-pressed="false">Playbooks</button>
     <button data-mode="lig" aria-pressed="false">Ligji</button>
   </div>
-  <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="Kërko nen ose sektor…" aria-label="Kërko në hartë"><small id="qn"></small></label>
+  <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="Kërko nen ose sektor…" aria-label="Kërko në hartë"><small id="qn"></small></label><div class="chips" id="chips" role="group" aria-label="Kërkime të shpejta"></div></div>
   <button class="presb" id="presb" title="Prezantim në ekran të plotë (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="ptx">Prezantim</span></button>
 </div></div>
 
 <main class="wrap">
   <div class="ivb" id="ivb" hidden><div class="rsw" role="group" aria-label="Skenari"><button data-sc="inc" aria-pressed="true">Incident</button><button data-sc="cri" aria-pressed="false">Krizë</button></div><div class="rsw" role="group" aria-label="Pamja e procesit"><button data-iv="map" aria-pressed="true">Harta</button><button data-iv="sk" aria-pressed="false">Skema</button></div><p>I njëjti proces, në hartë ose në skemë. Hapi ruhet kur ndërroni pamjen.</p></div>
-  <div class="qf" id="qf"><span class="qfl">Filtra të shpejtë</span><div class="chips" id="chips"></div></div>
   <div class="work" id="work">
   <div class="stage" id="stage">
 <div class="pctl" id="pctl" role="group" aria-label="Kontrollet e prezantimit">
@@ -582,6 +542,10 @@ main{padding-bottom:36px}
   </div>
 
 </main>
+<footer class="wrap ft" id="ft">
+  <span>Autoriteti Kombëtar për Sigurinë Kibernetike · Rrjeti i CSIRT-eve sektoriale · material i brendshëm pune</span>
+  <span>Ligji 25/2024 · ndr. 147/2026</span><span class="w">Projekt-VKM · në hartim</span><span id="ftn"></span><span id="upd" title="Data kur u publikua kjo faqe, merret automatikisht"></span>
+</footer>
 
 <div id="prt" aria-hidden="true"></div>
 
@@ -966,11 +930,7 @@ draw();
 
 /* ---------- static sections ---------- */
 {const t=new Date(document.lastModified),li=$('upd'),z=n=>String(n).padStart(2,'0');if(isNaN(t)||Date.now()-t<3000)li.hidden=true;else li.textContent='Përditësuar '+z(t.getDate())+'.'+z(t.getMonth()+1)+'.'+t.getFullYear()}
-const staff=2+DIRS.reduce((a,d)=>a+d.staff,0),units=DIRS.reduce((a,d)=>a+d.u.length,0);
-$('kpi').innerHTML='<button class="kc kc-main" data-open="ks"><span class="kl">CSIRT sektoriale · Koordinimi sektorial</span><span class="kn">'+CS.length+'</span><span class="kbar" role="img" aria-label="'+AUTR.length+' pranë Autoritetit, '+MINR.length+' pranë ministrive"><i style="flex:'+AUTR.length+'"></i><i style="flex:'+MINR.length+'"></i></span><span class="kleg"><span><i></i>'+AUTR.length+' pranë Autoritetit</span><span><i class="l2"></i>'+MINR.length+' pranë ministrive</span></span></button>'+
- '<div class="kc"><span class="kl">Jashtë drejtorisë</span><button class="kq" data-open="akshi"><b>1</b><span>CSIRT qeveritar · AKSHI</span></button><button class="kq" data-open="p6"><b>'+P6R.length+'</b><span>sektorë pa CSIRT të caktuar</span></button></div>'+
- '<div class="kc"><span class="kl">Organizata</span><p class="kq"><b>'+staff+'</b><span>punonjës</span></p><p class="kq"><b>'+DIRS.length+'</b><span>drejtori</span></p></div>';
-$('kpi').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(!b)return;if(mode!=='net')setMode('net');openN(b.dataset.open)});
+$('ftn').textContent=(2+DIRS.reduce((a,d)=>a+d.staff,0))+' punonjës · '+DIRS.length+' drejtori';
 $('chips').innerHTML=CHIPS.map(c=>'<button data-chip="'+c+'" aria-pressed="false">'+c+'</button>').join('');
 
 /* ---------- camera ---------- */
@@ -982,10 +942,15 @@ const VS=()=>[vp.clientWidth||1,vp.clientHeight||1];
 const fitS=()=>{const[W,H]=VS();return Math.min(W/WW,H/WH)*.97};
 function clampCam(){const f=fitS();cam.s=Math.max(f*.8,Math.min(2.6,cam.s));cam.x=Math.max(0,Math.min(WW,cam.x));cam.y=Math.max(0,Math.min(WH,cam.y))}
 function apply(){clampCam();const[W,H]=VS(),w=W/cam.s,h=H/cam.s,x=cam.x-w/2,y=cam.y-h/2;
- map.setAttribute('viewBox',x.toFixed(1)+' '+y.toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1));map.classList.toggle('lo',cam.s<.62);
+ map.setAttribute('viewBox',x.toFixed(1)+' '+y.toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1));map.classList.toggle('lo',cam.s<.62);vp.classList.toggle('whole',cam.fit);
  const r=$('mvr');if(r){r.setAttribute('x',x.toFixed(0));r.setAttribute('y',y.toFixed(0));r.setAttribute('width',w.toFixed(0));r.setAttribute('height',h.toFixed(0))}}
 function go(t,ms){cam.fit=false;if(!ms||reduce){cam.x=t.x;cam.y=t.y;cam.s=t.s;flight=null;apply();return}flight={a:{x:cam.x,y:cam.y,s:cam.s},b:t,t:0,d:ms}}
-function fit(ms){go({x:WW/2,y:WH/2,s:fitS()},ms);cam.fit=true;setCamBtn('all')}
+/* pamja hapëse: gjithë harta, e lirë nga butonat sipër dhe nga harta e vogël */
+const CB=[95,20,2425,1294];
+function fitCam(){const[W,H]=VS(),top=58,s=Math.min((W-28)/(CB[2]-CB[0]),(H-top-12)/(CB[3]-CB[1])),cx=(CB[0]+CB[2])/2,hw=(CB[2]-CB[0])/2*s;let dx=0;
+ if($('mini').clientWidth&&!isPres())dx=Math.max(0,Math.min(W/2+hw-(W-$('mini').clientWidth-24),W/2-hw-14));
+ return{x:cx+dx/s,y:(CB[1]+CB[3])/2-(top-12)/2/s,s}}
+function fit(ms){go(fitCam(),ms);cam.fit=true;vp.classList.add('whole');setCamBtn('all')}
 function boxTo(b,maxS,ms){if(!b)return;const[W,H0]=VS(),pad=64;const st=$('steps'),sr=st.getBoundingClientRect(),vr=vp.getBoundingClientRect(),off=st.classList.contains('on')?Math.max(0,Math.min(vr.bottom-sr.top+12,H0*.45)):0,H=Math.max(200,H0-off);
  let s=Math.min(W/(b[2]-b[0]+2*pad),H/(b[3]-b[1]+2*pad),maxS||1.15);s=Math.max(s,fitS());go({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2+off/2/s,s},ms)}
 function boxOf(keys){let b=null;(keys||[]).forEach(k=>{const r=BOX(k);if(!r)return;b=b?[Math.min(b[0],r[0]),Math.min(b[1],r[1]),Math.max(b[2],r[2]),Math.max(b[3],r[3])]:r.slice()});return b}
@@ -1013,7 +978,7 @@ $('ctl').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)r
  if(d.cam){if(d.cam==='all')fit(800);else{boxTo((phoneVP()?CAMP:CAMBOX)[d.cam],1.2,800);setCamBtn(d.cam)}}
  else if(d.z){d.z==='fit'?fit(600):zoomBy(d.z==='in'?1.35:1/1.35)}
  else if(d.lvt)setLV(true)});
-new ResizeObserver(()=>{if(cam.fit)fit(0);else apply()}).observe(vp);
+new ResizeObserver(()=>{if(!vp.clientWidth)return;if(cam.fit)fit(0);else apply()}).observe(vp);
 
 /* ---------- relations, focus, search ---------- */
 const allA=SA.map(s=>s.id),allB=SB.map(s=>s.id);
@@ -1148,7 +1113,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-iv],[data-
 function setLV(v){lv=v;closeD();showStep(true)}
 function showStep(changed){document.querySelectorAll('.blink').forEach(e=>e.classList.remove('blink'));
  document.querySelectorAll('[data-mode],[data-pm]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode||b.dataset.pm)===TABOF[mode])));
-  const tab=TABOF[mode],isLG=mode==='lig';if(tab==='inc')incLast=mode;$('ivb').hidden=$('pin').hidden=tab!=='inc';$('qf').hidden=tab!=='net';ivBtns();$('q').placeholder=isLG?'Kërko në ligj dhe akte…':'Kërko nen ose sektor…';syncH();
+  const tab=TABOF[mode],isLG=mode==='lig';if(tab==='inc')incLast=mode;$('ivb').hidden=$('pin').hidden=tab!=='inc';ivBtns();$('q').placeholder=isLG?'Kërko në ligj dhe akte…':'Kërko nen ose sektor…';syncH();
  pulses.splice(0).forEach(q=>{q.p.remove();q.g.remove()});
  const isPB=mode==='pb',isSK=mode==='sk',showLV=lv&&mode==='net'&&!isPres();
  $('console').hidden=isPB||isSK||isLG||showLV;$('lv').hidden=!showLV;$('pbv').hidden=!isPB;$('skv').hidden=!isSK;$('lgv').hidden=!isLG;
@@ -1479,14 +1444,15 @@ $('dc').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t
   else{const o=f.dataset.dall==='1';w.querySelectorAll('.dg').forEach(d=>d.open=o);lab(o)}return}
  const b=e.target.closest('[data-pbrole]');if(!b)return;pbRole=b.dataset.pbrole;pbView='dt';closeD();setMode('pb');$('stage').scrollIntoView({block:'start',behavior:'smooth'})});
 $('q').addEventListener('input',e=>{if(mode==='lig'){renderLG();return}if(mode!=='net'){mode='net';showStep()}search(e.target.value,true)});
-$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const v=b.getAttribute('aria-pressed')==='true'?'':b.dataset.chip;$('q').value=v;if(mode!=='net'){mode='net';showStep()}search(v,true)});
+$('chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const v=b.getAttribute('aria-pressed')==='true'?'':b.dataset.chip;$('q').value=v;$('q').blur();b.blur();if(mode==='lig'){renderLG();return}if(mode!=='net'){mode='net';showStep()}search(v,true)});
+$('chips').addEventListener('mousedown',e=>e.preventDefault());
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{goTab(b.dataset.mode);if(isStepMode())$('steps').scrollIntoView({block:'nearest'})});
 $('prev').onclick=()=>{playing=false;if(mode==='inc'){if(incPath.length>1)incPath.pop()}else{const S=STEPS.cri;step=(step-1+S.length)%S.length}showStep()};
 $('next').onclick=()=>{playing=false;if(mode==='inc'){const s=curStep();if(s.ch)return;if(s.end)incPath=['det'];else incPath.push(s.nx)}else{step=(step+1)%STEPS.cri.length}showStep()};
 $('sch').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;if(b.dataset.go==='__restart')incPath=['det'];else incPath.push(b.dataset.go);playing=true;showStep()});
 $('play').onclick=()=>{playing=!playing;stepT=0;$('play').textContent=playing?'Ndal':'Luaj'};
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(isPres())setPres(false);else closeD();return}
+ if(e.key==='Escape'){if(e.target===$('q'))$('q').blur();if(isPres())setPres(false);else closeD();return}
  if(e.defaultPrevented||(e.target.closest&&e.target.closest('input,textarea,select')))return;
  const k=e.key;
  if(k==='f'||k==='F'){setPres(!isPres());return}
@@ -1495,7 +1461,7 @@ document.addEventListener('keydown',e=>{
  if(isStepMode()&&k===' '){e.preventDefault();$('play').click();return}
  if(isPres()&&/^[1-4]$/.test(k)){goTab(['net','inc','pb','lig'][+k-1]);return}
  if(mode!=='pb'&&!$('console').hidden){if(k==='+'||k==='=')zoomBy(1.35);else if(k==='-')zoomBy(1/1.35);else if(k==='0')fit(600)}});
-if(innerWidth<700)$('legend').open=false;
+if(innerWidth<700||innerHeight<730)$('legend').open=false;
 route(location.hash);
 }
 </script>
