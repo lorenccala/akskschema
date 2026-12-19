@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1526">
 <title>AKSK dhe rrjeti CSIRT</title>
 <meta name="claude:search" content="Interactive network console and incident-management schema of Albania's cyber security authority and its CSIRT network: the general director at the hub, nine directorates on orange and blue tracks, and the sectorial CSIRTs with their operators in two columns. Zoom and pan the dark map, click any node for its duties and law articles, play an incident or crisis while the camera follows, present it full screen, or browse the twelve Order 458 playbooks as a phase-by-role grid. In Albanian; looks like a network operations wall built from an org-chart poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -12,16 +13,16 @@
 /* VOICE work: an internal briefing console for the AKSK director, precise and calm, every link tied to an article
    IDEA a network operations wall built from the org-chart poster: hub, two tracks, ring nodes, and the CSIRT network as rows of live links
    PICTURE one dark zoomable map: AKSK structure left, sectorial CSIRTs and operators right, pulses travelling the reporting lines, camera following each step
-   COLOUR page in the viewer's theme; the map stage always night: orange for governance, blue for operations and sectors, red for the National CSIRT and reporting to it, grey for operators
+   COLOUR AKSK navy and mint for the page in both themes; the map stage keeps its own night palette: orange for governance, blue for operations and sectors, red for the National CSIRT and reporting to it, grey for operators
    TYPE Saira Semi Condensed for titles, figures and overview labels + Inter for text
    LAYOUT laptop: one-line header, toolbar, the map fills the screen, drawer slides in from the right; phone: list view first, map on demand */
-:root{color-scheme:light dark;--bg:light-dark(#f6f7f9,#0e1115);--card:light-dark(#ffffff,#171b21);--ink:light-dark(#16181c,#e9ebee);--mute:light-dark(#5d6168,#9aa1ab);--line:light-dark(#e1e4e8,#262b33);--grid:light-dark(#d9dde3,#222831);--track:light-dark(#e8ebef,#262c35);--org:light-dark(#f39200,#ff9f1c);--orgt:light-dark(#b25a00,#ffb352);--blu:light-dark(#3b8ee6,#4da3ff);--blut:light-dark(#1d64b5,#86c1ff);--red:light-dark(#e4002b,#ff4d6a);--grey:light-dark(#9aa0a8,#6d757f)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0a1526;--card:#0f1f36;--ink:#eaf2f8;--mute:#a3b7ca;--line:#2b4c66;--grid:#1b3350;--track:#1d3a57;--org:#ff9f1c;--orgt:#ffb469;--blu:#66c2a4;--blut:#8edcc2;--red:#ff4d6a;--grey:#8496a8;--navy:#1d3557;--on:#0c2036;/* kaltra e hartës: operacionet dhe CSIRT-et sektoriale */--op:#4ea8ff;--opt:#8cc6ff}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Saira Semi Condensed',Inter,sans-serif;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
 h1{font-size:clamp(26px,3vw,36px);font-weight:700}
 h2{font-size:clamp(24px,2.8vw,32px);font-weight:700;margin-bottom:14px}
+body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(50% 60% at 0 0,rgba(102,194,164,.2),transparent 70%),radial-gradient(50% 60% at 100% 100%,rgba(45,90,140,.4),transparent 70%)}
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
@@ -33,7 +34,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:9px}
 .seg{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
 .seg button{border:0;background:none;border-radius:9px;padding:8px 14px;font-weight:600;font-size:14.5px;min-height:40px;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.seg button[aria-pressed=true]{background:var(--navy);color:#fff;box-shadow:inset 0 -3px 0 var(--blu)}
 .sbox{position:relative;flex:1 1 220px;max-width:320px;margin-left:auto}
 .search{position:relative;display:block}
 .search input{width:100%;height:44px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:0 64px 0 40px;font-size:16px}
@@ -43,8 +44,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-
 .sbox:focus-within .chips{display:flex}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:36px}
 .chips button[aria-pressed=true]{border-color:var(--blu);color:var(--blut);background:color-mix(in srgb,var(--blu) 12%,var(--card))}
-.presb{border:0;border-radius:12px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
-.stage{position:relative;margin-top:12px;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.presb{border:0;border-radius:12px;background:var(--blu);color:var(--on);font-weight:600;font-size:14.5px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
+.stage{position:relative;margin-top:12px;background:var(--card);border:1px solid #4a9a86;border-radius:18px;overflow:hidden;box-shadow:0 0 0 1px rgba(102,194,164,.16),0 0 34px rgba(102,194,164,.1)}
 /* night console: the map stage keeps one palette in both themes */
 .console{--bg:#0a0e13;--card:#0e141b;--ink:#e6edf3;--mute:#8d99a6;--line:#1e2833;--grid:#1c2734;--track:#223040;--org:#ff9f1c;--orgt:#ffb04a;--blu:#4ea8ff;--blut:#8cc6ff;--red:#ff4d6a;--grey:#7d8a99;color-scheme:dark;background:radial-gradient(ellipse 80% 70% at 28% 12%,#13233a 0%,#0a0e13 62%);color:var(--ink)}
 .vp{position:relative;height:clamp(520px,calc(100svh - 210px),1000px);overflow:hidden;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
@@ -118,7 +119,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;padding:0 18px 12px;font-size:13.5px}
 .legend span{display:inline-flex;align-items:center;gap:8px}
 .legend i{display:inline-block;flex:none}
-.steps{position:sticky;bottom:0;z-index:15;display:none;margin-top:12px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 18px;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.steps{--ink:#14294a;--bg:#eaf2f8;border:1px solid #4a9a86;position:sticky;bottom:0;z-index:15;display:none;margin-top:12px;background:var(--ink);color:var(--bg);border-radius:16px;padding:14px 18px;grid-template-columns:auto minmax(0,1fr) auto;gap:18px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18)}
 .steps.on{display:grid}
 .clock{font:700 clamp(24px,2.6vw,32px)/1 'Saira Semi Condensed',sans-serif;color:var(--org);white-space:nowrap;min-width:5em}
 .steps b{display:block;font-size:17px}
@@ -134,11 +135,11 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-
 /* presentation mode */
 body.pres{overflow:hidden}
 body.pres .ft,body.pres .bar,body.pres .ivb,body.pres #legend,body.pres .ctl .pre,body.pres .lvg{display:none}
-body.pres .stage{position:fixed;inset:0;margin:0;border:0;border-radius:0;z-index:30;overflow:auto}
+body.pres .stage{position:fixed;inset:0;margin:0;border:0;box-shadow:none;border-radius:0;z-index:30;overflow:auto}
 body.pres .vp{height:100svh}
 body.pres .pctl{display:flex}
 body.pres #mini{top:66px}body.pres .whole #mini{display:none}
-body.pres .steps{position:fixed;left:20px;right:20px;bottom:20px;z-index:35;margin:0;padding:20px 26px;background:rgba(230,237,243,.96);color:#0a0e13}
+body.pres .steps{--bg:#0a0e13;border:0;position:fixed;left:20px;right:20px;bottom:20px;z-index:35;margin:0;padding:20px 26px;background:rgba(230,237,243,.96);color:#0a0e13}
 body.pres .steps nav button{color:#0a0e13;border-color:rgba(10,14,19,.25)}
 body.pres .steps nav button.pl{background:#0a0e13;color:#fff}
 body.pres .steps .lw span{border-color:rgba(10,14,19,.3)}
@@ -149,7 +150,7 @@ body.pres #pbv,body.pres #lgv{padding-top:64px}
 body.pres .skf,body.pres .skp{max-height:100svh;height:100svh;padding-top:66px}
 body.pres #skv{min-height:100svh}
 /* drawer */
-#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);border-left:1px solid var(--line);box-shadow:-20px 0 40px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .3s;z-index:40;overflow:auto;padding:22px 24px 40px}
+#drawer{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:var(--card);border-left:2px solid #4a9a86;box-shadow:-20px 0 40px rgba(0,0,0,.18);transform:translateX(105%);transition:transform .3s;z-index:40;overflow:auto;padding:22px 24px 40px}
 #drawer.open{transform:none}
 #drawer .x{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-size:20px}
 #drawer .kind{font-size:13px;font-weight:700;margin:4px 50px 6px 0}
@@ -170,7 +171,7 @@ body.pres #skv{min-height:100svh}
 .dtabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin:14px 0 4px;overflow-x:auto}
 .dtabs button{flex:none;border:0;background:none;padding:10px 12px;font-weight:600;font-size:14px;color:var(--mute);border-bottom:2px solid transparent;min-height:44px}
 .dtabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--blu)}
-.btn2{margin-top:16px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14.5px;padding:11px 16px;min-height:44px}
+.btn2{margin-top:16px;border:0;border-radius:10px;background:var(--blu);color:var(--on);font-weight:600;font-size:14.5px;padding:11px 16px;min-height:44px}
 /* list view */
 #lv{padding:18px 20px 24px}
 .lvh{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px}
@@ -237,7 +238,7 @@ td.n{white-space:nowrap;font-weight:600}
 .sg:hover path{fill:color-mix(in srgb,var(--blu) 35%,var(--track))}
 .sg.on path{fill:var(--blu)}
 .sg text{font:700 15px 'Saira Semi Condensed',sans-serif;fill:var(--mute);pointer-events:none}
-.sg.on text{fill:#fff}
+.sg.on text{fill:var(--on)}
 .ring .cn{font:700 44px 'Saira Semi Condensed',sans-serif;fill:var(--ink)}
 .ring .cl{font:600 15px 'Saira Semi Condensed',sans-serif;fill:var(--ink)}
 .ring .cs{font-size:12.5px;fill:var(--mute)}
@@ -254,7 +255,7 @@ td.n{white-space:nowrap;font-weight:600}
 .ck input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:var(--blu)}
 .vsw{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .vsw button,.rsw button{border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:6px 13px;font-size:13.5px;font-weight:600;min-height:36px}
-.vsw button[aria-pressed=true],.rsw button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.vsw button[aria-pressed=true],.rsw button[aria-pressed=true]{background:var(--blu);color:var(--on);border-color:var(--blu)}
 .rsw{display:flex;gap:5px;flex-wrap:wrap}
 .lanes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
 .lanes.one{grid-template-columns:minmax(0,1fr)}
@@ -406,12 +407,12 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 .ivb p{margin:0;font-size:13.5px;color:var(--mute)}
 .ivb .rsw{gap:3px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
 .ivb .rsw button{border-color:transparent;background:none;color:var(--mute)}
-.ivb .rsw button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ivb .rsw button[aria-pressed=true]{background:var(--blu);color:var(--on)}
 .pin{display:inline-flex;gap:2px;border-left:1px solid var(--line);margin-left:4px;padding-left:4px}
 .pin i{width:1px;background:var(--line);margin:4px}
 /* paneli i detajeve pranë hartës */
 @media(min-width:1100px){
- body:not(.pres) #drawer{position:relative;display:none;transform:none;transition:none;width:auto;border:1px solid var(--line);border-radius:18px;box-shadow:none;z-index:1;margin-top:12px;contain:size}
+ body:not(.pres) #drawer{position:relative;display:none;transform:none;transition:none;width:auto;border:1px solid #4a9a86;border-top:3px solid var(--blu);border-radius:18px;box-shadow:none;z-index:1;margin-top:12px;contain:size}
  body:not(.pres) .work.docked{display:grid;grid-template-columns:minmax(0,1fr) 430px;gap:12px}
  body:not(.pres) .work.docked #drawer{display:block}
  body:not(.pres) .work.docked.tall #drawer{contain:none;position:sticky;top:72px;align-self:start;max-height:calc(100svh - 84px)}
@@ -476,13 +477,44 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 #prt .pf{border-top:1px solid #999;margin-top:2mm;padding-top:1mm;color:#555;font-size:.92em}
 @media print{@page{size:A4;margin:9mm}
  body.prn{background:#fff!important;margin:0}
+ :root{color-scheme:light;background:#fff;--bg:#fff;--card:#fff;--ink:#111;--mute:#555;--line:#bbb;--blut:#1f6e58;--orgt:#9a4c00;--opt:#1d64b5}
+ body:before{display:none}
  body.prn>*:not(#prt){display:none!important}
  body.prn #prt{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:600px){#lgv{padding:16px 14px}.ivb{gap:6px}.ivb p{display:none}.ivb .rsw button{padding:6px 11px}#lgv .art,#drawer .dut .art{grid-template-columns:minmax(0,1fr);gap:2px}.pin{border-left:0;margin:0;padding:0}.nact .cp{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.blink{animation:none}#drawer{transition:none}.gridbg{animation:none}}
+/* hapja: logoja e AKSK dhe 10 CSIRT-et sektoriale; një herë për vizitë */
+#in{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;color:#eef6f6;background:radial-gradient(60% 70% at 0 0,rgba(102,194,164,.34),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(45,90,140,.55),transparent 72%),#081221;transition:opacity .65s ease .2s;animation:inoff .1s linear 7s forwards}
+@keyframes inoff{to{visibility:hidden}}
+.noin #in,#in[hidden]{display:none}#in.out{opacity:0;pointer-events:none}
+#in:before{content:'';position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.035) 0 46%,transparent 46.1%);pointer-events:none}
+#inr{position:absolute;left:0;top:0;width:100%;height:76%;transition:transform .75s cubic-bezier(.6,0,.25,1),opacity .4s ease .35s;transform-origin:50% 50%}
+#in.out #inr{opacity:0}
+#inr .t{fill:none;stroke:#66c2a4}#inr .o{fill:none;stroke:#ff9f43}
+#inr .spin{animation:insp 26s linear infinite}#inr .back{animation:insp 38s linear infinite reverse}
+@keyframes insp{to{transform:rotate(360deg)}}
+#inr .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:indr 1.1s cubic-bezier(.5,0,.2,1) forwards}
+@keyframes indr{to{stroke-dashoffset:0}}
+#inr .pop{opacity:0;transform-box:fill-box;transform-origin:center;animation:inpo .4s ease-out forwards}
+@keyframes inpo{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+#inr text{font:600 15px 'Saira Semi Condensed',Inter,sans-serif;fill:#e6f4f2;letter-spacing:.02em;paint-order:stroke;stroke:#081221;stroke-width:9px;stroke-linejoin:round}
+.inc{position:absolute;left:0;right:0;bottom:7%;text-align:center;padding:0 20px}
+.inc p{margin:0;font:500 13px/1.5 'JetBrains Mono',ui-monospace,monospace;color:#b9d3dc}
+.inc .int{font:700 clamp(28px,4.2vw,52px)/1.06 'Saira Semi Condensed',Inter,sans-serif;margin:6px 0 10px;color:#fff;text-wrap:balance}
+.inc em{font-style:normal;color:#7fd8bb}
+.inc i{display:block;width:min(340px,70vw);height:2px;margin:14px auto 0;background:linear-gradient(#66c2a4,#66c2a4) 0 0/0 100% no-repeat rgba(160,200,200,.22);animation:inba 2.5s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes inba{to{background-size:100% 100%}}
+#ins{position:absolute;right:20px;top:18px;font:600 14px Inter,system-ui,sans-serif;color:#eaf5f5;background:rgba(5,14,26,.55);border:1px solid #4a9a86;border-radius:99px;min-height:40px;padding:0 17px}
+@media(max-width:640px){#inr text{display:none}#inr{height:62%}.inc{bottom:13%}}
+@media print{#in{display:none!important}}
 </style>
+<script>/* hapja shfaqet një herë për vizitë, jo për lidhjet e ndara; #hapja e luan përsëri */
+try{if(location.hash!=='#hapja'&&(location.hash.length>1||sessionStorage.getItem('aksk-hapja')||matchMedia('(prefers-reduced-motion: reduce)').matches))throw 0;sessionStorage.setItem('aksk-hapja','1')}catch(e){document.documentElement.classList.add('noin')}</script>
 </head>
 <body>
+<div id="in"><svg id="inr" viewBox="-400 -270 800 540" aria-hidden="true"></svg>
+ <div class="inc"><p>Autoriteti Kombëtar për Sigurinë Kibernetike</p><p class="int">Rrjeti i <em>CSIRT-eve</em> sektoriale</p><p id="inn">&nbsp;</p><i></i></div>
+ <button id="ins">Kapërce</button></div>
 <h1 class="vh">Rrjeti i CSIRT-eve sektoriale</h1>
 <div class="bar"><div class="wrap">
   <div class="seg" role="group" aria-label="Pamja">
@@ -1038,7 +1070,7 @@ const unitOf=s=>s.u!=null?'Sektori “'+esc(DIRU[s.u][0])+'” i Drejtorisë së
 const hostOf=s=>s.h?'Koordinimi sektorial · pranë '+s.h:s.id[0]==='a'?'Koordinimi sektorial · pranë Autoritetit':s.ak?'pranë AKSHI':'pa CSIRT të caktuar';
 function openN(id,tab){sel=id;let h='';
  if(D[id]){const d=D[id],L=d.s==='L';
-  h=tabbed('<div class="kind" style="color:'+(L?'var(--orgt)':'var(--blut)')+'">Drejtoria · '+(L?'qeverisja dhe mbështetja':'operacionet')+'</div><h3>'+esc(d.full)+'</h3><div class="meta">'+d.staff+' punonjës, përfshirë drejtorin · '+d.u.length+' sektorë</div>',[
+  h=tabbed('<div class="kind" style="color:'+(L?'var(--orgt)':'var(--opt)')+'">Drejtoria · '+(L?'qeverisja dhe mbështetja':'operacionet')+'</div><h3>'+esc(d.full)+'</h3><div class="meta">'+d.staff+' punonjës, përfshirë drejtorin · '+d.u.length+' sektorë</div>',[
    ['Përmbledhje','<h4>Sektorët</h4><ul class="units">'+d.u.map(u=>'<li><span>'+esc(u[0])+'</span><b>'+u[1]+'</b></li>').join('')+'</ul><h4>Roli në rrjetin CSIRT</h4><p class="tx">'+esc(d.net)+'</p>'+(PBROLE[id]?'<button class="btn2" data-pbrole="'+PBROLE[id]+'">Playbook-ët e Urdhrit 458 për këtë rol</button>':'')],
    ['Detyrat',dutHTML(id,DUTN)],
    ['Ligji',arts(d.law)+'<div class="note">Lidhja me nenet është propozim i ndërtuar nga emrat e drejtorive. Konfirmojeni me rregulloren e brendshme.</div>'],
@@ -1046,7 +1078,7 @@ function openN(id,tab){sel=id;let h='';
  else if(TOP[id]){const t=TOP[id];
   h=tabbed('<div class="kind" style="color:var(--blut)">'+esc(t.kind)+'</div><h3>'+esc(t.t)+'</h3><div class="meta">'+esc(t.meta)+'</div>',[['Përmbledhje','<p class="tx" style="margin-top:12px">'+esc(t.net)+'</p>'],['Detyrat',dutHTML(id,id==='base'?'Detyrat e Autoritetit si institucion, sipas ligjit dhe VKM 783/2024.':null)],['Ligji',arts(t.law)],['Aktet',tags(t.acts)]])}
  else{const A=id[0]==='a',s=(A?SA:SB)[+id.slice(1)],P=s.v.map(x=>x[0]).join(', '),host=hostOf(s),unit=unitOf(s);
-  h=tabbed('<div class="kind" style="color:'+(A?'var(--blut)':'var(--mute)')+'">'+(s.pa?'Sektor sipas projekt-VKM':'CSIRT sektorial')+' · '+esc(host)+' · Aneksi '+s.a+'</div><h3>'+esc(s.n)+'</h3><div class="meta">Projekt-VKM, pika '+esc(P)+'</div>',[
+  h=tabbed('<div class="kind" style="color:'+(A?'var(--opt)':'var(--mute)')+'">'+(s.pa?'Sektor sipas projekt-VKM':'CSIRT sektorial')+' · '+esc(host)+' · Aneksi '+s.a+'</div><h3>'+esc(s.n)+'</h3><div class="meta">Projekt-VKM, pika '+esc(P)+'</div>',[
    ['Përmbledhje',(unit?'<div class="note'+(s.pa?' warn':'')+'">'+unit+'</div>':'')+'<h4>Projekt-VKM, pika '+esc(P)+'</h4>'+s.v.map((x,i)=>'<blockquote class="q">'+(s.v.length>1?'<b>'+esc(x[0])+':</b> ':'')+esc(x[1])+(i===0&&s.vl?'<ol class="ql">'+s.vl.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ol>':'')+'</blockquote>').join('')+(s.ak||s.pa?'':'<h4>Kush e ngre</h4>'+arts([['Neni 15.1'+L147,N151],['Projekt-VKM, pika 2','CSIRT-et sektoriale janë pjesë e strukturës së Autoritetit […] si dhe funksionojnë pranë ministrive përgjegjëse, institucioneve rregullatore, Autoritetit, apo operatorit qeveritar […]']]))+'<h4>Lloji i subjektit sipas aneksit</h4><ul class="ent">'+s.e.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>'+(s.gap?'<div class="note warn"><b>Për t’u sqaruar:</b> '+esc(s.gap)+'</div>':'')+'<button class="btn2" data-pbrole="sec">Playbook-ët e Urdhrit 458 për CSIRT-in sektorial</button>'],
    ['Detyrat',dutHTML('sec')],
    ['Operatorët',arts(OPS)],
@@ -1166,7 +1198,7 @@ const PHI=[
  {d:'Sistemet rikthehen nga kopje rezervë të pastra dhe monitorohen. CSIRT-i i operatorit dorëzon raportin përfundimtar brenda 1 muaji, me shkresë zyrtare dhe në soc@aksk.gov.al.',r:['Pikat 2.10.3–2.10.4','≤ 1 muaj · neni 23.5'],ck:[['Rikuperimi',['A janë zëvendësuar sistemet e komprometuara me kopje rezervë të pastra?','A janë adresuar vulnerabilitetet që shkaktuan ndërhyrjen?','A monitorohen sistemet e rikthyera për aktivitet të dyshimtë?']]]},
  {d:'Brenda dy javësh: rishikim i sekuencës së reagimit, takim me ekipet dhe palët, strategji e re reagimi, raport teknik për shkakun rrënjësor dhe përmbledhje ekzekutive. Incidentet që nuk raportohen përcaktohen në nenin 11 të rregullores së kategorizimit.',r:['≤ 2 javë','Pika 2.11'],ck:[['Mësimet e nxjerra',['A e kanë rishikuar të gjithë anëtarët raportin e plotë të reagimit?','A janë identifikuar fushat për përmirësim?','A është dokumentuar një proces i optimizuar reagimi?','A është përdorur për të përditësuar strategjinë e reagimit?']]]}
 ];
-const RL={nat:{t:'CSIRT Kombëtar',w:'SOC C-SIRT · Analiza e sigurisë',c:'var(--red)'},sec:{t:'CSIRT Sektorial',w:'Pranë Autoritetit, ministrisë përgjegjëse ose AKSHI',c:'var(--blu)'},op:{t:'CSIRT pranë operatorit',w:'CSIRT i operatorit IKI ose personi i IRI',c:'var(--grey)'}};
+const RL={nat:{t:'CSIRT Kombëtar',w:'SOC C-SIRT · Analiza e sigurisë',c:'var(--red)'},sec:{t:'CSIRT Sektorial',w:'Pranë Autoritetit, ministrisë përgjegjëse ose AKSHI',c:'var(--op)'},op:{t:'CSIRT pranë operatorit',w:'CSIRT i operatorit IKI ose personi i IRI',c:'var(--grey)'}};
 
 /* ---------- playbooks (Urdhri 458) ---------- */
 const PBROLE={soc:'nat',an:'nat',ks:'sec'};
@@ -1184,10 +1216,13 @@ function ringSVG(){const cx=170,cy=170,R=162,r=106,n=11,g=1.8;let s='<svg viewBo
  const nm=two(PHN[phK-1]);
  s+='<text class="cs" x="170" y="118" text-anchor="middle">Faza '+phK+' nga 11</text><text class="cn" x="170" y="170" text-anchor="middle">'+String(phK).padStart(2,'0')+'</text><text class="cl" x="170" y="200" text-anchor="middle">'+esc(nm[0])+'</text>'+(nm[1]?'<text class="cl" x="170" y="219" text-anchor="middle">'+esc(nm[1])+'</text>':'')+'</svg>';return s}
 function lane(role,body){const R=RL[role];return '<div class="lane" style="--lc:'+R.c+'"><div class="lh"><b>'+R.t+'</b><span>'+R.w+'</span></div>'+body+'</div>'}
+const CELLC={all:[102,194,164],nat:[255,77,106],sec:[78,168,255],op:[132,150,168]},CELLB=[10,21,38];
+/* ngjyra e numrit sipas sfondit real të qelizës */
+function cellInk(role,pc){const c=CELLC[role].map((v,i)=>(v*pc+CELLB[i]*(100-pc))/100/255).map(v=>v<=.03928?v/12.92:((v+.055)/1.055)**2.4),L=.2126*c[0]+.7152*c[1]+.0722*c[2];return 1.05/(L+.05)>=(L+.05)/.052?'#fff':'#02060c'}
 function matrixHTML(){const M=PB.map(p=>p.ph.map(ph=>cellCount(ph,pbRole))),mx=Math.max(...M.flat()),col=pbRole==='all'?'var(--blu)':RL[pbRole].c;
  return '<div class="mxh"><b>Ngarkesa e detyrave: '+(pbRole==='all'?'të tre rolet':RL[pbRole].t)+'</b><span>Numri i detyrave, përfshirë nën-detyrat. Klikoni një qelizë për detajet.</span></div><div class="scroll"><table class="mx"><thead><tr><th>Playbook</th>'+
   PHS.map((n,i)=>'<th title="'+esc(PHN[i])+'"><span>'+String(i+1).padStart(2,'0')+'</span>'+n+'</th>').join('')+'<th style="text-align:right">Gjithsej</th></tr></thead><tbody>'+
-  PB.map((p,i)=>'<tr><th>'+p.n+'. '+esc(p.t)+'</th>'+M[i].map((c,k)=>{const pc=Math.round(8+77*c/mx),light=pc>55&&pbRole!=='op';return '<td><button data-cell="'+(i+1)+'|'+(k+1)+'" style="background:color-mix(in srgb,'+col+' '+pc+'%,var(--bg));color:'+(light?'#fff':'var(--ink)')+'" aria-label="'+esc(p.t)+', '+esc(PHN[k])+': '+c+' detyra">'+c+'</button></td>'}).join('')+'<td class="tot">'+M[i].reduce((a,b)=>a+b,0)+'</td></tr>').join('')+'</tbody></table></div>'}
+  PB.map((p,i)=>'<tr><th>'+p.n+'. '+esc(p.t)+'</th>'+M[i].map((c,k)=>{const pc=Math.round(8+77*c/mx);return '<td><button data-cell="'+(i+1)+'|'+(k+1)+'" style="background:color-mix(in srgb,'+col+' '+pc+'%,var(--bg));color:'+cellInk(pbRole,pc)+'" aria-label="'+esc(p.t)+', '+esc(PHN[k])+': '+c+' detyra">'+c+'</button></td>'}).join('')+'<td class="tot">'+M[i].reduce((a,b)=>a+b,0)+'</td></tr>').join('')+'</tbody></table></div>'}
 function renderPB(){const V=$('pbv');
  if(PB===null){V.innerHTML='<p class="pbmsg">Duke ngarkuar playbook-ët…</p>';loadPB();return}
  if(PB===false){V.innerHTML='<p class="pbmsg">Playbook-ët nuk u ngarkuan. Hapeni faqen nga lidhja online ose përmes një serveri.</p>';return}
@@ -1407,7 +1442,7 @@ function route(h){try{h=decodeURIComponent(h)}catch(_){}const[a,b,c]=h.replace(/
  else if(a==='incidenti'){if(b==='skema'&&FCI[c])skSel=c;setMode(b==='skema'?'sk':b==='krize'?'cri':'inc');if(mode==='sk')skScroll()}
  else if(a==='ligji'){lgS=(LGS.find(s=>s[2]===b)||LGS[0])[0];lgA=null;setMode('lig')}
  else setMode(a==='playbooks'?'pb':'net')}
-addEventListener('hashchange',()=>route(location.hash));
+addEventListener('hashchange',()=>{if(location.hash==='#hapja')location.reload();else route(location.hash)});
 async function copyLink(b){const u=location.href.split(/[?#]/)[0]+'#'+(b.dataset.copy||hashNow()),s=b.querySelector('span');let ok=false;
  try{await navigator.clipboard.writeText(u);ok=true}catch(_){const t=document.createElement('textarea');t.value=u;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();try{ok=document.execCommand('copy')}catch(_){}t.remove()}
  if(!ok){prompt('Kopjoni lidhjen:',u);return}s.textContent='Lidhja u kopjua';setTimeout(()=>{s.textContent='Kopjo lidhjen'},2200)}
@@ -1463,6 +1498,30 @@ document.addEventListener('keydown',e=>{
  if(mode!=='pb'&&!$('console').hidden){if(k==='+'||k==='=')zoomBy(1.35);else if(k==='-')zoomBy(1/1.35);else if(k==='0')fit(600)}});
 if(innerWidth<700||innerHeight<730)$('legend').open=false;
 route(location.hash);
+
+/* ---------- hapja ---------- */
+const IN=$('in');
+function intro(){const P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)],f=n=>n.toFixed(1),under=document.querySelectorAll('.bar,main,#ft');let tm=0,done=false;
+ const arc=(r,a,b)=>{const[x,y]=P(r,a),[X,Y]=P(r,b);return 'M'+f(x)+' '+f(y)+'A'+r+' '+r+' 0 '+(b-a>Math.PI?1:0)+' 1 '+f(X)+' '+f(Y)},dr=(c,d,w,x)=>'<path class="'+c+' draw" pathLength="1" stroke-width="'+w+'" d="'+d+'"'+(x||'')+'/>';
+ let s='<defs><radialGradient id="ing"><stop offset=".7" stop-color="#66c2a4" stop-opacity=".7"/><stop offset="1" stop-color="#66c2a4" stop-opacity="0"/></radialGradient></defs><g class="back">';
+ for(let i=0;i<120;i++){const a=i*Math.PI/60,[x,y]=P(232,a),[X,Y]=P(232+(i%10?5:11),a);s+='<path class="t" opacity="'+(i%10?.35:.85)+'" d="M'+f(x)+' '+f(y)+'L'+f(X)+' '+f(Y)+'"/>'}
+ s+='</g><g class="spin">'+dr('t',arc(214,.2,2.5),2.5)+dr('t',arc(214,3.3,5.2),2.5)+dr('o',arc(214,5.4,6.2),3)+'</g><g class="back">'+dr('t',arc(120,0,4.4),1,' opacity=".6"')+dr('o',arc(127,1.2,3.1),2,' opacity=".8"')+'</g>';
+ const orb='M-318 0A318 92 0 1 1 318 0A318 92 0 1 1 -318 0',mv='<animateMotion dur="5s" repeatCount="indefinite" path="'+orb+'"/></circle>';
+ s+='<g transform="rotate(-24)">'+dr('t',orb,1,' opacity=".55"')+'<circle r="10" fill="#ff9f43" opacity=".3">'+mv+'<circle r="3.6" fill="#ffe0bd">'+mv+'</g>';
+ /* CSIRT-et sektoriale: pranë Autoritetit jeshile, pranë ministrive portokalli */
+ CS.forEach((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/CS.length,[x,y]=P(172,a),[x0,y0]=P(98,a),[tx,ty]=P(196,a),d=.45+i*.12,k=c.h?'o':'t',cl=c.h?'#ff9f43':'#66c2a4',an=Math.abs(Math.cos(a))<.2?'middle':Math.cos(a)>0?'start':'end',n=c.lab.length>26?c.ov:c.lab;
+  s+=dr(k,'M'+f(x0)+' '+f(y0)+'L'+f(x)+' '+f(y),1.6,' opacity=".8" style="animation-delay:'+d.toFixed(2)+'s;animation-duration:.4s"')+'<g class="pop" style="animation-delay:'+(d+.25).toFixed(2)+'s"><circle cx="'+f(x)+'" cy="'+f(y)+'" r="11" fill="#0d1f36" stroke="'+cl+'" stroke-width="2.4"/><circle cx="'+f(x)+'" cy="'+f(y)+'" r="3.6" fill="'+cl+'"/></g><text class="pop" style="animation-delay:'+(d+.3).toFixed(2)+'s" text-anchor="'+an+'" x="'+f(tx)+'" y="'+f(ty+(an==='middle'?(Math.sin(a)<0?-2:12):5))+'">'+esc(n)+'</text>'});
+ /* logoja zyrtare, e pandryshuar, mbi të bardhë */
+ s+='<circle r="112" fill="url(#ing)"/><circle r="88" fill="#fff"/><circle class="t draw" pathLength="1" r="88" stroke-width="4"/><svg x="-69" y="-23.4" width="138" height="46.8" viewBox="23 52 848 288"><image href="logo-aksk.png" width="1200" height="400"/></svg>';
+ const R=$('inr');R.innerHTML=s;$('inn').textContent=DIRS.length+' drejtori · '+CS.length+' CSIRT sektoriale · Ligji 25/2024, i ndryshuar';under.forEach(e=>e.inert=true);
+ /* rrethi i logos bëhet nyja AKSK e hartës */
+ const end=e=>{if(done)return;done=true;clearTimeout(tm);removeEventListener('keydown',key,true);under.forEach(x=>x.inert=false);
+  const n=$('console').hidden?null:map.querySelector('.nd[data-n=dp] circle'),h=n&&n.getBoundingClientRect();
+  if(h&&h.width){const r=R.getBoundingClientRect(),k=Math.min(r.width/800,r.height/540)*176;R.style.transform='translate('+(h.left+h.width/2-r.left-r.width/2)+'px,'+(h.top+h.height/2-r.top-r.height/2)+'px) scale('+(h.width/k).toFixed(3)+')'}
+  IN.classList.add('out');setTimeout(()=>IN.remove(),950)};
+ const key=e=>{if(e.key==='Tab'||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();e.stopPropagation();end()};
+ addEventListener('keydown',key,true);IN.addEventListener('click',end);tm=setTimeout(end,2700)}
+if(document.documentElement.classList.contains('noin'))IN.remove();else intro();
 }
 </script>
 </body>
