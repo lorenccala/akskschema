@@ -7,7 +7,7 @@
 <meta name="claude:search" content="Interactive network console and incident-management schema of Albania's cyber security authority and its CSIRT network: the general director at the hub, nine directorates on orange and blue tracks, and the sectorial CSIRTs with their operators in two columns. Zoom and pan the dark map, click any node for its duties and law articles, play an incident or crisis while the camera follows, present it full screen, or browse the twelve Order 458 playbooks as a phase-by-role grid. In Albanian; looks like a network operations wall built from an org-chart poster.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira+Semi+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: an internal briefing console for the AKSK director, precise and calm, every link tied to an article
    IDEA a network operations wall built from the org-chart poster: hub, two tracks, ring nodes, and the CSIRT network as rows of live links
@@ -309,11 +309,11 @@ table.mx{border-collapse:separate;border-spacing:3px;min-width:980px}
 .hits mark{background:color-mix(in srgb,var(--org) 35%,transparent);color:inherit;border-radius:3px}
 .pbmsg{color:var(--mute);padding:30px 0}
 /* skema (Urdhri 458, Aneksi 1) */
-#skv:not([hidden]){display:grid;grid-template-columns:minmax(0,1.35fr) minmax(330px,1fr)}
+#skv:not([hidden]){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr)}
 .skf{padding:18px;border-right:1px solid var(--line);overflow:auto;max-height:clamp(560px,calc(100svh - 150px),1250px)}
 .skh h2{color:var(--ink);margin:0 0 4px}
 .skh p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
-.skf svg{width:100%;min-width:700px;display:block}
+.skf>svg{width:100%;min-width:700px;display:block}
 .skp{padding:20px 22px;overflow:auto;max-height:clamp(560px,calc(100svh - 150px),1250px)}
 .skp .kind{font-size:13px;font-weight:700;color:var(--blut);margin-bottom:4px}
 .skp h3{font-size:23px;margin-bottom:8px}
@@ -336,25 +336,50 @@ table.mx{border-collapse:separate;border-spacing:3px;min-width:980px}
 .kres dd{margin:0}
 .kres .btn2{margin:0 14px 14px}
 .knote{font-size:12.5px;color:var(--mute);margin-top:6px}
+/* Skema: pamje e errët me theks portokalli; harta nuk preket */
+#skv{--bg:#070707;--card:#101011;--ink:#f4f4f5;--mute:#a3a3aa;--line:#2b2b2e;--acc:#ff5a1f;--blu:#ff5a1f;--blut:#ff7a45;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;background:#070707}
+#skv .skh h2{font-size:clamp(28px,3.1vw,42px);line-height:1.02;text-transform:uppercase;letter-spacing:.005em;margin:2px 0 8px}
+#skv .skh h2 em{font-style:normal;color:var(--acc)}
+#skv .skh p{font-size:14.5px;max-width:64ch}
+#skv .skh .sks{font:500 13px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#cfcfd4;margin-bottom:6px}
+#skv .rsw button,#skv .scope button{background:var(--card);color:var(--mute)}
+#skv .rsw button[aria-pressed=true],#skv .scope button[aria-pressed=true]{background:rgba(255,90,31,.13);border-color:var(--acc);color:#ffb493}
 .fn{cursor:pointer}
-.fn rect,.fn polygon,.fn ellipse{stroke-width:1.6;transition:stroke-width .15s}
-.fn text{font:600 14px Inter,sans-serif;fill:var(--ink);pointer-events:none}
-.fn-h rect{fill:#ffb000;stroke:#ffb000}.fn-h text{fill:#1a1300}
-.fn-p rect,.fn-l rect{fill:#2a1820;stroke:#ff8fa3}
-.fn-c rect{fill:#2a2414;stroke:#ffcf70}
-.fn-g rect{fill:#10261b;stroke:#3fcf86}
-.fn-m rect{fill:#3a0f2a;stroke:#ff3ea5}
-.fn-s rect{fill:#1e2733;stroke:#8d99a6}
-.fn-d polygon{fill:#2d230f;stroke:#ffb000}
-.fn-e ellipse{fill:#d92b35;stroke:#ff6b74}.fn-e text{fill:#fff}
-.fn-py rect{fill:#f5d90a;stroke:#f5d90a}.fn-py text{fill:#1a1600}
-.fn-po rect{fill:#ff8a00;stroke:#ff8a00}.fn-po text{fill:#1a0d00}
-.fn-pr rect{fill:#e8262f;stroke:#ff5a62}.fn-pr text{fill:#fff}
-.fn-pk rect{fill:#05070a;stroke:#e6edf3}.fn-pk text{fill:#fff}
-.fn:hover rect,.fn:hover polygon,.fn:hover ellipse{stroke-width:3}
-.fn.on rect,.fn.on polygon,.fn.on ellipse{stroke:#fff;stroke-width:3.5}
-.fe{fill:none;stroke:#6f7f91;stroke-width:1.8}
-.fel{font:700 12.5px Inter,sans-serif;fill:var(--mute)}
+.fn .fb,.fn polygon{fill:#101011;stroke:#3a3a3e;stroke-width:1.4;stroke-linejoin:round;transition:stroke .18s}
+.fn text{pointer-events:none}
+.fn .ft{font:600 16.5px 'Saira Semi Condensed',Inter,sans-serif;letter-spacing:.015em;fill:var(--ink)}
+.fn .fs{font:400 14.2px Inter,sans-serif;fill:var(--mute)}
+.fic{fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.fdot.sk-py{fill:#f5d90a}.fdot.sk-po{fill:#ff8a00}.fdot.sk-pr{fill:#e8262f}.fdot.sk-pk{fill:#000;stroke:#e6e6ea;stroke-width:1.4}
+.fn:hover .fb,.fn:hover polygon{stroke:#8a8a91}
+.fn.lit .fb,.fn.lit polygon{stroke:var(--acc);stroke-width:1.7}
+.fn.lit{filter:drop-shadow(0 0 7px rgba(255,90,31,.28))}
+.fn.on .fb,.fn.on polygon{stroke:#ff8a5c;stroke-width:2.6;fill:#1d100a}
+.fn.on{filter:drop-shadow(0 0 14px rgba(255,90,31,.6))}
+.fe path{fill:none;stroke:#5d5d63;stroke-width:1.7;marker-end:url(#fa)}
+.fe path.both{marker-start:url(#fa)}
+.fe text{font:500 13px var(--mono);fill:#b9b9c0;paint-order:stroke;stroke:#070707;stroke-width:5px}
+.fe.lit path{stroke:var(--acc);stroke-width:2.2;marker-end:url(#fb)}
+.fe.lit text{fill:#ff7a45}
+#skv .skp .kind{font:500 12.5px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+#skv .skp h3{text-transform:uppercase;letter-spacing:.01em;font-size:24px}
+#skv .tagl span{font:500 12.5px/1.45 var(--mono);background:var(--card);color:#dcdce0;padding:4px 9px}
+#skv .btn2{background:var(--acc);color:#140500}
+#skv .kres .btn2{margin:0;background:none;color:var(--ink);border:1px solid #4a4a4f}
+#skv .kres .btn2:hover{border-color:var(--acc)}
+.kbtn{display:flex;flex-wrap:wrap;gap:8px;padding:2px 14px 14px}
+#skv .kres{background:var(--card)}
+#skv .kres+.knote{margin-top:10px}
+#skv .kband{background:none;border-bottom:1px solid var(--line);align-items:center;justify-content:flex-start;gap:4px 12px}
+#skv .kband:before{content:'';width:20px;height:20px;border-radius:6px;background:var(--pc);flex:none}
+#skv .kband b{color:var(--ink);text-transform:uppercase}
+#skv .kband span{color:var(--mute);font:500 13px/1.4 var(--mono)}
+#skv .ski{background:var(--card)}
+#skv .ski[open]{border-color:var(--acc);box-shadow:0 0 18px rgba(255,90,31,.2)}
+#skv .ski summary b{display:block;font:600 16.5px/1.25 'Saira Semi Condensed',Inter,sans-serif;text-transform:uppercase;letter-spacing:.015em}
+#skv .ski summary small{display:block;font:400 13px/1.4 Inter,sans-serif;color:var(--mute)}
+#skv .skg{font:500 13px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.ski-ic{width:24px;height:24px;flex:none;fill:none;stroke:var(--acc);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .chs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 .chs:empty{display:none}
 .chs span{font-size:14px;font-weight:600;opacity:.8}
@@ -375,10 +400,8 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 .skb h4{font-size:13.5px;margin:12px 0 6px}
 .skb .tagl{display:flex;flex-wrap:wrap;gap:6px}
 .skb .tagl span{font-size:12.5px;font-weight:600;border:1px solid var(--line);border-radius:8px;padding:3px 8px}
-.skm{width:12px;height:12px;border-radius:3px;flex:none}
-.sk-h,.sk-d{background:#ffb000}.sk-d{transform:rotate(45deg);border-radius:2px}
-.sk-g{background:#3fcf86}.sk-c{background:#ffcf70}.sk-p,.sk-l{background:#ff8fa3}.sk-m{background:#ff3ea5}.sk-s{background:#8d99a6}
-.sk-e{background:#d92b35;border-radius:50%}.sk-py{background:#f5d90a}.sk-po{background:#ff8a00}.sk-pr{background:#e8262f}.sk-pk{background:#05070a;box-shadow:0 0 0 1px #e6edf3}
+.skm{width:20px;height:20px;margin:0 2px;border-radius:6px;flex:none}
+.sk-py{background:#f5d90a}.sk-po{background:#ff8a00}.sk-pr{background:#e8262f}.sk-pk{background:#05070a;box-shadow:0 0 0 1px #e6edf3}
 #skv.lst .skp #skd{display:none}
 #skv.lst .kat{margin-top:0;padding-top:0;border-top:0}
 @media(max-width:700px){#mini{display:none}.vp{height:70svh}.lg2{display:none}
@@ -1124,66 +1147,77 @@ $('pbv').addEventListener('input',e=>{if(e.target.id==='pq')pbSearch(e.target.va
 
 /* ---------- skema e Aneksit 1 (Urdhri 458) dhe kategorizuesi (Urdhri 299) ---------- */
 const FC=[
- {id:'plan',k:'h',x:330,y:16,w:440,h:46,l:['Plani i veprimit ndaj incidentit kibernetik'],who:['dp','soc'],d:'Skema e Aneksit 1 të Urdhrit 458: rrjedha e çdo incidenti, nga njoftimi te mësimet e nxjerra.',b:['Urdhri 458, Aneksi 1','Neni 22 i ligjit']},
- {id:'r0',k:'p',x:465,y:96,w:170,h:50,l:['Raportim incidenti'],who:['soc','rep'],d:'Hyrja e çdo njoftimi te CSIRT-i Kombëtar: platforma e raportimit, shkresa zyrtare, e-maili ose telefoni i dedikuar.',b:['Urdhri 299, neni 9','Urdhri 458, pika 2.2']},
- {id:'s1',k:'g',x:30,y:196,w:160,h:56,l:['Nga','infrastrukturat'],who:['busA','busC','busD','rep','soc'],d:'Operatori IKI/IRI raporton te CSIRT-i Kombëtar dhe sektorial brenda 4 orëve dhe vë në dispozicion kopjen e log-eve.',b:['Neni 23.3','Urdhri 299, neni 8.1']},
- {id:'s2',k:'g',x:225,y:196,w:150,h:56,l:['Zbulim nga','palë të treta'],who:['prt','soc'],d:'Njoftime nga partnerët kombëtarë ose ndërkombëtarë, media dhe rrjetet sociale. Subjektet e tjera mund të raportojnë vullnetarisht.',b:['Urdhri 458, pika 2.2','Urdhri 299, neni 10']},
- {id:'s3',k:'g',x:470,y:196,w:160,h:56,l:['Monitorimi dhe','detektimi i SOC'],who:['soc'],d:'SOC T1 monitoron rrjetet dhe sistemet: alarme, SIEM, analizë trafiku.',b:['Neni 13 c, d','Urdhri 458, pikat 2.2–2.3']},
- {id:'s4',k:'g',x:680,y:196,w:110,h:56,l:['CTI'],who:['an','soc','gbi'],d:'Inteligjenca për kërcënimet nga burime të jashtme (p.sh. MISP, OSINT); ushqen monitorimin e SOC. Grupi i bashkëpunimit për inteligjencën kibernetike shkëmben informacion paralajmërues për tregues potencialë të kërcënimeve kibernetike.',b:['Neni 9 e','Neni 5, pika 13/1','Neni 33/1','Urdhri 458, Aneksi 2']},
- {id:'s5',k:'g',x:825,y:196,w:145,h:56,l:['Data leaks'],who:['an','soc'],d:'Rrjedhje të dhënash të zbuluara, p.sh. në Dark web; lidhen me CTI dhe monitorimin e SOC.',b:['Urdhri 458, pika 2.8','Playbook 11']},
- {id:'q1',k:'c',x:25,y:292,w:170,h:66,l:['Mbledhje informacioni','nga SOC sipas','pyetësorit'],who:['soc'],d:'SOC mbledh informacion nga infrastruktura sipas pyetësorit; përdoret formati i raportit 4-orësh.',b:['Urdhri 299, Aneksi 1']},
- {id:'a1',k:'c',x:30,y:384,w:160,h:46,l:['Vlerësim paraprak'],who:['soc'],d:'Vlerësim i parë i ndikimit sipas parametrave: përdorues të prekur, kohëzgjatje, shtrirje gjeografike, ndërprerje, ndikim ekonomik e shoqëror.',b:['Neni 23.4','Urdhri 299, neni 8.4']},
- {id:'d1',k:'d',cx:110,cy:500,hw:74,hh:46,l:['Incident i','mundshëm?'],who:['soc'],d:'PO: kalon te raportimi i incidentit. JO: rasti dokumentohet dhe kalon te mësimet e nxjerra.',b:['Urdhri 458, Aneksi 1']},
- {id:'d2',k:'d',cx:550,cy:320,hw:66,hh:40,l:['Alarm'],who:['soc'],d:'Pozitiv: raportim incidenti. False positive: kalon te mësimet e nxjerra.',b:['Urdhri 458, pika 2.2']},
- {id:'r1',k:'c',x:470,y:396,w:160,h:46,l:['Raportim incidenti'],who:['soc','rep'],d:'Regjistrimi brenda 30 minutave nga SOC T1 ose CSIRT-i i operatorit, në regjistrin e incidenteve.',b:['Urdhri 458, pika 2.5','Urdhri 299, Aneksi 3–4']},
- {id:'g1',k:'c',x:470,y:466,w:160,h:50,l:['Mbledhje e','informacionit'],who:['soc','ks','min'],d:'Kanale të sigurta, koordinim me CSIRT-in sektorial dhe operatorin, shkëmbim informacioni.',b:['Urdhri 458, pika 2.4']},
- {id:'d3',k:'d',cx:550,cy:590,hw:74,hh:46,l:['Incident i','konfirmuar?'],who:['soc'],d:'PO: krijohet Task Force. JO: kalon te mësimet e nxjerra. Nuk raportohen malware i izoluar në një pajisje, ndërprerje të shkurtra jo kritike, shkelje politikash dhe dobësi të pashfrytëzuara jo kritike.',b:['Urdhri 458, pika 2.3','Urdhri 299, neni 11']},
- {id:'tf',k:'p',x:470,y:660,w:160,h:46,l:['Krijim i Task Force'],who:['soc','an'],d:'Task Force e Analizës dhe Reagimit sipas ndikimit: të paktën 6 ekspertë (i lartë), 4 (mesatar) ose 2 (minimal); koordinohet me Policinë e Shtetit.',b:['Urdhri 299, neni 7, tabela 3','Urdhri 458, pika 2.8']},
- {id:'crime',k:'p',x:690,y:660,w:120,h:46,l:['Krim kibernetik'],who:['an','pol'],d:'Kur dyshohet krim kibernetik, Policia e Shtetit përfshihet menjëherë.',b:['Neni 13 nj','Urdhri 458, Aneksi 1']},
- {id:'police',k:'e',cx:905,cy:683,rx:76,ry:30,l:['Komunikim me','Policinë e Shtetit'],who:['pol','an'],d:'Ruajtja dhe mbledhja e provave në bashkëpunim me Policinë.',b:['Neni 13 nj','Neni 33.3 a']},
- {id:'an',k:'p',x:470,y:730,w:160,h:46,l:['Fillon analizimi'],who:['an','soc'],d:'Shkaku, shtrirja dhe dëmi; artefaktet, origjina e sulmit, rrjedhjet në Dark web dhe degët jashtë vendit.',b:['Urdhri 458, pika 2.8','Neni 13 ë, m']},
- {id:'cat',k:'p',x:470,y:800,w:160,h:50,l:['Kategorizimi i','incidentit'],who:['soc'],d:'12 kategori sipas ENISA-s. Përdorni kategorizuesin më poshtë për ndikimin dhe protokollin.',b:['Urdhri 299, neni 6, tabela 2','Urdhri 458, pika 2.6']},
- {id:'inc',k:'p',x:470,y:874,w:160,h:50,l:['INCIDENT','KIBERNETIK'],who:['soc','an'],d:'Incidenti i konfirmuar dhe i kategorizuar. Formati 4-orësh pyet për statusin: po ndodh, nën kontroll ose ka ndodhur.',b:['Urdhri 299, Aneksi 1']},
- {id:'d4',k:'d',cx:470,cy:1000,hw:64,hh:42,l:['Nën','kontroll'],who:['soc'],d:'Incidenti trajtohet me protokollin që i përket ndikimit.',b:['Urdhri 458, Aneksi 1']},
- {id:'d5',k:'d',cx:630,cy:1000,hw:64,hh:42,l:['Jashtë','kontrolli'],who:['soc','dp'],d:'Kur kërcënimi nuk shmanget dot, Autoriteti propozon shpalljen e krizës.',b:['Neni 28.1']},
- {id:'crisis',k:'m',x:705,y:974,w:140,h:52,l:['Shpallja e','gjendjes së krizës'],who:['dp','km','coord'],d:'Autoriteti i propozon Kryeministrit; Këshilli i Ministrave shpall krizën deri 7 ditë, maksimumi 30.',b:['Neni 28','VKM 814/2025']},
- {id:'ccp',k:'m',x:855,y:969,w:125,h:62,l:['Protokolli i','komunikimit','të krizës'],who:['proj','dp'],d:'Informimi i publikut dhe i palëve gjatë krizës; Drejtori informon Kryeministrin për ecurinë.',b:['Neni 26','Urdhri 229/2025','Neni 28.4']},
- {id:'sup',k:'s',x:855,y:1090,w:125,h:62,l:['Kërkesë për','suport nga palë','të treta'],who:['prt','coord','ce'],d:'Suport nga partnerët kombëtarë dhe ndërkombëtarë; CERT-i me propozim të Drejtorit të Përgjithshëm.',b:['Nenet 33–34','Neni 29','Urdhri 299, tabela 3']},
- {id:'kp',k:'m',x:400,y:1088,w:140,h:46,l:['Kategorizim','protokolli'],who:['soc','an'],d:'Protokolli zgjidhet sipas ndikimit në Urdhrin 299: i verdhë për minimal, portokalli për mesatar, i kuq për të lartë. Edhe rruga e krizës kthehet këtu.',b:['Urdhri 299, nenet 5 dhe 7']},
- {id:'py',k:'py',x:185,y:1180,w:140,h:50,l:['Protokolli','i verdhë'],who:['soc','busA','busC','busD'],d:'Ndikim minimal. Të paktën 2 ekspertë; procedurat e zakonshme operative; pa raport 72-orësh.',b:['Urdhri 299, neni 5.5','Urdhri 299, tabela 3']},
- {id:'po',k:'po',x:340,y:1180,w:140,h:50,l:['Protokolli','portokalli'],who:['soc','an','pol'],d:'Ndikim mesatar. Të paktën 4 ekspertë: rikuperim, siguri rrjeti, mbrojtje e të dhënave. Incident i rëndësishëm: përditësim brenda 72 orëve.',b:['Urdhri 299, neni 8.2','Urdhri 299, tabela 3']},
- {id:'pr',k:'pr',x:495,y:1180,w:140,h:50,l:['Protokolli','i kuq'],who:['soc','an','pol','prt','ce','dp'],d:'Ndikim i lartë. Të paktën 6 ekspertë dhe përfaqësues të infrastrukturës; Policia; partnerët; CERT-i me propozim të Drejtorit. Përditësim brenda 72 orëve.',b:['Urdhri 299, tabela 3','Neni 23.3']},
- {id:'pk',k:'pk',x:650,y:1180,w:140,h:50,l:['Protokolli','i zi'],who:['dp','km'],d:'Urdhri 299 ka vetëm tri nivele ndikimi dhe skema nuk tregon hap pas protokollit të zi. Ka shumë mundësi të jetë niveli i krizës (neni 28), por duhet konfirmuar.',b:['Urdhri 458, Aneksi 1']},
- {id:'ctrl',k:'p',x:380,y:1262,w:240,h:50,l:['Kontrolli dhe zgjidhja','ndaj incidentit / impakti'],who:['soc','an','ks','min'],d:'Izolim, analizë forensic dhe pastrim sipas playbook-ut, me listat kontrolluese të izolimit dhe fshirjes.',b:['Urdhri 458, pikat 2.9–2.10.2']},
- {id:'rec',k:'p',x:400,y:1336,w:200,h:46,l:['Rimëkëmbja ndaj incidentit'],who:['ks','min','soc'],d:'Rikthim nga kopje rezervë të pastra dhe monitorim; CSIRT-i sektorial asiston operatorët.',b:['Urdhri 458, pika 2.10.3','Neni 16 e']},
- {id:'close',k:'p',x:420,y:1404,w:460,h:40,l:['Mbyllja e incidentit'],who:['soc','rep'],d:'Raporti përfundimtar te CSIRT-i Kombëtar brenda 1 muaji; raport progresi nëse incidenti vazhdon.',b:['Neni 23.5–6','Urdhri 299, neni 8.5–6']},
- {id:'inv',k:'p',x:420,y:1458,w:460,h:40,l:['Investigim dhe monitorim i mëtejshëm'],who:['an','soc'],d:'Hetimi vazhdon dhe sistemet monitorohen për aktivitet të dyshimtë.',b:['Urdhri 458, Aneksi 1','Neni 13 ë']},
- {id:'rev',k:'p',x:420,y:1512,w:460,h:40,l:['Rishikim dhe analizë'],who:['stat','comp'],d:'Të dhënat hyjnë në regjistrin e incidenteve të AKSK për parandalim dhe statistika; mangësitë kthehen në masa korrigjuese.',b:['Urdhri 299, neni 13','Neni 43']},
- {id:'ll',k:'l',x:15,y:1572,w:980,h:46,l:['Mësimet e nxjerra (lessons learned) · përmirësime · rekomandime'],who:['stat','comp','soc'],d:'Brenda dy javësh. Këtu përfundojnë edhe alarmet e rreme dhe incidentet e pakonfirmuara.',b:['Urdhri 458, pika 2.11']}
+ {id:'plan',k:'p',x:260,y:16,w:480,h:54,tl:['Plani i veprimit ndaj incidentit kibernetik'],ic:'cert',l:['Plani i veprimit ndaj incidentit kibernetik'],who:['dp','soc'],d:'Skema e Aneksit 1 të Urdhrit 458: rrjedha e çdo incidenti, nga njoftimi te mësimet e nxjerra.',b:['Urdhri 458, Aneksi 1','Neni 22 i ligjit']},
+ {id:'r0',k:'p',x:345,y:96,w:310,h:66,tl:['Raportim incidenti'],sb:'Platforma, shkresa, e-maili, telefoni',ic:'alert',l:['Raportim incidenti'],who:['soc','rep'],d:'Hyrja e çdo njoftimi te CSIRT-i Kombëtar: platforma e raportimit, shkresa zyrtare, e-maili ose telefoni i dedikuar.',b:['Urdhri 299, neni 9','Urdhri 458, pika 2.2']},
+ {id:'s1',k:'p',x:37,y:210,w:166,h:88,v:1,tl:['Nga','infrastrukturat'],ic:'server',l:['Nga','infrastrukturat'],who:['busA','busC','busD','rep','soc'],d:'Operatori IKI/IRI raporton te CSIRT-i Kombëtar dhe sektorial brenda 4 orëve dhe vë në dispozicion kopjen e log-eve.',b:['Neni 23.3','Urdhri 299, neni 8.1']},
+ {id:'s2',k:'p',x:227,y:210,w:166,h:88,v:1,tl:['Zbulim nga','palë të treta'],ic:'globe',l:['Zbulim nga','palë të treta'],who:['prt','soc'],d:'Njoftime nga partnerët kombëtarë ose ndërkombëtarë, media dhe rrjetet sociale. Subjektet e tjera mund të raportojnë vullnetarisht.',b:['Urdhri 458, pika 2.2','Urdhri 299, neni 10']},
+ {id:'s3',k:'p',x:417,y:210,w:166,h:88,v:1,tl:['Monitorimi dhe','detektimi i SOC'],ic:'radar',l:['Monitorimi dhe','detektimi i SOC'],who:['soc'],d:'SOC T1 monitoron rrjetet dhe sistemet: alarme, SIEM, analizë trafiku.',b:['Neni 13 c, d','Urdhri 458, pikat 2.2–2.3']},
+ {id:'s4',k:'p',x:607,y:210,w:166,h:88,v:1,tl:['CTI'],sb:'MISP, OSINT',ic:'lens',l:['CTI'],who:['an','soc','gbi'],d:'Inteligjenca për kërcënimet nga burime të jashtme (p.sh. MISP, OSINT); ushqen monitorimin e SOC. Grupi i bashkëpunimit për inteligjencën kibernetike shkëmben informacion paralajmërues për tregues potencialë të kërcënimeve kibernetike.',b:['Neni 9 e','Neni 5, pika 13/1','Neni 33/1','Urdhri 458, Aneksi 2']},
+ {id:'s5',k:'p',x:797,y:210,w:166,h:88,v:1,tl:['Data leaks'],sb:'P.sh. Dark web',ic:'drop',l:['Data leaks'],who:['an','soc'],d:'Rrjedhje të dhënash të zbuluara, p.sh. në Dark web; lidhen me CTI dhe monitorimin e SOC.',b:['Urdhri 458, pika 2.8','Playbook 11']},
+ {id:'q1',k:'p',x:14,y:322,w:212,h:86,tl:['Mbledhje','informacioni'],sb:'SOC, sipas pyetësorit',ic:'check',l:['Mbledhje informacioni','nga SOC sipas','pyetësorit'],who:['soc'],d:'SOC mbledh informacion nga infrastruktura sipas pyetësorit; përdoret formati i raportit 4-orësh.',b:['Urdhri 299, Aneksi 1']},
+ {id:'a1',k:'p',x:14,y:432,w:212,h:62,tl:['Vlerësim paraprak'],sb:'Ndikimi, neni 23.4',ic:'chart',l:['Vlerësim paraprak'],who:['soc'],d:'Vlerësim i parë i ndikimit sipas parametrave: përdorues të prekur, kohëzgjatje, shtrirje gjeografike, ndërprerje, ndikim ekonomik e shoqëror.',b:['Neni 23.4','Urdhri 299, neni 8.4']},
+ {id:'d1',k:'d',cx:120,cy:568,hw:92,hh:50,tl:['Incident i','mundshëm?'],l:['Incident i','mundshëm?'],who:['soc'],d:'PO: kalon te raportimi i incidentit. JO: rasti dokumentohet dhe kalon te mësimet e nxjerra.',b:['Urdhri 458, Aneksi 1']},
+ {id:'d2',k:'d',cx:500,cy:374,hw:80,hh:44,tl:['Alarm'],l:['Alarm'],who:['soc'],d:'Pozitiv: raportim incidenti. False positive: kalon te mësimet e nxjerra.',b:['Urdhri 458, pika 2.2']},
+ {id:'r1',k:'p',x:345,y:454,w:310,h:62,tl:['Raportim incidenti'],sb:'Regjistrimi brenda 30 minutave',ic:'cert',l:['Raportim incidenti'],who:['soc','rep'],d:'Regjistrimi brenda 30 minutave nga SOC T1 ose CSIRT-i i operatorit, në regjistrin e incidenteve.',b:['Urdhri 458, pika 2.5','Urdhri 299, Aneksi 3–4']},
+ {id:'g1',k:'p',x:345,y:540,w:310,h:62,tl:['Mbledhje e informacionit'],sb:'Kanale të sigurta, koordinim',ic:'net',l:['Mbledhje e','informacionit'],who:['soc','ks','min'],d:'Kanale të sigurta, koordinim me CSIRT-in sektorial dhe operatorin, shkëmbim informacioni.',b:['Urdhri 458, pika 2.4']},
+ {id:'d3',k:'d',cx:500,cy:676,hw:92,hh:50,tl:['Incident i','konfirmuar?'],l:['Incident i','konfirmuar?'],who:['soc'],d:'PO: krijohet Task Force. JO: kalon te mësimet e nxjerra. Nuk raportohen malware i izoluar në një pajisje, ndërprerje të shkurtra jo kritike, shkelje politikash dhe dobësi të pashfrytëzuara jo kritike.',b:['Urdhri 458, pika 2.3','Urdhri 299, neni 11']},
+ {id:'tf',k:'p',x:345,y:752,w:310,h:62,tl:['Krijim i Task Force'],sb:'Të paktën 6, 4 ose 2 ekspertë',ic:'users',l:['Krijim i Task Force'],who:['soc','an'],d:'Task Force e Analizës dhe Reagimit sipas ndikimit: të paktën 6 ekspertë (i lartë), 4 (mesatar) ose 2 (minimal); koordinohet me Policinë e Shtetit.',b:['Urdhri 299, neni 7, tabela 3','Urdhri 458, pika 2.8']},
+ {id:'crime',k:'p',x:690,y:752,w:273,h:62,tl:['Krim kibernetik'],sb:'Kur ka dyshim për krim',ic:'lock',l:['Krim kibernetik'],who:['an','pol'],d:'Kur dyshohet krim kibernetik, Policia e Shtetit përfshihet menjëherë.',b:['Neni 13 nj','Urdhri 458, Aneksi 1']},
+ {id:'police',k:'p',x:690,y:838,w:273,h:62,tl:['Komunikim me','Policinë e Shtetit'],ic:'shield',l:['Komunikim me','Policinë e Shtetit'],who:['pol','an'],d:'Ruajtja dhe mbledhja e provave në bashkëpunim me Policinë.',b:['Neni 13 nj','Neni 33.3 a']},
+ {id:'an',k:'p',x:345,y:838,w:310,h:62,tl:['Fillon analizimi'],sb:'Shkaku, shtrirja dhe dëmi',ic:'lens',l:['Fillon analizimi'],who:['an','soc'],d:'Shkaku, shtrirja dhe dëmi; artefaktet, origjina e sulmit, rrjedhjet në Dark web dhe degët jashtë vendit.',b:['Urdhri 458, pika 2.8','Neni 13 ë, m']},
+ {id:'cat',k:'p',x:345,y:924,w:310,h:62,tl:['Kategorizimi i incidentit'],sb:'12 kategori sipas ENISA-s',ic:'layers',l:['Kategorizimi i','incidentit'],who:['soc'],d:'12 kategori sipas ENISA-s. Përdorni kategorizuesin më poshtë për ndikimin dhe protokollin.',b:['Urdhri 299, neni 6, tabela 2','Urdhri 458, pika 2.6']},
+ {id:'inc',k:'p',x:345,y:1010,w:310,h:62,tl:['Incident kibernetik'],sb:'I konfirmuar dhe i kategorizuar',ic:'alert',l:['INCIDENT','KIBERNETIK'],who:['soc','an'],d:'Incidenti i konfirmuar dhe i kategorizuar. Formati 4-orësh pyet për statusin: po ndodh, nën kontroll ose ka ndodhur.',b:['Urdhri 299, Aneksi 1']},
+ {id:'d4',k:'d',cx:404,cy:1146,hw:84,hh:48,tl:['Nën','kontroll'],l:['Nën','kontroll'],who:['soc'],d:'Incidenti trajtohet me protokollin që i përket ndikimit.',b:['Urdhri 458, Aneksi 1']},
+ {id:'d5',k:'d',cx:596,cy:1146,hw:84,hh:48,tl:['Jashtë','kontrolli'],l:['Jashtë','kontrolli'],who:['soc','dp'],d:'Kur kërcënimi nuk shmanget dot, Autoriteti propozon shpalljen e krizës.',b:['Neni 28.1']},
+ {id:'crisis',k:'p',x:704,y:1104,w:259,h:84,tl:['Shpallja e','gjendjes së krizës'],sb:'Deri 7 ditë, maksimumi 30',ic:'gov',l:['Shpallja e','gjendjes së krizës'],who:['dp','km','coord'],d:'Autoriteti i propozon Kryeministrit; Këshilli i Ministrave shpall krizën deri 7 ditë, maksimumi 30.',b:['Neni 28','VKM 814/2025']},
+ {id:'ccp',k:'p',x:704,y:1212,w:259,h:62,tl:['Protokolli i','komunikimit të krizës'],ic:'mega',l:['Protokolli i','komunikimit','të krizës'],who:['proj','dp'],d:'Informimi i publikut dhe i palëve gjatë krizës; Drejtori informon Kryeministrin për ecurinë.',b:['Neni 26','Urdhri 229/2025','Neni 28.4']},
+ {id:'sup',k:'p',x:704,y:1298,w:259,h:62,tl:['Kërkesë për suport','nga palë të treta'],ic:'link',l:['Kërkesë për','suport nga palë','të treta'],who:['prt','coord','ce'],d:'Suport nga partnerët kombëtarë dhe ndërkombëtarë; CERT-i me propozim të Drejtorit të Përgjithshëm.',b:['Nenet 33–34','Neni 29','Urdhri 299, tabela 3']},
+ {id:'kp',k:'p',x:270,y:1212,w:268,h:62,tl:['Kategorizim protokolli'],sb:'Sipas ndikimit, Urdhri 299',ic:'layers',l:['Kategorizim','protokolli'],who:['soc','an'],d:'Protokolli zgjidhet sipas ndikimit në Urdhrin 299: i verdhë për minimal, portokalli për mesatar, i kuq për të lartë. Edhe rruga e krizës kthehet këtu.',b:['Urdhri 299, nenet 5 dhe 7']},
+ {id:'py',k:'py',x:214,y:1406,w:176,h:86,tl:['Protokolli','i verdhë'],sb:'Ndikim minimal',l:['Protokolli','i verdhë'],who:['soc','busA','busC','busD'],d:'Ndikim minimal. Të paktën 2 ekspertë; procedurat e zakonshme operative; pa raport 72-orësh.',b:['Urdhri 299, neni 5.5','Urdhri 299, tabela 3']},
+ {id:'po',k:'po',x:405,y:1406,w:176,h:86,tl:['Protokolli','portokalli'],sb:'Ndikim mesatar',l:['Protokolli','portokalli'],who:['soc','an','pol'],d:'Ndikim mesatar. Të paktën 4 ekspertë: rikuperim, siguri rrjeti, mbrojtje e të dhënave. Incident i rëndësishëm: përditësim brenda 72 orëve.',b:['Urdhri 299, neni 8.2','Urdhri 299, tabela 3']},
+ {id:'pr',k:'pr',x:596,y:1406,w:176,h:86,tl:['Protokolli','i kuq'],sb:'Ndikim i lartë',l:['Protokolli','i kuq'],who:['soc','an','pol','prt','ce','dp'],d:'Ndikim i lartë. Të paktën 6 ekspertë dhe përfaqësues të infrastrukturës; Policia; partnerët; CERT-i me propozim të Drejtorit. Përditësim brenda 72 orëve.',b:['Urdhri 299, tabela 3','Neni 23.3']},
+ {id:'pk',k:'pk',x:787,y:1406,w:176,h:86,tl:['Protokolli','i zi'],sb:'Për t’u konfirmuar',l:['Protokolli','i zi'],who:['dp','km'],d:'Urdhri 299 ka vetëm tri nivele ndikimi dhe skema nuk tregon hap pas protokollit të zi. Ka shumë mundësi të jetë niveli i krizës (neni 28), por duhet konfirmuar.',b:['Urdhri 458, Aneksi 1']},
+ {id:'ctrl',k:'p',x:300,y:1536,w:400,h:62,tl:['Kontrolli dhe zgjidhja'],sb:'ndaj incidentit / impakti',ic:'check',l:['Kontrolli dhe zgjidhja','ndaj incidentit / impakti'],who:['soc','an','ks','min'],d:'Izolim, analizë forensic dhe pastrim sipas playbook-ut, me listat kontrolluese të izolimit dhe fshirjes.',b:['Urdhri 458, pikat 2.9–2.10.2']},
+ {id:'rec',k:'p',x:300,y:1622,w:400,h:62,tl:['Rimëkëmbja ndaj incidentit'],sb:'Nga kopje rezervë të pastra, me monitorim',ic:'back',l:['Rimëkëmbja ndaj incidentit'],who:['ks','min','soc'],d:'Rikthim nga kopje rezervë të pastra dhe monitorim; CSIRT-i sektorial asiston operatorët.',b:['Urdhri 458, pika 2.10.3','Neni 16 e']},
+ {id:'close',k:'p',x:300,y:1708,w:400,h:62,tl:['Mbyllja e incidentit'],sb:'Raporti përfundimtar brenda 1 muaji',ic:'flag',l:['Mbyllja e incidentit'],who:['soc','rep'],d:'Raporti përfundimtar te CSIRT-i Kombëtar brenda 1 muaji; raport progresi nëse incidenti vazhdon.',b:['Neni 23.5–6','Urdhri 299, neni 8.5–6']},
+ {id:'inv',k:'p',x:300,y:1794,w:400,h:62,tl:['Investigim dhe monitorim i mëtejshëm'],sb:'Për aktivitet të dyshimtë',ic:'radar',l:['Investigim dhe monitorim i mëtejshëm'],who:['an','soc'],d:'Hetimi vazhdon dhe sistemet monitorohen për aktivitet të dyshimtë.',b:['Urdhri 458, Aneksi 1','Neni 13 ë']},
+ {id:'rev',k:'p',x:300,y:1880,w:400,h:62,tl:['Rishikim dhe analizë'],sb:'Regjistri i incidenteve dhe statistikat',ic:'chart',l:['Rishikim dhe analizë'],who:['stat','comp'],d:'Të dhënat hyjnë në regjistrin e incidenteve të AKSK për parandalim dhe statistika; mangësitë kthehen në masa korrigjuese.',b:['Urdhri 299, neni 13','Neni 43']},
+ {id:'ll',k:'p',x:14,y:1968,w:978,h:66,tl:['Mësimet e nxjerra (lessons learned)'],sb:'Përmirësime · rekomandime',ic:'bulb',l:['Mësimet e nxjerra (lessons learned) · përmirësime · rekomandime'],who:['stat','comp','soc'],d:'Brenda dy javësh. Këtu përfundojnë edhe alarmet e rreme dhe incidentet e pakonfirmuara.',b:['Urdhri 458, pika 2.11']}
 ];
 const FCI=Object.fromEntries(FC.map(n=>[n.id,n]));
 const FE=[
- {p:[[550,146],[550,170]],na:1},{p:[[110,170],[897.5,170]],na:1},{p:[[110,170],[110,196]]},{p:[[300,170],[300,196]]},{p:[[550,170],[550,196]]},{p:[[735,170],[735,196]]},{p:[[897.5,170],[897.5,196]]},
- {p:[[630,224],[680,224]],both:1},{p:[[790,224],[825,224]],both:1},
- {p:[[110,252],[110,292]]},{p:[[110,358],[110,384]]},{p:[[110,430],[110,454]]},
- {p:[[184,500],[400,500],[400,419],[470,419]],l:['PO',196,492]},
- {p:[[110,546],[110,1572]],l:['JO',118,568]},
- {p:[[300,252],[300,320],[484,320]]},{p:[[550,252],[550,280]]},
- {p:[[550,360],[550,396]],l:['Pozitiv',558,384]},
- {p:[[616,320],[990,320],[990,1572]],l:['False positive',640,312]},
- {p:[[550,442],[550,466]]},{p:[[550,516],[550,544]]},
- {p:[[476,590],[160,590],[160,1572]],l:['JO',446,582]},
- {p:[[550,636],[550,660]],l:['PO',558,652]},
- {p:[[630,683],[690,683]]},{p:[[810,683],[829,683]]},
- {p:[[550,706],[550,730]]},{p:[[550,776],[550,800]]},{p:[[550,850],[550,874]]},
- {p:[[520,924],[520,940],[470,940],[470,958]]},{p:[[580,924],[580,940],[630,940],[630,958]]},
- {p:[[694,1000],[705,1000]]},{p:[[845,1000],[855,1000]]},
- {p:[[917.5,1031],[917.5,1090]]},{p:[[917.5,1060],[520,1060],[520,1088]]},
- {p:[[470,1042],[470,1088]]},
- {p:[[470,1134],[470,1156]],na:1},{p:[[255,1156],[720,1156]],na:1},{p:[[255,1156],[255,1180]]},{p:[[410,1156],[410,1180]]},{p:[[565,1156],[565,1180]]},{p:[[720,1156],[720,1180]]},
- {p:[[255,1230],[255,1287],[380,1287]]},{p:[[410,1230],[410,1262]]},{p:[[565,1230],[565,1262]]},
- {p:[[500,1312],[500,1336]]},{p:[[500,1382],[500,1393],[650,1393],[650,1404]]},{p:[[650,1444],[650,1458]]},{p:[[650,1498],[650,1512]]},{p:[[650,1552],[650,1572]]}
+ {f:'r0',t:'s1',p:[[500,162],[500,186],[120,186],[120,210]]},{f:'r0',t:'s2',p:[[500,162],[500,186],[310,186],[310,210]]},{f:'r0',t:'s3',p:[[500,162],[500,210]]},{f:'r0',t:'s4',p:[[500,162],[500,186],[690,186],[690,210]]},{f:'r0',t:'s5',p:[[500,162],[500,186],[880,186],[880,210]]},
+ {f:'s3',t:'s4',p:[[583,254],[607,254]],both:1},{f:'s4',t:'s5',p:[[773,254],[797,254]],both:1},
+ {f:'s1',t:'q1',p:[[120,298],[120,322]]},{f:'q1',t:'a1',p:[[120,408],[120,432]]},{f:'a1',t:'d1',p:[[120,494],[120,518]]},
+ {f:'d1',t:'r1',p:[[212,568],[284,568],[284,485],[345,485]],l:['PO',222,560]},
+ {f:'d1',t:'ll',p:[[120,618],[120,1968]],l:['JO',130,642]},
+ {f:'s2',t:'d2',p:[[310,298],[310,374],[420,374]]},{f:'s3',t:'d2',p:[[500,298],[500,330]]},
+ {f:'d2',t:'r1',p:[[500,418],[500,454]],l:['Pozitiv',511,440]},
+ {f:'d2',t:'ll',p:[[580,374],[978,374],[978,1968]],l:['False positive',594,365]},
+ {f:'r1',t:'g1',p:[[500,516],[500,540]]},{f:'g1',t:'d3',p:[[500,602],[500,626]]},
+ {f:'d3',t:'ll',p:[[408,676],[190,676],[190,1968]],l:['JO',380,667]},
+ {f:'d3',t:'tf',p:[[500,726],[500,752]],l:['PO',511,744]},
+ {f:'tf',t:'crime',p:[[655,783],[690,783]]},{f:'crime',t:'police',p:[[826,814],[826,838]]},
+ {f:'tf',t:'an',p:[[500,814],[500,838]]},{f:'an',t:'cat',p:[[500,900],[500,924]]},{f:'cat',t:'inc',p:[[500,986],[500,1010]]},
+ {f:'inc',t:'d4',p:[[404,1072],[404,1098]]},{f:'inc',t:'d5',p:[[596,1072],[596,1098]]},
+ {f:'d5',t:'crisis',p:[[680,1146],[704,1146]]},{f:'crisis',t:'ccp',p:[[833,1188],[833,1212]]},{f:'ccp',t:'sup',p:[[833,1274],[833,1298]]},
+ {f:'ccp',t:'kp',p:[[704,1243],[538,1243]]},{f:'d4',t:'kp',p:[[404,1194],[404,1212]]},
+ {f:'kp',t:'py',p:[[404,1274],[404,1382],[302,1382],[302,1406]]},{f:'kp',t:'po',p:[[404,1274],[404,1382],[493,1382],[493,1406]]},{f:'kp',t:'pr',p:[[404,1274],[404,1382],[684,1382],[684,1406]]},{f:'kp',t:'pk',p:[[404,1274],[404,1382],[875,1382],[875,1406]]},
+ {f:'py',t:'ctrl',p:[[302,1492],[302,1514],[420,1514],[420,1536]]},{f:'po',t:'ctrl',p:[[493,1492],[493,1536]]},{f:'pr',t:'ctrl',p:[[684,1492],[684,1514],[580,1514],[580,1536]]},
+ {f:'ctrl',t:'rec',p:[[500,1598],[500,1622]]},{f:'rec',t:'close',p:[[500,1684],[500,1708]]},{f:'close',t:'inv',p:[[500,1770],[500,1794]]},{f:'inv',t:'rev',p:[[500,1856],[500,1880]]},{f:'rev',t:'ll',p:[[500,1942],[500,1968]]}
 ];
+/* hapi i mëparshëm në rrugën kryesore; pas protokolleve rruga ndjek rezultatin e kategorizuesit */
+const SKPREV={s1:'r0',s2:'r0',s3:'r0',s4:'r0',s5:'r0',q1:'s1',a1:'q1',d1:'a1',d2:'s3',r1:'d2',g1:'r1',d3:'g1',tf:'d3',crime:'tf',police:'crime',an:'tf',cat:'an',inc:'cat',d4:'inc',d5:'inc',crisis:'d5',ccp:'crisis',sup:'ccp',kp:'d4',py:'kp',po:'kp',pr:'kp',pk:'kp',rec:'ctrl',close:'rec',inv:'close',rev:'inv',ll:'rev'};
+const SKIC={...ICON,
+ users:'<circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3.2 2.4-5.2 5.5-5.2s5.5 2 5.5 5.2M16 5.2a3 3 0 0 1 0 5.6M17.5 14c2 .6 3.2 2.3 3.2 5"/>',
+ lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/>',
+ layers:'<path d="M12 4l8 4-8 4-8-4z"/><path d="M4 12l8 4 8-4M4 16l8 4 8-4"/>',
+ mega:'<path d="M4 10v4h3l8 4V6l-8 4z"/><path d="M18 9.5a3.5 3.5 0 0 1 0 5M7 14l1 5h2"/>',
+ back:'<path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 4v4.5h4.5M12 8v4l3 2"/>',
+ bulb:'<path d="M9 17a6 6 0 1 1 6 0v1.5H9z"/><path d="M10 21h4"/>',
+ drop:'<path d="M12 3.5c3.4 4 5.5 6.9 5.5 9.8a5.5 5.5 0 0 1-11 0c0-2.9 2.1-5.8 5.5-9.8z"/><path d="M12 16.2a2.6 2.6 0 0 1-2.6-2.6"/>',
+ flag:'<path d="M6 21V4"/><path d="M6 5h11l-2.5 3.5L17 12H6"/>'
+};
 const CAT=[
  {t:'Përmbajtje abuzive',s:[{n:'Spam',k:{a:'y'}},{n:'Të folurit e dëmshëm',k:{a:'y'}},{n:'Përmbajtje online e dhunshme, seksuale ose bullizuese ndaj fëmijëve',k:{a:'o'}},{n:'Keqinformimi me dashje',k:{a:'o'}}]},
  {t:'Kod keqdashës',s:['Virus','Worm','Trojan','Spyware','Dialler','Rootkit','Ransomware','Fshirja e të dhënave (wiper)'].map(n=>({n,k:{c:'r',t:'o'}}))},
@@ -1202,36 +1236,47 @@ const PCOL={y:'#f5d90a',o:'#ff8a00',r:'#ff3b3b'},LVL={y:'minimal',o:'mesatar',r:
 const SCOPE={c:'Shërbime kritike',i:'Shërbime të rëndësishme',t:'Shërbime të tjera'};
 const TFX={y:'Të paktën 2 ekspertë në gatishmëri; koordinim me Policinë dhe ligjzbatuesit.',o:'Të paktën 4 ekspertë: rikuperim i sistemit, siguri rrjeti, mbrojtje e të dhënave; koordinim me Policinë.',r:'Të paktën 6 ekspertë: monitorim e reagim, mbrojtje e menaxhim, simulime, hetim, plus përfaqësues të infrastrukturës; Policia, partnerët dhe, me propozim të Drejtorit, CERT-i.'};
 const PBT=['Përmbajtja abuzive','Kod keqdashës','Mbledhja e informacionit','Përpjekjet për ndërhyrje','Ndërhyrjet','Sulmet vëllimore','Siguria e përmbajtjes së informacionit','Mashtrimi','Dobësitë','Kriptominimi','Rrjedhja e të dhënave','Të tjera'];
-let skSel='r0',kc=1,ksi=6,kscope='c',skView=innerWidth<900?'list':'dia';
+let kc=1,ksi=6,kscope='c',skView=innerWidth<900?'list':'dia',skSel=skView==='list'?'r0':'pr';
+const katCol=()=>{const k=(CAT[kc].s[ksi]||CAT[kc].s[0]).k;return k[kscope]||Object.values(k)[0]};
+function skRoute(id){const r=[];let c=id;while(c&&!r.includes(c)){r.unshift(c);c=c==='ctrl'?'p'+katCol():SKPREV[c]}return r}
+const upq=s=>s.toLocaleUpperCase('sq');
+const skIcon=n=>n.ic?'<svg class="ski-ic" viewBox="0 0 24 24" aria-hidden="true">'+SKIC[n.ic]+'</svg>':n.k==='d'?'<svg class="ski-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l8.5 8.5-8.5 8.500L3.5 12z"/></svg>':'<i class="skm sk-'+n.k+'"></i>';
 const SKG=[['Hyrja e njoftimeve',['r0','s1','s2','s3','s4','s5']],['Rruga nga infrastruktura',['q1','a1','d1']],['Alarmi',['d2']],['Rruga kryesore',['r1','g1','d3','tf','crime','police','an','cat','inc']],['Nën kontroll apo jashtë?',['d4','d5']],['Kriza',['crisis','ccp','sup']],['Protokollet',['kp','py','po','pr','pk']],['Trajtimi dhe mbyllja',['ctrl','rec','close','inv','rev','ll']]];
 const nodeName=id=>D[id]?D[id].full:TOP[id]?TOP[id].t:id==='rep'?'Linja e raportimit te CSIRT-i Kombëtar':id==='busA'?'CSIRT-et sektoriale pranë Autoritetit':id==='busC'?'CSIRT-i sektorial qeveritar pranë AKSHI':id==='busD'?'Sektorët pa CSIRT të caktuar (pika 6)':/^[ab]\d/.test(id)?(id[0]==='a'?SA:SB)[+id.slice(1)].lab:id;
-function fcNode(n){const on=n.id===skSel?' on':'';let sh,cx,cy;
- if(n.k==='d'){cx=n.cx;cy=n.cy;sh='<polygon points="'+cx+','+(cy-n.hh)+' '+(cx+n.hw)+','+cy+' '+cx+','+(cy+n.hh)+' '+(cx-n.hw)+','+cy+'"/>'}
- else if(n.k==='e'){cx=n.cx;cy=n.cy;sh='<ellipse cx="'+cx+'" cy="'+cy+'" rx="'+n.rx+'" ry="'+n.ry+'"/>'}
- else{cx=n.x+n.w/2;cy=n.y+n.h/2;sh='<rect x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="9"/>'}
- const L=n.l.length;return '<g class="fn fn-'+n.k+on+'" data-fc="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.l.join(' '))+'">'+sh+n.l.map((t,i)=>'<text x="'+cx+'" y="'+(cy-(L-1)*8.5+5+i*17).toFixed(1)+'" text-anchor="middle">'+esc(t)+'</text>').join('')+'</g>'}
-function fcSVG(){let s='<svg viewBox="0 0 1000 1630" role="group" aria-label="Skema e menaxhimit të incidentit kibernetik"><defs><marker id="fa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6f7f91"/></marker></defs>';
- FE.forEach(e=>{s+='<path class="fe" d="'+rp(e.p,10)+'"'+(e.na?'':' marker-end="url(#fa)"')+(e.both?' marker-start="url(#fa)"':'')+'/>';if(e.l)s+='<text class="fel" x="'+e.l[1]+'" y="'+e.l[2]+'">'+esc(e.l[0])+'</text>'});
- FC.forEach(n=>{s+=fcNode(n)});return s+'</svg>'}
+function fcNode(n){const lab='" data-fc="'+n.id+'" tabindex="0" role="button" aria-label="'+esc(n.l.join(' '))+'">',L=n.tl.length;
+ if(n.k==='d')return '<g class="fn fn-d'+lab+'<polygon points="'+n.cx+','+(n.cy-n.hh)+' '+(n.cx+n.hw)+','+n.cy+' '+n.cx+','+(n.cy+n.hh)+' '+(n.cx-n.hw)+','+n.cy+'"/>'+n.tl.map((t,i)=>'<text class="ft" x="'+n.cx+'" y="'+(n.cy-(L-1)*9+5.5+i*18)+'" text-anchor="middle">'+esc(upq(t))+'</text>').join('')+'</g>';
+ const V=n.v,nw=n.w<220,cy=V?n.y+24:n.y+n.h/2,y0=V?n.y+54:cy-(L*18.5+(n.sb?17:0))/2+14,ix=n.x+(nw?12:15),tx=V?ix+1:n.x+(nw?44:50);
+ const mark=n.ic?'<g class="fic" transform="translate('+ix+' '+(cy-12)+')">'+SKIC[n.ic]+'</g>':'<rect class="fdot sk-'+n.k+'" x="'+(ix+1)+'" y="'+(cy-10)+'" width="20" height="20" rx="6"/>';
+ return '<g class="fn fn-'+n.k+lab+'<rect class="fb" x="'+n.x+'" y="'+n.y+'" width="'+n.w+'" height="'+n.h+'" rx="12"/>'+mark+n.tl.map((t,i)=>'<text class="ft" x="'+tx+'" y="'+(y0+i*18.5).toFixed(1)+'">'+esc(upq(t))+'</text>').join('')+(n.sb?'<text class="fs" x="'+tx+'" y="'+(y0+(L-1)*18.5+17.5).toFixed(1)+'">'+esc(n.sb)+'</text>':'')+'</g>'}
+function fcSVG(){const mk=(id,c)=>'<marker id="'+id+'" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="'+c+'"/></marker>';
+ let s='<svg viewBox="0 0 1006 2036" role="group" aria-label="Skema e menaxhimit të incidentit kibernetik"><defs>'+mk('fa','#6b6b72')+mk('fb','#ff5a1f')+'</defs><g id="fes">';
+ FE.forEach((e,i)=>{s+='<g class="fe" data-e="'+i+'"><path d="'+rp(e.p,10)+'"'+(e.both?' class="both"':'')+'/>'+(e.l?'<text x="'+e.l[1]+'" y="'+e.l[2]+'">'+esc(e.l[0])+'</text>':'')+'</g>'});
+ s+='</g>';FC.forEach(n=>{s+=fcNode(n)});return s+'</svg>'}
+/* ndez rrugën nga njoftimi deri te hapi i zgjedhur */
+function skLit(){const V=$('skv'),g=V.querySelector('#fes');if(!g)return;const r=skRoute(skSel);
+ V.querySelectorAll('.fn').forEach(e=>{e.classList.toggle('lit',r.includes(e.dataset.fc));e.classList.toggle('on',e.dataset.fc===skSel)});
+ g.querySelectorAll('.fe').forEach(e=>{const x=FE[+e.dataset.e],k=r.indexOf(x.t);e.classList.toggle('lit',k>0&&r[k-1]===x.f)});
+ g.querySelectorAll('.fe.lit').forEach(e=>g.appendChild(e))}
 function skDetail(id,inl){const n=FCI[id];return (inl?'':'<div class="kind">Hapi në skemë</div><h3>'+esc(n.l.join(' '))+'</h3>')+'<p>'+esc(n.d)+'</p><h4>Baza</h4><div class="tagl">'+n.b.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>'+
  (n.who&&n.who.length?'<h4>Kush vepron</h4><div class="tagl">'+n.who.map(w=>'<span>'+esc(nodeName(w))+'</span>').join('')+'</div><button class="btn2" data-see="'+id+'">Shiko në hartë</button>':'')}
 function katHTML(){const c=CAT[kc];if(ksi>=c.s.length)ksi=0;const sb=c.s[ksi],keys=Object.keys(sb.k);if(!keys.includes(kscope))kscope=keys[0];const col=sb.k[kscope],sig=kc<11&&col!=='y';
  return '<label for="kc">Kategoria (neni 6)</label><select id="kc">'+CAT.map((x,i)=>'<option value="'+i+'"'+(i===kc?' selected':'')+'>'+(i+1)+'. '+esc(x.t)+'</option>').join('')+'</select>'+
  '<label for="ksb">Nënkategoria (tabela 2)</label><select id="ksb">'+c.s.map((x,i)=>'<option value="'+i+'"'+(i===ksi?' selected':'')+'>'+esc(x.n)+'</option>').join('')+'</select>'+
  (keys[0]!=='a'?'<div class="scope" role="group" aria-label="Shërbimet e prekura">'+keys.map(k=>'<button data-scope="'+k+'" aria-pressed="'+(k===kscope)+'">'+SCOPE[k]+'</button>').join('')+'</div>':'')+
- '<div class="kres" style="--pc:'+PCOL[col]+'"><div class="kband"><b>Ndikim '+LVL[col]+'</b><span>Protokolli '+PNM[col]+'</span></div><dl><dt>Task Force</dt><dd>'+TFX[col]+'</dd><dt>Raportimi</dt><dd>4 orë te CSIRT-i Kombëtar dhe sektorial'+(sig?'; incident i rëndësishëm: përditësim brenda 72 orëve':'; pa raport 72-orësh')+'; raport përfundimtar brenda 1 muaji.</dd><dt>Playbook</dt><dd>'+(kc<11?(kc+1)+'. '+PBT[kc]:'12. Të tjera (Urdhri 458 nuk ka playbook të veçantë për ambientin e testimit)')+'</dd></dl><button class="btn2" data-openpb="'+Math.min(kc+1,12)+'">Hap playbook-un</button></div>'+
+ '<div class="kres" style="--pc:'+PCOL[col]+'"><div class="kband"><b>Ndikim '+LVL[col]+'</b><span>Protokolli '+PNM[col]+'</span></div><dl><dt>Task Force</dt><dd>'+TFX[col]+'</dd><dt>Raportimi</dt><dd>4 orë te CSIRT-i Kombëtar dhe sektorial'+(sig?'; incident i rëndësishëm: përditësim brenda 72 orëve':'; pa raport 72-orësh')+'; raport përfundimtar brenda 1 muaji.</dd><dt>Playbook</dt><dd>'+(kc<11?(kc+1)+'. '+PBT[kc]:'12. Të tjera (Urdhri 458 nuk ka playbook të veçantë për ambientin e testimit)')+'</dd></dl><div class="kbtn"><button class="btn2" data-kroute="p'+col+'">Shfaq rrugën në skemë</button><button class="btn2" data-openpb="'+Math.min(kc+1,12)+'">Hap playbook-un</button></div></div>'+
  '<p class="knote">Ngjyra sipas tabelës 2 të Urdhrit 299; protokolli sipas ngjyrave të Aneksit 1 të Urdhrit 458. Incident i rëndësishëm: kategoritë 1–11 me ndikim të lartë ose mesatar (neni 8.2).</p>'}
-function skListHTML(){return SKG.map(g=>'<h3 class="skg">'+g[0]+'</h3>'+g[1].map(id=>{const n=FCI[id];return '<details class="ski"'+(id===skSel?' open':'')+'><summary><i class="skm sk-'+n.k+'"></i><span>'+esc(n.l.join(' '))+'</span></summary><div class="skb">'+skDetail(id,1)+'</div></details>'}).join('')).join('')}
+function skListHTML(){return SKG.map(g=>'<h3 class="skg">'+g[0]+'</h3>'+g[1].map(id=>{const n=FCI[id];return '<details class="ski"'+(id===skSel?' open':'')+'><summary>'+skIcon(n)+'<span><b>'+esc(n.l.join(' '))+'</b>'+(n.sb&&!n.l.join(' ').includes(n.sb)?'<small>'+esc(n.sb)+'</small>':'')+'</span></summary><div class="skb">'+skDetail(id,1)+'</div></details>'}).join('')).join('')}
 function renderSK(){const V=$('skv');V.classList.toggle('lst',skView==='list');
- V.innerHTML='<div class="skf"><div class="skh"><h2>Skema e menaxhimit të incidentit</h2><p>Urdhri 458, Aneksi 1. Klikoni çdo hap për të parë kush vepron, bazën ligjore dhe vendin në hartë.</p></div><div class="rsw skvt" role="group" aria-label="Pamja e skemës"><button data-skv="list" aria-pressed="'+(skView==='list')+'">Lista e hapave</button><button data-skv="dia" aria-pressed="'+(skView==='dia')+'">Diagrami</button></div>'+(skView==='list'?skListHTML():fcSVG())+'</div><div class="skp"><div id="skd">'+skDetail(skSel)+'</div><div class="kat"><h3>Kategorizuesi i incidentit</h3><p class="knote">Urdhri 299: kategoria, nënkategoria dhe shërbimi i prekur japin ndikimin, protokollin dhe Task Force-in.</p><div id="katb">'+katHTML()+'</div></div></div>'}
-function skSelect(id){skSel=id;$('skv').querySelectorAll('.fn').forEach(g=>g.classList.toggle('on',g.dataset.fc===id));$('skd').innerHTML=skDetail(id);if(matchMedia('(max-width:900px)').matches)$('skd').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
-$('skv').addEventListener('click',e=>{const t=e.target.closest('[data-fc],[data-see],[data-scope],[data-openpb],[data-skv]');if(!t)return;const d=t.dataset;
+ V.innerHTML='<div class="skf"><div class="skh"><h2>Skema e <em>menaxhimit të incidentit</em></h2><p class="sks">Urdhri 458, Aneksi 1</p><p>'+(skView==='list'?'Hapni një hap për të parë kush vepron, bazën ligjore dhe vendin në hartë.':'Klikoni një hap: ndizet rruga deri te ai dhe shfaqen kush vepron, baza ligjore dhe vendi në hartë.')+'</p></div><div class="rsw skvt" role="group" aria-label="Pamja e skemës"><button data-skv="list" aria-pressed="'+(skView==='list')+'">Lista e hapave</button><button data-skv="dia" aria-pressed="'+(skView==='dia')+'">Diagrami</button></div>'+(skView==='list'?skListHTML():fcSVG())+'</div><div class="skp"><div id="skd">'+skDetail(skSel)+'</div><div class="kat"><h3>Kategorizuesi i incidentit</h3><p class="knote">Urdhri 299: kategoria, nënkategoria dhe shërbimi i prekur japin ndikimin, protokollin dhe Task Force-in.</p><div id="katb">'+katHTML()+'</div></div></div>';skLit()}
+function skSelect(id){skSel=id;skLit();$('skd').innerHTML=skDetail(id);if(matchMedia('(max-width:900px)').matches)$('skd').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+$('skv').addEventListener('click',e=>{const t=e.target.closest('[data-fc],[data-see],[data-scope],[data-openpb],[data-skv],[data-kroute]');if(!t)return;const d=t.dataset;
  if(d.skv){skView=d.skv;renderSK()}
  else if(d.fc)skSelect(d.fc);
  else if(d.see){const who=FCI[d.see].who;setMode('net');paint(who);requestAnimationFrame(()=>boxTo(boxOf(who),1.1,900))}
- else if(d.scope){kscope=d.scope;$('katb').innerHTML=katHTML()}
+ else if(d.scope){kscope=d.scope;$('katb').innerHTML=katHTML();skLit()}
+ else if(d.kroute){skSel=d.kroute;skView='dia';renderSK();const f=$('skv').querySelector('.skf'),g=f.querySelector('.fn.on').getBoundingClientRect(),r=f.getBoundingClientRect();if(f.scrollHeight>f.clientHeight+2)f.scrollTop+=g.top-r.top-f.clientHeight*.62;else scrollBy({top:g.top-innerHeight*.5,behavior:reduce?'auto':'smooth'});f.scrollLeft+=g.left-r.left-(f.clientWidth-g.width)/2}
  else if(d.openpb){pbI=+d.openpb;phK=1;pbVar=false;pbRole='all';pbView='dt';setMode('pb')}});
-$('skv').addEventListener('change',e=>{if(e.target.id==='kc'){kc=+e.target.value;ksi=0;kscope='c'}else if(e.target.id==='ksb'){ksi=+e.target.value;kscope='c'}else return;$('katb').innerHTML=katHTML()});
+$('skv').addEventListener('change',e=>{if(e.target.id==='kc'){kc=+e.target.value;ksi=0;kscope='c'}else if(e.target.id==='ksb'){ksi=+e.target.value;kscope='c'}else return;$('katb').innerHTML=katHTML();skLit()});
 $('skv').addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset&&e.target.dataset.fc){e.preventDefault();skSelect(e.target.dataset.fc)}});
 
 /* ---------- events ---------- */
