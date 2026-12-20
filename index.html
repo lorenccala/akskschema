@@ -388,6 +388,7 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 .sk-py{background:#f5d90a}.sk-po{background:#ff8a00}.sk-pr{background:#e8262f}.sk-pk{background:#05070a;box-shadow:0 0 0 1px #e6edf3}
 #skv.lst .skp #skd{display:none}
 #skv.lst .kat{margin-top:0;padding-top:0;border-top:0}
+@media(max-width:800px),(max-width:950px) and (max-height:500px){#mini{display:none}}
 @media(max-width:700px){#mini{display:none}.vp{height:70svh}.lg2{display:none}
  .pctl{left:8px;right:8px;top:8px;flex-wrap:wrap;justify-content:center}.pctl small{display:none}.pctl button{min-height:34px;padding:0 8px;font-size:12.5px}
  body.pres #pbv,body.pres #lgv,body.pres .skf,body.pres .skp{padding-top:140px}
@@ -977,15 +978,17 @@ function clampCam(){const f=fitS();cam.s=Math.max(f*.8,Math.min(2.6,cam.s));cam.
 function apply(){clampCam();const[W,H]=VS(),w=W/cam.s,h=H/cam.s,x=cam.x-w/2,y=cam.y-h/2;
  map.setAttribute('viewBox',x.toFixed(1)+' '+y.toFixed(1)+' '+w.toFixed(1)+' '+h.toFixed(1));map.classList.toggle('lo',cam.s<.62);vp.classList.toggle('whole',cam.fit);
  const r=$('mvr');if(r){r.setAttribute('x',x.toFixed(0));r.setAttribute('y',y.toFixed(0));r.setAttribute('width',w.toFixed(0));r.setAttribute('height',h.toFixed(0))}}
-function go(t,ms){cam.fit=false;if(!ms||reduce){cam.x=t.x;cam.y=t.y;cam.s=t.s;flight=null;apply();return}flight={a:{x:cam.x,y:cam.y,s:cam.s},b:t,t:0,d:ms}}
+/* në ngarkim kamera vendoset menjëherë, pa udhëtim */
+let booting=true;
+function go(t,ms){cam.fit=false;if(!ms||reduce||booting){cam.x=t.x;cam.y=t.y;cam.s=t.s;flight=null;apply();return}flight={a:{x:cam.x,y:cam.y,s:cam.s},b:t,t:0,d:ms}}
 /* pamja hapëse: gjithë harta, e lirë nga butonat sipër dhe nga harta e vogël */
 const CB=[95,20,2425,1294];
 function fitCam(){const[W,H]=VS(),top=58,s=Math.min((W-28)/(CB[2]-CB[0]),(H-top-12)/(CB[3]-CB[1])),cx=(CB[0]+CB[2])/2,hw=(CB[2]-CB[0])/2*s;let dx=0;
  if($('mini').clientWidth&&!isPres())dx=Math.max(0,Math.min(W/2+hw-(W-$('mini').clientWidth-24),W/2-hw-14));
  return{x:cx+dx/s,y:(CB[1]+CB[3])/2-(top-12)/2/s,s}}
 function fit(ms){go(fitCam(),ms);cam.fit=true;vp.classList.add('whole');setCamBtn('all')}
-function boxTo(b,maxS,ms){if(!b)return;const[W,H0]=VS(),pad=64;const st=$('steps'),sr=st.getBoundingClientRect(),vr=vp.getBoundingClientRect(),off=st.classList.contains('on')?Math.max(0,Math.min(vr.bottom-sr.top+12,H0*.45)):0,H=Math.max(200,H0-off);
- let s=Math.min(W/(b[2]-b[0]+2*pad),H/(b[3]-b[1]+2*pad),maxS||1.15);s=Math.max(s,fitS());go({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2+off/2/s,s},ms)}
+function boxTo(b,maxS,ms){if(!b)return;const[W,H0]=VS(),pad=64;const st=$('steps'),sr=st.getBoundingClientRect(),vr=vp.getBoundingClientRect(),off=st.classList.contains('on')?Math.max(0,Math.min(vr.bottom-sr.top+12,H0*.45)):0,/* në celular dhe tablet, vend për butonat sipër */tp=innerWidth<1100?Math.max(0,$('ctl').offsetHeight-4):0,H=Math.max(200,H0-off-tp);
+ let s=Math.min(W/(b[2]-b[0]+2*pad),H/(b[3]-b[1]+2*pad),maxS||1.15);s=Math.max(s,fitS());go({x:(b[0]+b[2])/2,y:(b[1]+b[3])/2+(off-tp)/2/s,s},ms)}
 function boxOf(keys){let b=null;(keys||[]).forEach(k=>{const r=BOX(k);if(!r)return;b=b?[Math.min(b[0],r[0]),Math.min(b[1],r[1]),Math.max(b[2],r[2]),Math.max(b[3],r[3])]:r.slice()});return b}
 function zoomBy(k){go({x:cam.x,y:cam.y,s:cam.s*k},260)}
 function setCamBtn(v){document.querySelectorAll('[data-cam]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cam===v)))}
@@ -1106,7 +1109,7 @@ function spawn(pts,col,dur){if($('console').hidden)return;const p=document.creat
  const pg=$('pulses');pg.appendChild(p);pg.appendChild(g);
  const len=p.getTotalLength();pulses.push({p,g,parts,len,t:0,d:dur||Math.max(1.1,len/430)})}
 const COL={r:'var(--red)',b:'var(--blu)',o:'var(--org)'};
-let mode='net',step=0,playing=true,stepT=0,pulseT=99,amb=0,last=performance.now(),lv=innerWidth<700,incPath=['det'];
+let mode='net',step=0,playing=true,stepT=0,pulseT=99,amb=0,last=performance.now(),lv=false,incPath=['det'];
 const isStepMode=()=>mode==='inc'||mode==='cri';
 const curStep=()=>mode==='inc'?INC[incPath[incPath.length-1]]:STEPS.cri[step];
 function autoNext(){if(mode==='cri'){step=(step+1)%STEPS.cri.length;showStep();return}const s=curStep();if(s.ch||s.end){playing=false;stepT=0;$('play').textContent='Luaj'}else{incPath.push(s.nx);showStep()}}
@@ -1508,7 +1511,7 @@ document.addEventListener('keydown',e=>{
  if(isPres()&&/^[1-4]$/.test(k)){goTab(['net','inc','pb','lig'][+k-1]);return}
  if(mode!=='pb'&&!$('console').hidden){if(k==='+'||k==='=')zoomBy(1.35);else if(k==='-')zoomBy(1/1.35);else if(k==='0')fit(600)}});
 if(innerWidth<700||innerHeight<730)$('legend').open=false;
-route(location.hash);
+route(location.hash);booting=false;
 
 /* ---------- hapja ---------- */
 const IN=$('in');
