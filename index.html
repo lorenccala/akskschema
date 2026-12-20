@@ -44,6 +44,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-
 .sbox:focus-within .chips{display:flex}
 .chips button{flex:none;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;font-size:13.5px;font-weight:600;min-height:36px}
 .chips button[aria-pressed=true]{border-color:var(--blu);color:var(--blut);background:color-mix(in srgb,var(--blu) 12%,var(--card))}
+@media(max-width:900px){.seg .lg3{display:none}.seg button{padding-inline:10px}}
+@media(max-width:820px){.presb .ptx{display:none}}
 .presb{border:0;border-radius:12px;background:var(--blu);color:var(--on);font-weight:600;font-size:14.5px;min-height:44px;padding:0 16px;display:inline-flex;align-items:center;gap:8px}
 .stage{position:relative;margin-top:12px;background:var(--card);border:1px solid #4d4d4d;border-radius:18px;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.35)}
 /* night console: the map stage keeps one palette in both themes */
@@ -394,7 +396,7 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
  body.pres #pbv,body.pres #lgv,body.pres .skf,body.pres .skp{padding-top:140px}
  .mx tbody th{white-space:normal;min-width:118px;max-width:132px;font-size:12.5px;line-height:1.25}}
 @media(max-width:600px){.ctl{gap:4px;left:8px;right:8px;top:8px}.ctl [data-z=fit]{display:none}.ctl button{padding:0 8px;min-width:34px;min-height:36px;font-size:13px}
- .seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));flex:1 1 100%}.seg button{padding:8px 2px;font-size:13px;min-height:40px}
+ .seg{flex:1 1 100%;gap:1px}.seg button{flex:1 1 auto;padding:8px 2px;font-size:13px;min-height:40px}
  .sbox{order:1;flex:1 1 0;max-width:none}.presb{order:2;padding:0 13px}.presb .ptx{display:none}
  .steps{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"c n" "t t";gap:6px 10px;padding:10px 12px;border-radius:14px}
  .clock{grid-area:c;font-size:20px;min-width:0}.steps>div:nth-child(2){grid-area:t}.steps nav{grid-area:n}
@@ -488,6 +490,105 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
  body.prn #prt{display:block;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 @media(max-width:600px){#lgv{padding:16px 14px}.ivb{gap:6px}.ivb p{display:none}.ivb .rsw button{padding:6px 11px}#lgv .art,#drawer .dut .art{grid-template-columns:minmax(0,1fr);gap:2px}.pin{border-left:0;margin:0;padding:0}.nact .cp{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.blink{animation:none}#drawer{transition:none}.gridbg{animation:none}}
+/* skeda Trajnime dhe mjete: qendra me dritë, kartat, vijat drejt elementeve, paneli */
+#trv{--bg:#070707;--card:#101011;--ink:#f4f4f5;--mute:#a8a8af;--line:#2b2b2e;--acc:#fc6e20;--blu:#fc6e20;--blut:#ff7a45;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace;background:radial-gradient(34% 62% at 9% 56%,rgba(252,110,32,.15),transparent 72%),#070707;color:var(--ink);padding:20px 22px 22px}
+.stage:has(#trv:not([hidden])){overflow:clip}
+.trh{display:flex;justify-content:space-between;align-items:flex-start;gap:12px 24px;margin-bottom:8px}
+.trh .sks{font:500 13px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#cfcfd4;margin:0 0 4px}
+.trh h2{font-size:clamp(28px,3.1vw,42px);line-height:1.02;text-transform:uppercase;letter-spacing:.005em;margin:0 0 6px;color:var(--cream)}
+.trh h2 em{font-style:normal;color:var(--acc)}
+.trh p{margin:0;font-size:14.5px;color:var(--mute);max-width:84ch}
+.trpr{display:inline-flex;align-items:center;gap:8px;flex:none;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:40px;padding:0 14px;font-weight:600;font-size:14px}
+.trpr svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.trb{position:relative;display:grid;grid-template-columns:minmax(150px,220px) 188px minmax(0,1fr) minmax(330px,400px);column-gap:clamp(18px,2.2vw,44px);align-items:start;--h:clamp(540px,calc(100svh - 214px),700px)}
+.trow{min-height:var(--h);display:grid;place-items:center}
+.trw{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.trw path{fill:none;stroke:#fc6e20;stroke-width:1.1;opacity:.42}
+.trw path.r{stroke:#ffe7d0;opacity:.34}
+.trw path.c{stroke:#6a6a70;opacity:.75;stroke-width:1.3}.trw path.c.on{stroke:#fc6e20;opacity:1;stroke-width:2}
+.trw path.hv{opacity:.95}
+.trw path.lit{opacity:1;stroke-width:2.4;filter:drop-shadow(0 0 6px rgba(252,110,32,.9))}.trw path.r.lit{filter:drop-shadow(0 0 6px rgba(255,231,208,.75))}
+.trw circle{fill:#ffd2b0}.trw circle.r{fill:#fff}
+.trw .dr{stroke-dasharray:1;stroke-dashoffset:1;animation:indr .55s cubic-bezier(.4,0,.2,1) forwards}
+.tro{position:relative;border:0;background:none;padding:0;border-radius:50%;width:100%;aspect-ratio:1;display:grid;place-items:center}
+.tro:before{content:"";position:absolute;inset:-34%;border-radius:50%;background:radial-gradient(closest-side,rgba(252,110,32,.5),rgba(252,110,32,.17) 52%,transparent);pointer-events:none}
+.tro svg{position:absolute;inset:-8%;width:116%;height:116%;fill:none;stroke:#ff8a45;stroke-width:1.6}
+.tro .gl,.tro .pt{stroke:none}.tro .pt{fill:#ff9a5c}.tro .c2{fill:#ffe7d0}.tro .w{stroke:#fc6e20;stroke-width:2.2}
+.tro .sp{animation:insp 60s linear infinite}.tro .bk{animation:insp 34s linear infinite reverse}
+.tro .gl{animation:trgl 4.5s ease-in-out infinite;transform-origin:center}
+@keyframes trgl{50%{opacity:.68}}
+.tro span{position:relative;font:600 15px/1.2 'Saira Semi Condensed',Inter,sans-serif;color:var(--cream);text-align:center}
+.tro b{display:block;font-size:30px;line-height:1;font-weight:700;color:#fff}
+.tro:hover .w,.tro[aria-pressed=true] .w{stroke:#ffe7d0}
+.trc{display:grid;gap:14px;position:relative;min-height:var(--h);align-content:center}
+.trc button{display:grid;grid-template-columns:30px auto minmax(0,1fr);align-items:center;gap:2px 10px;text-align:left;border:1px solid #3a3a3e;background:var(--card);border-radius:14px;padding:12px 14px;min-height:76px}
+.trc svg{width:28px;height:28px;fill:none;stroke:var(--acc);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.trc b{font:700 28px/1 'Saira Semi Condensed',sans-serif;color:#fff}
+.trc span{font:600 17px/1.15 'Saira Semi Condensed',Inter,sans-serif}
+.trc small{grid-column:2/-1;white-space:nowrap;font:400 12.2px/1.35 Inter,sans-serif;color:var(--mute)}
+.trc button:hover{border-color:#8a8a91}
+.trc button[aria-pressed=true]{border-color:var(--acc);background:#1d100a;box-shadow:0 0 0 1px var(--acc),0 0 26px rgba(252,110,32,.34)}
+.trc .no{opacity:.5}
+.trf{--arc:clamp(16px,2.6vw,50px);position:relative;padding:6px 0 6px clamp(34px,3.9vw,80px);min-height:var(--h);display:flex;flex-direction:column;justify-content:center}
+.trs+.trs{margin-top:14px}
+.trs>h3{font:500 12.5px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--blut);margin:0 0 4px calc(var(--a)*var(--arc) + 24px)}
+.trs.red>h3{color:var(--cream)}
+.trs>h3 small{white-space:nowrap;font-size:12.5px;color:var(--mute);letter-spacing:0;text-transform:none;margin-left:4px}
+.trs>ul{list-style:none;margin:0;padding:0}
+.trs>ul>li{padding-left:calc(var(--a)*var(--arc))}
+.trs>ul>li>button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;border-radius:9px;padding:4px 10px 4px 2px;min-height:36px;font-size:15px;line-height:1.25;color:#d7d7db}
+.trs>ul>li>button>i{flex:none;width:11px;height:11px;border-radius:50%;background:#0b0b0b;border:2px solid #fc6e20;margin-left:2px}
+.trs.red>ul>li>button>i{border-color:#ffe7d0}
+.trs>ul>li>button b{font:500 13px/1 var(--mono);color:var(--mute);min-width:1.1em}
+.trs>ul>li>button span{flex:1}
+.trs>ul>li>button small{font-size:12.5px;color:var(--mute);white-space:nowrap}
+.trs>ul>li>button:hover{background:#161617;color:#fff}
+.trs>ul>li>button[aria-pressed=true]{background:#1d100a;color:#fff;font-weight:600}
+.trs>ul>li>button[aria-pressed=true]>i{background:#fc6e20;box-shadow:0 0 0 4px rgba(252,110,32,.25),0 0 14px #fc6e20}
+.trs.red>ul>li>button[aria-pressed=true]{background:#1a1713}.trs.red>ul>li>button[aria-pressed=true]>i{background:#ffe7d0;box-shadow:0 0 0 4px rgba(255,231,208,.2),0 0 14px rgba(255,231,208,.8)}
+.trf.ds .trs>ul>li>button{min-height:25px;padding-block:1px;font-size:14px}.trf.ds .trs+.trs{margin-top:8px}.trf.ds .trs>ul>li>button>i{width:9px;height:9px}.trf.ds .trs>h3{margin-bottom:1px}
+.trf.lg .trs>ul>li>button{min-height:64px;font-size:17px}
+.trn{font-size:12.5px!important;line-height:1.45;color:var(--mute)!important;margin:10px 0 0!important}
+.trf>.trn{margin-left:calc(var(--a)*var(--arc) + 24px)!important}
+.trp{align-self:start;position:sticky;top:72px;max-height:calc(100svh - 88px);overflow:auto;background:rgba(16,16,17,.94);border:1px solid #3a3a3e;border-top:3px solid var(--acc);border-radius:16px;padding:16px 18px 18px;font-size:14.5px;line-height:1.5}
+.trp .kind{font:500 12.5px/1.6 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin:0 0 4px}
+.trt{font-style:normal;border:1px dashed #b98a5a;color:#ffc48f;border-radius:6px;padding:1px 7px;margin-left:6px;letter-spacing:0;text-transform:none;white-space:nowrap}
+.trp h3{font-size:24px;line-height:1.1;color:var(--cream);margin:0 0 6px}.trp h3 em{font-style:normal;color:var(--acc)}
+.trp h4{font:600 14px/1.4 Inter,sans-serif;color:#fff;margin:14px 0 5px}
+.trp p{margin:0}.trp .en{color:var(--mute);font-size:13.5px}.trp .mu{color:var(--mute)}
+.trp ul{margin:0;padding-left:18px}.trp li{margin-bottom:3px}.trp li::marker{color:var(--acc)}
+.trp blockquote{margin:0;border-left:3px solid var(--acc);padding:2px 0 2px 12px}
+.trp dl{margin:0;display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:6px 10px}.trp dt{color:var(--mute);font-weight:600}.trp dd{margin:0}
+.trx{display:flex;flex-wrap:wrap;gap:6px}
+.trx button,.trx span{border:1px solid #4a4a4f;background:#19191b;border-radius:8px;font-size:13.5px;font-weight:600;line-height:1.3;padding:5px 11px;min-height:32px;text-align:left;display:inline-flex;align-items:center;gap:6px}
+.trx span{font-weight:500;color:#cfcfd4}.trx .ce{font:500 13px/1.3 var(--mono);color:var(--cream)}
+.trx b{font:500 13px/1 var(--mono);color:var(--blut)}
+.trx .pr{border-style:dashed;border-color:#6a6a70;background:none}
+.trx button:hover{border-color:var(--acc);border-style:solid}
+.trg{display:flex;align-items:center;gap:14px;margin-top:12px;background:#19191b;border-radius:12px;padding:10px 14px}
+.trg svg{width:66px;height:66px;flex:none;fill:none;stroke:#333337;stroke-width:6}
+.trg .v{stroke:#fc6e20;stroke-linecap:butt}.trg.red .v{stroke:#ffe7d0}
+.trg text{font:700 23px 'Saira Semi Condensed',sans-serif;fill:#fff;stroke:none}
+.trg b{display:block;font:700 19px/1.2 'Saira Semi Condensed',sans-serif}.trg span{font-size:13.5px;color:var(--mute)}
+.trb6{display:flex;gap:4px;margin-top:7px}.trb6 i{width:24px;height:4px;border-radius:2px;background:#3a3a3e}.trb6 .on{background:#fc6e20}.red .trb6 .on{background:#ffe7d0}
+.trbg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.trbg div{background:#19191b;border-radius:12px;padding:10px 14px}.trbg b{display:block;font:700 34px/1 'Saira Semi Condensed',sans-serif;color:var(--acc)}.trbg span{display:block;font-size:13px;line-height:1.35;color:var(--mute);margin-top:4px}
+.trp .dact button{background:#19191b;border-color:#3a3a3e}
+.chips[hidden]{display:none!important}
+body.pres #trv{padding-top:66px;min-height:100svh}body.pres .trp{top:66px;max-height:calc(100svh - 84px)}
+@media(max-width:1420px){.trb{grid-template-columns:152px 184px minmax(0,1fr) 344px;column-gap:24px}.tro b{font-size:25px}.tro span{font-size:13.5px}}
+@media(max-width:1180px){.trb{grid-template-columns:182px minmax(0,1fr) minmax(320px,380px)}.trow{display:none}}
+@media(max-width:900px){#trv{padding:16px 14px 18px;background:radial-gradient(90% 260px at 0 0,rgba(252,110,32,.16),transparent 75%),#070707}.trb{display:block}.trw{display:none}
+ .trc{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}.trc button{padding:10px 11px;min-height:70px;gap:1px 8px}.trc small{grid-column:1/-1;margin-top:3px}.trc button{grid-template-columns:22px auto minmax(0,1fr)}.trc svg{width:22px;height:22px}.trc b{font-size:24px}.trc span{font-size:16px}
+ .trc,.trf{min-height:0}.trf{display:block}.trf,.trs>ul>li{padding-left:0}.trs>h3,.trf>.trn{margin-left:2px!important}.trs>h3{margin-bottom:8px}.trs+.trs{margin-top:20px}
+ .trs>ul>li>button,.trf.ds .trs>ul>li>button,.trf.lg .trs>ul>li>button{min-height:48px;font-size:15px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 13px 8px 11px;margin-bottom:6px;scroll-margin-top:10px}
+ .trs>ul>li>button[aria-pressed=true]{border-color:var(--acc);border-radius:12px 12px 0 0;margin-bottom:0}.trs.red>ul>li>button[aria-pressed=true]{border-color:#ffe7d0}
+ .trp{position:static;max-height:none;margin-top:16px}.trf .trp{margin:0 0 10px;border:1px solid var(--acc);border-top:0;border-radius:0 0 12px 12px;padding:12px 14px 16px}.trs.red .trp{border-color:#ffe7d0}
+ body.pres .trp{max-height:none}}
+@media(max-width:700px){body.pres #trv{padding-top:140px}}
+@media(max-width:350px){.trc svg{display:none}.trc button{grid-template-columns:auto minmax(0,1fr)}.trc small{font-size:11.5px}.trc span{font-size:15px}}
+#prt .trsh h3{break-inside:avoid}#prt .trsh>.pc{margin-bottom:2.4mm}#prt .trsh .pc p{break-inside:avoid}
+@media(max-width:600px){.trpr span{display:none}.trpr{padding:0 12px}.trh p:last-child{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.tro .sp,.tro .gl{animation:none}}
 /* hapja: logoja e AKSK dhe 10 CSIRT-et sektoriale */
 #in{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;color:#eef6f6;background:radial-gradient(60% 70% at 0 0,rgba(102,194,164,.34),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(45,90,140,.55),transparent 72%),#081221;transition:opacity .45s ease .6s;animation:inoff .1s linear 7s forwards}
 @keyframes inoff{to{visibility:hidden}}
@@ -528,6 +629,7 @@ try{var nv=performance.getEntriesByType('navigation')[0],hs=location.hash;if(mat
     <button data-mode="inc" aria-pressed="false">Incidenti</button>
     <button data-mode="pb" aria-pressed="false">Playbooks</button>
     <button data-mode="lig" aria-pressed="false">Ligji</button>
+    <button data-mode="trm" aria-pressed="false">Trajnime<span class="lg3"> &amp; mjete</span></button>
   </div>
   <div class="sbox"><label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5"/></svg><input id="q" type="search" placeholder="Kërko nen ose sektor…" aria-label="Kërko në hartë"><small id="qn"></small></label><div class="chips" id="chips" role="group" aria-label="Kërkime të shpejta"></div></div>
   <button class="presb" id="presb" title="Prezantim në ekran të plotë (F)"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="ptx">Prezantim</span></button>
@@ -538,9 +640,9 @@ try{var nv=performance.getEntriesByType('navigation')[0],hs=location.hash;if(mat
   <div class="work" id="work">
   <div class="stage" id="stage">
 <div class="pctl" id="pctl" role="group" aria-label="Kontrollet e prezantimit">
-          <button data-pm="net">Struktura</button><button data-pm="inc">Incidenti</button><button data-pm="pb">Playbooks</button><button data-pm="lig">Ligji</button>
+          <button data-pm="net">Struktura</button><button data-pm="inc">Incidenti</button><button data-pm="pb">Playbooks</button><button data-pm="lig">Ligji</button><button data-pm="trm">Trajnime</button>
           <span class="pin" id="pin" hidden><button data-sc="inc">Incident</button><button data-sc="cri">Krizë</button><i></i><button data-iv="map">Harta</button><button data-iv="sk">Skema</button></span>
-          <small>← → hapat · Hapësira luaj/ndal · 1–4 pamjet</small><button data-pres="0">Dil (Esc)</button>
+          <small>← → hapat · Hapësira luaj/ndal · 1–5 pamjet</small><button data-pres="0">Dil (Esc)</button>
         </div>
     <div class="console" id="console">
       <div class="vp" id="vp">
@@ -570,6 +672,7 @@ try{var nv=performance.getEntriesByType('navigation')[0],hs=location.hash;if(mat
     <div id="lv" hidden></div>
     <div id="pbv" hidden></div>
     <div id="lgv" hidden></div>
+    <div id="trv" hidden></div>
   </div>
   <aside id="drawer" aria-live="polite" aria-label="Detajet"><button class="x" id="dx" aria-label="Mbyll">×</button><div id="dc"></div></aside>
   </div>
@@ -1132,7 +1235,7 @@ function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;
 requestAnimationFrame(frame);
 
 /* ---------- views, steps, presentation ---------- */
-const TABOF={net:'net',inc:'inc',cri:'inc',sk:'inc',pb:'pb',lig:'lig'};
+const TABOF={net:'net',inc:'inc',cri:'inc',sk:'inc',pb:'pb',lig:'lig',trm:'trm'};
 let incLast='inc';
 /* i njëjti hap në hartë dhe në skemë */
 const I2F={det:'s1',alarm:'d2',fp:'ll',reg:'r1',rep4:'r1',conf:'d3',nc:'ll',tf:'tf',cat:'cat',crisis:'crisis',prot:'kp',py:'py',po:'po',pr:'pr',pk:'pk',ctrl:'ctrl',logs:'ctrl',rec:'rec',final:'close',inv:'inv',ll:'ll'};
@@ -1150,11 +1253,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-iv],[data-
 function setLV(v){lv=v;closeD();showStep(true)}
 function showStep(changed){document.querySelectorAll('.blink').forEach(e=>e.classList.remove('blink'));
  document.querySelectorAll('[data-mode],[data-pm]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode||b.dataset.pm)===TABOF[mode])));
-  const tab=TABOF[mode],isLG=mode==='lig';if(tab==='inc')incLast=mode;$('ivb').hidden=$('pin').hidden=tab!=='inc';ivBtns();$('q').placeholder=isLG?'Kërko në ligj dhe akte…':'Kërko nen ose sektor…';syncH();
+  const tab=TABOF[mode],isLG=mode==='lig',isTR=mode==='trm';if(tab==='inc')incLast=mode;$('ivb').hidden=$('pin').hidden=tab!=='inc';ivBtns();$('q').placeholder=isLG?'Kërko në ligj dhe akte…':isTR?'Kërko trajnim ose mjet…':'Kërko nen ose sektor…';$('chips').hidden=isTR;syncH();
  pulses.splice(0).forEach(q=>{q.p.remove();q.g.remove()});
  const isPB=mode==='pb',isSK=mode==='sk',showLV=lv&&mode==='net'&&!isPres();
- $('console').hidden=isPB||isSK||isLG||showLV;$('lv').hidden=!showLV;$('pbv').hidden=!isPB;$('skv').hidden=!isSK;$('lgv').hidden=!isLG;
+ $('console').hidden=isPB||isSK||isLG||isTR||showLV;$('lv').hidden=!showLV;$('pbv').hidden=!isPB;$('skv').hidden=!isSK;$('lgv').hidden=!isLG;$('trv').hidden=!isTR;
   if(isLG){$('steps').classList.remove('on');renderLG();return}
+  if(isTR){$('steps').classList.remove('on');renderTR();return}
  if(showLV&&!$('lv').innerHTML)renderLV();
  if(isPB){$('steps').classList.remove('on');renderPB();return}
  if(isSK){$('steps').classList.remove('on');renderSK();return}
@@ -1166,7 +1270,7 @@ function showStep(changed){document.querySelectorAll('.blink').forEach(e=>e.clas
  $('next').disabled=mode==='inc'&&!!s.ch;$('prev').disabled=mode==='inc'&&incPath.length<2;$('play').textContent=playing?'Ndal':'Luaj';
  paint(s.hot);if(s.blink)map.querySelectorAll('.op[data-n="'+s.blink+'"]').forEach(e=>e.classList.add('blink'));stepT=0;pulseT=99;
  if(!showLV)requestAnimationFrame(()=>{boxTo(boxOf(s.hot),isPres()?1.45:1.15,1000);setCamBtn('')})}
-function setMode(m,at){const from=mode;mode=m;step=at&&at.step||0;playing=!at;if(m==='inc')incPath=at&&at.path||['det'];if(m!=='net'||from==='lig'){$('q').value='';$('qn').textContent=''}closeD();showStep(true)}
+function setMode(m,at){const from=mode;mode=m;step=at&&at.step||0;playing=!at;if(m==='inc')incPath=at&&at.path||['det'];if(m!=='net'||from==='lig'||from==='trm'){$('q').value='';$('qn').textContent=''}closeD();showStep(true)}
 function setPres(on){document.body.classList.toggle('pres',on);$('presb').setAttribute('aria-pressed',String(on));
  if(on){try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(_){}closeD()}
  else if(document.fullscreenElement&&document.exitFullscreen){document.exitFullscreen().catch(()=>{})}
@@ -1442,13 +1546,156 @@ $('lgv').addEventListener('click',e=>{const b=e.target.closest('[data-lgs],[data
  if(d.lgs)lgS=d.lgs;else if(d.lf)lgF=d.lf;else if(d.ln)lgN=d.ln;else lgG=d.lg;renderLG();syncH()});
 $('lgv').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.nen;if(!k)return;if(e.target.open)lgA=k;else if(lgA===k)lgA=null;syncH()},true);
 
+/* ---------- skeda Trajnime dhe mjete ---------- */
+/* Burimet: Urdhri 181/2025 (8.1.2 parametri H, 8.1.3 rolet, 8.1.4 parametri T) dhe Urdhri 458/2024, Aneksi 2: tekst fjalë për fjalë. Trajnimet: plani SOC dhe Red Team, propozim i pamiratuar.
+   Në vargje, shenja '?' para një id do të thotë lidhje e propozuar, që nuk është në dokument. x = shpjegim i shkurtër, jo tekst i urdhrit. */
+const TRK={t:['trajnime','Trajnimet','cap','SOC dhe Red Team'],m:['mjetet','Mjetet','tool','Urdhri 458/2024'],r:['rolet','Rolet','man','Urdhri 181/2025'],k:['kerkesat','Kërkesat','check','Urdhri 181/2025']};
+const TRGR={soc:['SOC','6 module · 10 ditë',10,'moduli'],red:['Red Team','6 tema · 5 ditë',5,'tema'],log:['Analizë e log-eve','9 mjete','Mjetet për analizë të log-eve'],mal:['Analizë malware','12 mjete','Disa nga mjetet për Analizë Malware dhe Reverse Engineering'],inf:['Informacioni i kërcënimeve','2 mjete','Disa nga mjetet për Shkëmbim dhe Menaxhim të Informacionit të Kërcënimeve të Sigurisë (Threat Intelligence)'],sca:['Skanim dhe zbulim','3 mjete','Disa nga mjetet për Skanim dhe Zbulim Dobësish/Rrjetesh'],rol:['Rolet bazë','në një CSIRT funksional'],h:['Parametri H','Burime Njerëzore'],kt:['Parametri T','Mjetet Teknike']};
+const TRI=[];
+{const T=(id,n,l,t,d,cov,prac,tl,rl,bz,en,sh)=>TRI.push({c:'t',g:id.split('-')[0],id,n,l,t,d,cov,prac,tl,rl,bz,en,sh});
+ T('soc-1','1','Hyrje në SOC dhe Tier 1','Hyrje në SOC Kombëtar dhe procedurat Tier 1',1,['Struktura e SOC','Manuali Tier 1','Rolet dhe kufijtë e CSIRT-it sektorial','Matrica e eskalimit drejt SOC'],['Njohje me platformat','Verifikimi i aksesit të secilit pjesëmarrës'],['elk-stack','thehive','misp'],['menaxher','analist','inxhinier','koordinator'],['h-4','h-5']);
+ T('soc-2','2','Triazhi i alerteve','Monitorimi aktiv dhe triazhi i alerteve',2,['Leximi i alerteve në platformat e monitorimit','Dallimi false positive dhe true positive'],['Triazh i alerteve reale krah specialistëve të SOC','Regjistrimi i rasteve në TheHive'],['elk-stack','thehive'],['analist','inxhinier'],['h-5']);
+ T('soc-3','3','Skanimi pasiv dhe CVE-të','Skanimi pasiv dhe menaxhimi i CVE-ve',2,['Cikli i skanimit: subdomain-e dhe IP publike','Burimet e informacionit për kërcënimet dhe dobësitë'],['Skanim pasiv për 2–3 infrastruktura','Përgatitja e njoftimeve të CVE-ve, të rishikuara nga një specialist para dërgimit'],['?spamhaus','?abuse-ch'],['analist','inxhinier'],['h-5']);
+ T('soc-4','4','Incidentet dhe IoC-të','Menaxhimi i incidenteve dhe shkëmbimi i IoC',2,['Sistemi i Menaxhimit të Incidenteve Kibernetike','Afati 4-orësh sipas Ligjit 25/2024','Kategorizimi i incidentit','Referimi te Policia e Shtetit','Shkëmbimi i IoC-ve në MISP'],['Mini-TTX me një skenar incidenti, nga njoftimi deri te shpërndarja e IoC-ve'],['misp'],['analist','koordinator','menaxher'],['h-5','u458']);
+ T('soc-5','5','Raportimi SOC','Raportimi SOC',1,['Raporti ditor ekzekutiv dhe tabelat mbështetëse','Kontributi në raportet javore dhe mujore','Tabelat e volumit të log-eve'],['Draft i raportit ditor mbi të dhënat e asaj dite, i krahasuar me raportin zyrtar'],['?elk-stack'],['menaxher','analist','koordinator'],['h-5']);
+ T('soc-6','6','Praktikë e integruar','Praktikë e mbikëqyrur e integruar',2,['Triazhi i alerteve','Njoftimet e CVE-ve','Regjistrimi i rasteve','Drafti i raportit'],['Përfaqësuesit e CSIRT-eve sektoriale kryejnë gjithë ciklin e detyrave nën mbikëqyrje','Takim feedback-u dhe ndarja e detyrave në fund'],['?elk-stack','?thehive'],['menaxher','analist','inxhinier','koordinator'],['h-5']);
+ T('red-1','1','Operacionet Red Team','Operacionet Red Team dhe emulimi i kundërshtarit për CSIRT-et sektoriale',1,['Mënyra e operimit ditor të sektorit'],[],[],['menaxher','analist','inxhinier'],['h-5'],'Red Team Operations & Adversary Emulation for Sectoral CIRTs');
+ T('red-2','2','Zbulimi dhe OSINT','Zbulimi i avancuar, OSINT dhe hartëzimi i sipërfaqes së ekspozimit të sektorit',1,['Teknikat e avancuara të zbulimit dhe mbledhjes së informacionit (OSINT)','Identifikimi i aseteve digjitale','Hartëzimi i sipërfaqes së ekspozimit ndaj sulmeve në infrastrukturat sektoriale'],[],['?nmap'],['analist','inxhinier'],['h-5'],'Advanced Reconnaissance, OSINT & Sectoral Attack Surface Mapping');
+ T('red-3','3','Aplikacionet web','Vlerësimi i sigurisë së aplikacioneve web dhe testimi i depërtimit',1,['Metodologjitë e testimit të aplikacioneve web','Cenueshmëritë sipas OWASP Top 10'],[],['?nikto','?nmap'],['analist','inxhinier'],['h-5'],'Web Application Security Assessment & Penetration Testing','e përbashkët me temën 4');
+ T('red-4','4','Active Directory','Sulmet në Active Directory, përshkallëzimi i privilegjeve dhe lëvizja laterale',1,['Sulmet në Active Directory','Përshkallëzimi i privilegjeve','Lëvizja laterale','Mekanizmat mbrojtës të infrastrukturës së brendshme'],[],['?chainsaw','?sysinternals','?event-log-explorer'],['inxhinier','analist'],['h-5'],'Active Directory Attacks, Privilege Escalation & Lateral Movement','e përbashkët me temën 3');
+ T('red-5','5','Simulim ransomware','Simulimi i sulmit ransomware dhe post-exploitation në infrastrukturën kritike',1,['Simulimi i kontrolluar i sulmeve ransomware','Teknikat post-exploitation','Rrugët e komprometimit','Mekanizmat e zbulimit, izolimit dhe rikuperimit'],[],['?cuckoo-cert','?capa'],['analist','inxhinier','menaxher'],['h-5'],'Ransomware Attack Simulation & Post-Exploitation in Critical Infrastructure');
+ T('red-6','6','Ushtrim Red Team','Ushtrim Red Team për infrastrukturën kritike',1,['Identifikimi dhe zbulimi','Reagimi','Koordinimi ndërmjet ekipeve'],['Ushtrim praktik i integruar Red Team në një mjedis të simuluar të infrastrukturës kritike'],['?security-onion','?wireshark','?misp'],['menaxher','analist','inxhinier','koordinator'],['h-5','u458'],'Red Team Exercise for Critical Infrastructure');
+ const M=(g,rq,a)=>a.forEach(([id,l,u,x,r])=>TRI.push({c:'m',g,id,l,t:l,u,x,rq:r||rq}));
+ M('log','?t-9',[['elk-stack','ELK Stack (ElasticSearch + Logstash + Kibana)','Analizë të logeve (SIEM)','Mbledh log-et nga shumë burime në një vend, për kërkim, pamje dhe alarme.'],
+  ['security-onion','Security Onion','Analizë të logeve (SIEM)','Platformë e gatshme për monitorimin e rrjetit: bashkon zbulimin e ndërhyrjeve, log-et dhe hetimin.'],
+  ['wireshark','Wireshark','Analizë të logeve të rrjetit','Kap dhe shfaq trafikun e rrjetit, paketë për paketë.'],
+  ['networkminer','NetworkMiner','Analizë të logeve të rrjetit','Nxjerr nga trafiku i ruajtur (PCAP) pajisjet, sesionet dhe skedarët.'],
+  ['chainsaw','Chainsaw','Analizë të logeve Windows','Kërkon shpejt gjurmë sulmesh në log-et e Windows, me rregulla zbulimi.'],
+  ['sysinternals','Sysinternals Suite','Analizë të logeve Windows','Paketë mjetesh për të parë proceset, shërbimet dhe programet që nisen vetë në Windows.'],
+  ['event-log-explorer','Event Log Explorer','Analizë të logeve Windows','Hap, filtron dhe krahason log-et e ngjarjeve të Windows.'],
+  ['zui','ZUI','Analizë të logeve Zeek, Network','Kërkon në log-et Zeek dhe në trafikun e ruajtur (PCAP).'],
+  ['rita','RITA (Real Intelligence Threat Analytics)','Analizë të logeve Zeek','Gjen në log-et Zeek komunikime të përsëritura drejt serverëve të dyshimtë.']]);
+ M('mal','?t-10',[['ghidra','Ghidra','Reverse engineering','Kthen programin e kompiluar në kod të lexueshëm, për të kuptuar çfarë bën.'],
+  ['remnux','REMnux','Malware analysis dhe reverse engineering','Sistem Linux i gatshëm, me mjete për analizën e malware-it.'],
+  ['cuckoo-cert','Cuckoo.cert','Malware analysis','Hap skedarin e dyshimtë në një mjedis të izoluar dhe raporton sjelljen e tij.'],
+  ['x64dbg','x64dbg (X64Debugger)','Malware analysis dhe reverse engineering','Ndjek hap pas hapi një program Windows gjatë ekzekutimit.'],
+  ['floss','Floss','Malware analysis dhe reverse engineering','Nxjerr tekstet e fshehura brenda malware-it.'],
+  ['capa','CAPA','Malware analysis dhe reverse engineering','Tregon çfarë mund të bëjë një program, p.sh. të komunikojë në rrjet ose të kriptojë skedarë.'],
+  ['detectiteasy','DetectItEasy','Malware analysis dhe reverse engineering','Njeh llojin e skedarit dhe mënyrën si është paketuar.'],
+  ['pe-bear','PE-Bear','Malware analysis dhe reverse engineering','Shfaq strukturën e skedarëve ekzekutues të Windows.'],
+  ['md5sum','MD5SUM','Malware analysis - për gjetjen e HASH të skedarëve','Llogarit gjurmën e skedarit, për ta krahasuar me IoC-të e njohura.'],
+  ['strings','Strings','Malware analysis - për eksfiltrimin e stringjeve nga skedarët keqdashës','Nxjerr tekstet e lexueshme nga një skedar, p.sh. adresa ose komanda.'],
+  ['binwalk','Binwalk','Malware analysis - për gjetjen e karakteristikave të skedarëve keqdashës','Gjen skedarë të futur brenda një skedari tjetër, p.sh. në firmware.'],
+  ['radare2','Radare2','Malware analysis - për gjetjen e karakteristikave dhe instruksioneve të skedarëve keqdashës','Lexon instruksionet e një programi nga rreshti i komandës.']]);
+ M('inf','?t-2',[['misp','MISP Server','Shkëmbim dhe menaxhim i informacionit të kërcënimeve të sigurisë (Threat Intelligence Platform)','Platformë ku CSIRT-et ndajnë IoC dhe informacion për kërcënimet.','t-9'],
+  ['abuse-ch','Abuse.ch','Platformë për ndarjen e informacioneve për malware dhe kërcënime','Burim publik me malware, adresa dhe serverë të njohur si keqdashës.']]);
+ M('sca','?t-8',[['nikto','Nikto (Kali Linux)','Skanim i dobësive të aplikacioneve web (Web Vulnerability Scanner)','Kontrollon serverët web për versione të vjetra dhe konfigurime të gabuara.'],
+  ['nmap','Nmap','Skanim i rrjeteve dhe për zbulim hostesh/shërbimesh (Network Scanner)','Gjen pajisjet, portat e hapura dhe shërbimet në një rrjet.'],
+  ['spamhaus','Spamhaus','Lista për bllokimin e spam-it dhe zbulim i adresave IP të keqdrejtuara (Spam & Threat Intelligence)','Lista adresash IP dhe domain-esh të lidhura me spam dhe kërcënime.','?t-2']]);
+ const R=(id,t,du,qu,ce,nt)=>TRI.push({c:'r',g:'rol',id,l:t,t,du,qu,ce,nt});
+ R('menaxher','Menaxher CSIRT',['Drejton në nivel strategjik dhe operativ strukturën e CSIRT-it.','Përfaqëson dhe raporton pranë AKSK dhe institucioneve të tjera rregullatorë sipas sektorëve si dhe në nivele më të larta menaxheriale brenda strukturës.','Mbikëqyr planet e vazhdimësisë së biznesit (BCM) dhe të vetëvlerësimit.'],['Rekomandohet që të ketë diplomë Master në Teknologji Informacioni dhe Komunikimi, Siguri Informacioni ose Siguri Kibernetike;','Përvojë në menaxhimin e sigurisë kibernetike (afërsisht 5+ vite);','Certifikime të tilla si SIM3, CISM, CISSP ose ekuivalente përbëjnë avantazh.'],['SIM3','CISM','CISSP']);
+ R('analist','Analist Teknik',['Analizon incidentet kibernetike dhe zbaton parimin CIA;','Monitoron në kohë reale trafikun dhe alarmet','Kryen ekzaminim digjital (digital forensic) dhe analizë log-esh.'],['Diplomë Bachelor në Teknologji Informacioni dhe Komunikimi, Informatikë ose fusha të ngjashme;','Përvojë me mjete të analizës së sigurisë si SIEM, IDS/IPS;','Certifikime si CEH, CompTIA Security+, ECIH përbëjnë avantazh.'],['CEH','CompTIA Security+','ECIH']);
+ R('inxhinier','Inxhinier Sigurie (SOC/Infrastructure)',['Konfiguron dhe mirëmban mjetet teknike (SIEM, SOAR, IDS/IPS);','Kryen kontrolle teknike për parandalim dhe zbulim e incidenteve kibernetike;','Të njohë topologjitë e rrjeteve dhe arkitekturat e mbrojtjes.'],['Diplomë në Teknologji Informacioni dhe Komunikimi, Inxhinieri ose fusha të ndërlidhura;','Eksperiencë praktike me mjete të sigurisë teknike dhe sisteme automatizimi;','Certifikime si CompTIA CyberOps, GIAC, CCNA Security janë avantazh'],['CompTIA CyberOps','GIAC','CCNA Security'],'Një gabim shtypi i urdhrit është korrigjuar te “topologjitë”.');
+ R('koordinator','Koordinator Komunikimi/Person kontakti',['Raporton incidentet kibernetike sipas klasifikimit të tyre (TLP);','Ndan informacioni me partnerët institucionalë;','Komunikon me publikun dhe shtypin në raste incidentesh kibernetike.'],['Diplomë në Teknologji Informacioni dhe Komunikimi, Komunikim Teknik, Marrëdhënie Publike ose fusha të ngjashme;','Aftësi të forta të shkrimit dhe komunikimit;','Njohuri mbi protokollet dhe standardet bazë të sigurisë së informacionit përbëjnë avantazh.'],[]);
+ const K=(id,t,p,k,lk,big)=>TRI.push({c:'k',g:id[0]==='h'?'h':'kt',id,n:id.toUpperCase(),l:t,t,p,k,lk:lk||[],big});
+ K('h-1','Kodi i sjelljes / praktikës / etikës','Rregulla ose udhëzime për sjellje profesionale dhe etike për anëtarët e CSIRT-it që mund të shtrihen edhe jashtë vendit të punës.','CSIRT-i duhet të ketë një kod të sjelljes ose etike specifik për mënyrën e organizimit të punës së tij dhe për të dhënat sensitive, jo vetëm të mbështetur në rregullat e përgjithshme të CSIRT-it.');
+ K('h-2','Qëndrueshmëria e Stafit','Sigurimi i vazhdimësisë së punës në raste mungesash të stafit për shkaqe: si pushime, sëmundje ose dorëheqje.','CSIRT-i sektorial duhet të ketë në strukturën e vet minimumi 4 anëtarë, ndërsa CSIRT-i pranë operatorit të infrastrukturës kritike së informacionit duhet të ketë jo më pak se 2 anëtarë në strukturën e vet, për të garantuar qëndrueshmërinë e stafit dhe aftësinë e ekipit për të përballuar situata të paparashikuara.',[],[['4','anëtarë, minimumi në CSIRT-in sektorial'],['2','anëtarë, minimumi te operatori i infrastrukturës kritike']]);
+ K('h-3','Përshkrimi i aftësive dhe detyrave','Përshkrimi i aftësive të kërkuara për çdo pozicion brenda CSIRT-it.','Të gjitha pozicionet në CSIRT duhet të kenë të përcaktuara aftësitë teknike dhe personale të nevojshme dhe detyrat përkatëse që do të kryej çdo anëtarë, pjesë e strukturës së CSIRT-it.',['menaxher','analist','inxhinier','koordinator']);
+ K('h-4','Zhvillimi profesional i stafit','Politika për zhvillimin profesional të stafit përmes trajnimeve profesionale të vazhdueshme.','CSIRT-i duhet të ketë një politikë zhvillimi të stafit që përfshin trajnimet për anëtarët e rinj dhe ekzistues.',['soc-1']);
+ K('h-5','Trajnimi teknik','Program trajnimesh për zhvillimin e aftësive teknike të stafit të CSIRT-it.','CSIRT-i duhet të ofrojë trajnim teknik për zhvillimin e njohurive dhe aftësive teknologjike të stafit në përputhje me rolet e tyre.',['@soc','@red']);
+ K('h-6','Trajnimi për aftësi personale (soft skills)','Program trajnimesh për zhvillimin e aftësive personale si komunikimi, menaxhimi i kohës dhe kryerja e punës në kushtet e presionit.','CSIRT-i duhet të sigurojë trajnim në aftësi personale për të gjithë anëtarët e ekipit, përfshirë komunikimin dhe prezantimin.');
+ K('h-7','Ndërtimi dhe ruajtja e marrëdhënieve bashkëpunuese me aktorë të jashtëm','Pjesëmarrja e stafit në takime dhe aktivitete me ekipe të tjera CSIRT dhe organizata të sigurisë.','CSIRT-i duhet të ketë një politikë që inkurajon pjesëmarrjen e stafit në rrjete bashkëpunimi CSIRT në nivel kombëtar dhe ndërkombëtar.');
+ K('t-1','Asetet dhe konfigurimet IT','Përshkrimi i pajisjeve (IT/OT) dhe konfigurimeve në përdorim të përdoruesve të CSIRT-it.','CSIRT-i duhet të ketë akses në një listë të përditësuar dhe të detajuar të aseteve kritike të IT/OT, përfshirë konfigurimet teknike të tyre.');
+ K('t-2','Lista e burimeve të informacionit','Lista e burimeve të informacionit për kërcënime, dobësi dhe monitorim të sigurisë apo skanime.','CSIRT-i duhet të ketë një listë të mirëmbajtur të burimeve të informacionit për të ndjekur zhvillimet në sigurinë kibernetike.',['?abuse-ch','?spamhaus']);
+ K('t-3','Sisteme të konsoliduara të komunikimit','Sisteme të konsoliduara komunikimi (email, aplikacione mesazhesh) me akses për të gjithë anëtarët e CSIRT-it.','CSIRT-i duhet të përdorë një sistem të besueshëm mesazhesh që mundëson ndarjen e informacionit mes anëtarëve të ekipit.');
+ K('t-4','Sistemi për gjurmimin e incidenteve kibernetike','Sistem për regjistrimin dhe ndjekjen e incidenteve kibernetike (p.sh. RT(IR), OTRS, TheHive).','CSIRT-i duhet të përdorë një sistem të specializuar për ndjekjen e incidenteve kibernetike, përveç rasteve shumë të vogla kur një spreadsheet mund të jetë i mjaftueshëm.',['soc-1','soc-2','?soc-6']);
+ K('t-5','Sisteme telefonike të qëndrueshme (në kushte emergjence)','Sistem telefonik ose zgjidhje komunikimi zanore me qëndrueshmëri dhe disponueshmëri të lartë.','CSIRT-i duhet të ketë një mekanizëm rezervë për rastet kur sistemi i thirrjeve zanore bie nga funksioni.');
+ K('t-6','Mesazhe të qëndrueshme (komunikim emergjent)','Sistemet e mesazheve duhet të kenë qëndrueshmëri të lartë dhe të përmbushin kërkesat e nivelit të shërbimit.','CSIRT-i duhet të sigurojë që sistemet e mesazheve të jenë funksionale dhe me kopje rezervë për ruajtjen e të dhënave.');
+ K('t-7','Akses i qëndrueshëm në internet','Akses në internet me disponueshmëri të lartë që përputhet me nevojat e shërbimit të CSIRT-it.','CSIRT-i duhet të ketë një linjë rezervë për qasje në internet ose një konfigurim të fortë redundant.');
+ K('t-8','Paketë mjetesh për parandalimin e incidenteve kibernetike','Grup mjetesh (tools) për parandalimin e incidenteve kibernetike (IPS, antivirus, skanerë dobësish, etj.).','CSIRT-i duhet të përdorë ose të ketë akses në një grup të përcaktuar të qartë mjetesh (tools) për parandalimin e incidenteve kibernetike.',['?nikto','?nmap']);
+ K('t-9','Paketë mjetesh për zbulimin e incidenteve kibernetike','Grup mjetesh (tools) për zbulimin e incidenteve kibernetike (IDS, netflow, MISP, etj.).','CSIRT-i duhet të përdorë ose të ketë akses në mjetet (tools) për zbulimin e incidenteve kibernetike dhe të ketë të përcaktuar rolin e tij për secilën.',['misp','?@log']);
+ K('t-10','Paketë mjetesh për zgjidhjen e incidenteve kibernetike','Grup mjetesh (tools) për zgjidhjen e incidenteve kibernetike pas ndodhjes së tyre (forensic kits, analizues malware, etj.).','CSIRT-i duhet të ketë një grup të qartë mjetesh (tools) për zgjidhjen e incidenteve dhe të jetë i përfshirë në përzgjedhjen dhe përdorimin e tyre.',['?@mal'])}
+{const S={'elk-stack':'ELK Stack',rita:'RITA',x64dbg:'x64dbg',nikto:'Nikto','inxhinier':'Inxhinier Sigurie','koordinator':'Koordinator Komunikimi','h-1':'Kodi i sjelljes','h-3':'Aftësitë dhe detyrat','h-4':'Zhvillimi profesional','h-6':'Trajnimi për aftësi personale','h-7':'Marrëdhëniet me aktorë të jashtëm','t-3':'Sistemet e komunikimit','t-4':'Gjurmimi i incidenteve','t-5':'Sisteme telefonike të qëndrueshme','t-6':'Mesazhe të qëndrueshme','t-8':'Mjete për parandalimin','t-9':'Mjete për zbulimin','t-10':'Mjete për zgjidhjen'};
+ TRI.forEach(x=>{if(S[x.id])x.l=S[x.id]})}
+const TRM=Object.fromEntries(TRI.map(x=>[x.id,x])),TRIC={cap:'<path d="M2.5 9.500L12 5l9.500 4.500L12 14z"/><path d="M6.500 11.700V16c3 2.600 8 2.600 11 0v-4.300M21.500 9.500v5"/>',tool:'<path d="M14.500 6.500a4 4 0 0 1 5-1.200l-2.600 2.600 1.700 1.700 2.600-2.600a4 4 0 0 1-5.200 5.200l-7 7a2 2 0 0 1-2.900-2.900l7-7a4 4 0 0 1 1.400-2.800z"/>',man:'<circle cx="12" cy="8" r="3.600"/><path d="M4.800 20c.7-4.200 3.500-6.200 7.200-6.200s6.500 2 7.200 6.200"/>',check:ICON.check};
+const trSv=k=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+TRIC[k]+'</svg>',trN=matchMedia('(max-width:900px)'),trFold=s=>s.toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c');
+TRI.forEach(x=>{x.s=trFold([x.n,x.l,x.t,x.en,x.u,x.x,x.p,x.k,TRGR[x.g].slice(0,2).join(' '),...(x.cov||[]),...(x.prac||[]),...(x.du||[]),...(x.qu||[]),...(x.tl||[]).map(i=>i.replace(/^\?/,'')).map(i=>TRM[i]?TRM[i].l:i)].filter(Boolean).join(' · '))});
+let trG='t',trS,trQ='',trP=null,trKey='';
+const trHit=x=>!trQ||x.s.includes(trQ),trOf=c=>TRI.filter(x=>x.c===c&&trHit(x)),trDef=()=>{const f=trOf(trG)[0];return trN.matches||!f?null:f.id};
+/* lidhjet: '?' propozim, '@' një grup i tërë */
+function trChips(a){return '<div class="trx">'+a.map(r=>{const p=r[0]==='?',i=r.replace(/^\?/,'');
+  if(i[0]==='@'){const g=i.slice(1),f=TRI.find(x=>x.g===g);return '<button data-tri="'+f.id+'"'+(p?' class="pr"':'')+'>'+esc(TRGR[g][0])+' · '+TRI.filter(x=>x.g===g).length+'</button>'}
+  if(i==='u458')return '<span>Urdhri 458/2024, faza e përgatitjes, hapi 3</span>';
+  if(i==='thehive')return '<button data-tri="t-4"'+(p?' class="pr"':'')+'>TheHive</button>';
+  const x=TRM[i];return '<button data-tri="'+i+'"'+(p?' class="pr"':'')+'>'+(x.c==='k'?'<b>'+x.n+'</b> ':'')+esc(x.l)+'</button>'}).join('')+'</div>'}
+const trLg=s=>s.includes('class="pr"')?s+'<p class="trn">Vija e ndërprerë shënon lidhje të propozuar, që nuk është në dokument.</p>':s;
+const trUl=a=>'<ul>'+a.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ul>';
+function trHome(){const c=k=>TRI.filter(x=>x.c===k).length;return '<p class="kind">Pamja e përgjithshme</p><h3>CSIRT sektorial</h3><p>Çfarë duhet të dijë ekipi, me cilat mjete punon dhe çfarë i kërkohet si minimum.</p>'+
+  '<h4>Baza ligjore</h4><blockquote>siguron rritje të kapaciteteve të stafit nëpërmjet trajnimeve dhe certifikimeve periodike sipas sektorëve që mbulojnë;</blockquote><div class="trx"><button data-trn="16">Neni 16 ë</button></div>'+
+  '<h4>Nga vjen përmbajtja</h4><dl><dt>Trajnimet</dt><dd>'+c('t')+' trajnime në 15 ditë. Plani është propozim dhe nuk është miratuar ende. Programet e trajnimit i miraton drejtori i përgjithshëm (VKM 783, pika III.5 e).</dd><dt>Mjetet</dt><dd>'+c('m')+' mjete të rekomanduara në Aneksin 2 të Urdhrit 458/2024. Lista nuk është kufizuese.</dd><dt>Rolet</dt><dd>'+c('r')+' role bazë në Urdhrin 181/2025, pika 8.1.3.</dd><dt>Kërkesat</dt><dd>'+c('k')+' kërkesa minimale në Urdhrin 181/2025, parametrat H dhe T.</dd></dl>'+
+  '<h4>Radha e programeve</h4><p>SOC zhvillohet para Red Team. Modulet SOC japin bazën e punës; ushtrimi Red Team në fund i teston këto aftësi.</p>'}
+function trBody(x){const g=TRGR[x.g];
+ if(x.c==='t'){const tot=g[2],cf=2*Math.PI*30,all=TRI.filter(y=>y.g===x.g);
+  return '<p class="kind">'+g[0]+' · '+g[3]+' '+x.n+' nga 6 <em class="trt">Propozim</em></p><h3>'+esc(x.t)+'</h3>'+(x.en?'<p class="en" lang="en">'+esc(x.en)+'</p>':'')+
+  '<div class="trg'+(x.g==='red'?' red':'')+'"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="30"/><circle class="v" cx="36" cy="36" r="30" stroke-dasharray="'+(cf*x.d/tot).toFixed(1)+' '+cf.toFixed(1)+'" transform="rotate(-90 36 36)"/><text x="36" y="43" text-anchor="middle">'+x.d+'</text></svg><div><b>'+x.d+(x.d>1?' ditë':' ditë')+' nga '+tot+'</b><span>'+(x.sh?esc(x.sh[0].toUpperCase()+x.sh.slice(1)):'të programit '+g[0])+'</span><i class="trb6">'+all.map(y=>'<i'+(y===x?' class="on"':'')+'></i>').join('')+'</i></div></div>'+
+  trLg('<h4>Çfarë mbulon</h4>'+trUl(x.cov)+(x.prac.length?'<h4>Pjesa praktike</h4>'+trUl(x.prac):'')+'<h4>Mjetet</h4>'+(x.tl.length?trChips(x.tl):'<p class="mu">Plani nuk përmend mjete për këtë temë.</p>')+'<h4>Rolet që përfitojnë më shumë</h4>'+trChips(x.rl.map(r=>'?'+r))+
+  '<h4>Baza</h4>'+trChips(x.bz).replace('<div class="trx">','<div class="trx"><button data-trn="16">Neni 16 ë</button>'))}
+ if(x.c==='m'){const ts=TRI.filter(y=>y.c==='t').flatMap(y=>y.tl.includes(x.id)?[y.id]:y.tl.includes('?'+x.id)?['?'+y.id]:[]);
+  return '<p class="kind">'+esc(g[0])+'</p><h3>'+esc(x.t)+'</h3><h4>Përdorimi sipas Urdhrit 458/2024</h4><p>'+esc(x.u)+'</p><h4>Shpjegim i shkurtër</h4><p>'+esc(x.x)+'</p>'+
+  trLg('<h4>Trajnimet ku përdoret</h4>'+(ts.length?trChips(ts):'<p class="mu">Plani i trajnimit nuk e përmend këtë mjet.</p>')+'<h4>Kërkesa që lidhet me të</h4>'+trChips([x.rq]))+'<p class="trn">Aneksi 2 i Urdhrit 458/2024 e liston te “'+esc(g[2])+'”. Lista nuk është kufizuese për përdorimin e mjeteve të tjera.</p>'}
+ if(x.c==='r'){const ts=TRI.filter(y=>y.c==='t'&&y.rl.includes(x.id)).map(y=>'?'+y.id);
+  return '<p class="kind">Roli në CSIRT</p><h3>'+esc(x.t)+'</h3><h4>Përgjegjësitë kryesore</h4>'+trUl(x.du)+'<h4>Kualifikimet e rekomanduara</h4>'+trUl(x.qu)+(x.ce.length?'<h4>Certifikimet e përmendura</h4><div class="trx">'+x.ce.map(c=>'<span class="ce">'+esc(c)+'</span>').join('')+'</div>':'')+
+  trLg('<h4>Trajnimet më të rëndësishme për këtë rol</h4>'+trChips(ts))+'<p class="trn">Përgjegjësitë dhe kualifikimet janë tekst i Urdhrit 181/2025, pika 8.1.3.'+(x.nt?' '+esc(x.nt):'')+'</p>'}
+ return '<p class="kind">'+g[0]+' · '+g[1]+'</p><h3><em>'+x.n+'</em> '+esc(x.t)+'</h3>'+(x.big?'<div class="trbg">'+x.big.map(b=>'<div><b>'+b[0]+'</b><span>'+b[1]+'</span></div>').join('')+'</div>':'')+'<h4>Kërkesa minimale për CSIRT</h4><blockquote>'+esc(x.k)+'</blockquote><h4>Përshkrim</h4><p>'+esc(x.p)+'</p>'+(x.lk.length?trLg('<h4>Lidhet me</h4>'+trChips(x.lk)):'')+'<p class="trn">Tekst i Urdhrit 181/2025, '+(x.g==='h'?'pika 8.1.2':'pika 8.1.4')+'.</p>'}
+function trPanel(){const x=TRM[trS];trP.innerHTML=(x?trBody(x):trHome())+'<div class="dact">'+(x?'<button data-trm="-1" aria-label="I mëparshmi">◀</button><button data-trm="1" aria-label="Tjetri">▶</button>':'')+'<button class="cp" data-copy="">'+IC2.link+'<span>Kopjo lidhjen</span></button></div>';trP.scrollTop=0;
+ document.querySelectorAll('#trf .tri').forEach(b=>{const on=b.dataset.tri===trS;b.setAttribute('aria-pressed',String(on));if(on&&trN.matches)b.parentNode.appendChild(trP)});
+ if(!x||!trP.isConnected)$('trb').appendChild(trP);$('tro').setAttribute('aria-pressed',String(!x));trLit()}
+function trFan(){const L=trOf(trG),n=L.length;let i=0;$('trb').appendChild(trP);$('trf').className='trf'+(trG==='m'?' ds':'')+(trG==='r'?' lg':'');
+ $('trf').innerHTML=n?[...new Set(L.map(x=>x.g))].map(g=>'<div class="trs'+(g==='red'?' red':'')+'">'+L.filter(x=>x.g===g).map((x,j)=>{const a=n>1?Math.cos((i/(n-1)-.5)*2.6):1;i++;return (j?'':'<h3 style="--a:'+a.toFixed(3)+'">'+esc(TRGR[g][0])+' <small>'+esc(TRGR[g][1])+'</small></h3><ul>')+'<li style="--a:'+a.toFixed(3)+'"><button class="tri" data-tri="'+x.id+'" aria-pressed="false"><i></i>'+(x.n?'<b>'+x.n+'</b>':'')+'<span>'+esc(x.l)+'</span>'+(x.d?'<small>'+x.d+(x.sh?' ditë*':' ditë')+'</small>':'')+'</button></li>'}).join('')+'</ul></div>').join('')+(trG==='t'&&!trQ?'<p class="trn" style="--a:.2">* Temat 3 dhe 4 zhvillohen në të njëjtën ditë.</p>':''):'<p class="lgm">Asnjë gjetje në këtë pjesë. Numrat te kartat tregojnë ku ka.</p>'}
+/* vijat: qendra, kartat, elementet */
+function trWire(an){const w=$('trw'),b=$('trb');if(!w||mode!=='trm')return;if(trN.matches){w.innerHTML='';trKey='';return}
+ const B=b.getBoundingClientRect(),f=n=>n.toFixed(1),cr=(x,y,X,Y)=>'M'+f(x)+' '+f(y)+'C'+f(x+(X-x)*.5)+' '+f(y)+' '+f(X-(X-x)*.6)+' '+f(Y)+' '+f(X)+' '+f(Y),R=e=>{const r=e.getBoundingClientRect();return {l:r.left-B.left,r:r.right-B.left,y:(r.top+r.bottom)/2-B.top}};
+ const o=$('tro').offsetWidth?R($('tro')):null,P=[];let c0=null;
+ b.querySelectorAll('[data-trg]').forEach(c=>{const r=R(c),on=c.dataset.trg===trG;if(on)c0=r;if(o)P.push(['c'+(on?' on':''),'',cr(o.r-6,o.y,r.l,r.y)])});
+ b.querySelectorAll('#trf .tri').forEach(e=>{const r=R(e.querySelector('i')),x=TRM[e.dataset.tri];P.push([x.g==='red'?'r':'s',x.id,cr(c0.r,c0.y,(r.l+r.r)/2,r.y)])});
+ const k=P.map(p=>p.join()).join(';');if(k===trKey)return;trKey=k;let i=0;
+ w.innerHTML=P.map(p=>'<path class="'+p[0]+(an===true&&!reduce&&p[1]?' dr':'')+'" pathLength="1"'+(p[1]?' data-w="'+p[1]+'" style="animation-delay:'+(i++*14)+'ms"':'')+' d="'+p[2]+'"/>').join('')+'<g id="trd"></g>';trLit()}
+function trLit(){const w=$('trw'),d=$('trd');if(!d)return;let p=null;w.querySelectorAll('[data-w]').forEach(e=>{const on=e.dataset.w===trS;e.classList.toggle('lit',on);if(on)p=e});const on=w.querySelector('.c.on');
+ d.innerHTML=reduce?'':[on&&[on,2.6],p&&[p,1.9]].filter(Boolean).map(q=>'<circle r="3.200"'+(q[0].classList.contains('r')?' class="r"':'')+'><animateMotion dur="'+q[1]+'s" repeatCount="indefinite" path="'+q[0].getAttribute('d')+'"/></circle>').join('')}
+function trCards(){const b=$('trb');b.querySelectorAll('[data-trg]').forEach(c=>{const k=c.dataset.trg;c.setAttribute('aria-pressed',String(k===trG));c.querySelector('b').textContent=trOf(k).length;c.classList.toggle('no',!trOf(k).length)})}
+function trOrb(){let t='';for(let i=0;i<72;i++){const a=i*Math.PI/36,r=i%6?5:10,c=Math.cos(a),s=Math.sin(a);t+='<path d="M'+(104*c).toFixed(1)+' '+(104*s).toFixed(1)+'L'+((104+r)*c).toFixed(1)+' '+((104+r)*s).toFixed(1)+'" opacity="'+(i%6?.4:.95)+'"/>'}
+ return '<svg viewBox="-130 -130 260 260" aria-hidden="true"><defs><radialGradient id="trgl"><stop offset=".5" stop-color="#ff8a3c" stop-opacity=".85"/><stop offset=".72" stop-color="#fc6e20" stop-opacity=".3"/><stop offset="1" stop-color="#fc6e20" stop-opacity="0"/></radialGradient><radialGradient id="trco" cx=".38" cy=".32"><stop stop-color="#b8480f"/><stop offset=".55" stop-color="#4a1c07"/><stop offset="1" stop-color="#150904"/></radialGradient></defs><circle class="gl" r="130" fill="url(#trgl)"/><g class="sp">'+t+'</g><g class="sp bk"><path class="w" d="M-92 0A92 92 0 0 1 46 -79.700"/><path d="M92 0A92 92 0 0 1 -46 79.700" opacity=".6"/><circle class="pt" cx="-92" r="4"/><circle class="pt c2" cx="92" r="3"/></g><circle r="76" fill="url(#trco)"/><circle class="w" r="76"/></svg>'}
+function trFrame(){$('trv').innerHTML='<div class="trh"><div><p class="sks">Aftësitë dhe mjetet e ekipit</p><h2>Trajnime dhe <em>mjete</em></h2><p>Çfarë duhet të dijë dhe çfarë duhet të ketë një CSIRT sektorial. Zgjidhni një kartë, pastaj një element.</p></div><button class="trpr" data-print="1">'+IC2.prt+'<span>Printo</span></button></div>'+
+  '<div class="trb" id="trb"><svg class="trw" id="trw" aria-hidden="true"></svg><div class="trow"><button class="tro" id="tro" data-tro="1" aria-pressed="false">'+trOrb()+'<span><b>CSIRT</b> sektorial</span></button></div><div class="trc" role="group" aria-label="Pjesët">'+Object.entries(TRK).map(([k,v])=>'<button data-trg="'+k+'" aria-pressed="false">'+trSv(v[2])+'<b></b><span>'+v[1]+'</span><small>'+v[3]+'</small></button>').join('')+'</div><div class="trf" id="trf"></div><aside class="trp" id="trp" aria-live="polite" aria-label="Detajet"></aside></div>';
+ trP=$('trp');new ResizeObserver(()=>trWire()).observe($('trb'));if(document.fonts)document.fonts.ready.then(()=>trWire())}
+function renderTR(an){if(!trP)trFrame();trQ=trFold($('q').value.trim());if(trS===undefined)trS=trDef();
+ if(trQ){if(!trOf(trG).length){const k=Object.keys(TRK).find(k=>trOf(k).length);if(k)trG=k}const x=TRM[trS];if(!x||x.c!==trG||!trHit(x))trS=trDef();$('qn').textContent=TRI.filter(trHit).length+' gjetje'}else $('qn').textContent='';
+ trCards();trFan();trPanel();trWire(an!==false)}
+function trPick(id,sc){const x=TRM[id];if(!x)return;if(x.c!==trG||!trHit(x)){if(!trHit(x))$('q').value='';trG=x.c;trS=id;renderTR()}else{trS=id;trPanel()}syncH();
+ if(trN.matches)$('trf').querySelector('.tri[data-tri="'+id+'"]').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'});else if(sc&&$('trb').getBoundingClientRect().top<0)$('trv').scrollIntoView({block:'start',behavior:reduce?'auto':'smooth'})}
+function trMove(d){const L=trOf(trG),i=L.findIndex(x=>x.id===trS);if(L.length)trPick(L[(i+d+L.length)%L.length].id)}
+trN.addEventListener('change',()=>{if(mode==='trm')renderTR(false)});
+$('trv').addEventListener('click',e=>{const b=e.target.closest('[data-tri],[data-trg],[data-tro],[data-trn],[data-trm]');if(!b)return;const d=b.dataset;
+ if(d.trn)route('neni/'+d.trn);else if(d.trm)trMove(+d.trm);else if(d.tro){trS=null;trPanel();syncH()}
+ else if(d.trg){if(d.trg===trG&&trS)return;trG=d.trg;trS=trDef();renderTR();syncH()}
+ else if(trN.matches&&d.tri===trS&&b.classList.contains('tri')){trS=null;trPanel();syncH()}else trPick(d.tri,!!b.closest('#trp'))});
+$('trv').addEventListener('pointerover',e=>{const b=e.target.closest('#trf .tri');$('trv').querySelectorAll('.trw .hv').forEach(p=>p.classList.remove('hv'));if(b){const p=$('trw').querySelector('[data-w="'+b.dataset.tri+'"]');if(p)p.classList.add('hv')}});
+/* printimi i skedës */
+function trSheet(){const E=esc,nm=a=>a.filter(i=>i[0]!=='?').map(i=>i==='thehive'?'TheHive':TRM[i].l).join(', ');
+ return '<div class="trsh"><div class="ph"><p>Autoriteti Kombëtar për Sigurinë Kibernetike · material i brendshëm pune</p><h1>Trajnime dhe mjete për CSIRT-in sektorial</h1><p>Ligji 25/2024, neni 16 ë · Urdhri 181/2025 · Urdhri 458/2024, Aneksi 2</p></div>'+
+ ['soc','red'].map(g=>'<h2>'+TRGR[g][0]+' · '+TRGR[g][1]+' · propozim, plani nuk është miratuar ende</h2><div class="pc">'+TRI.filter(x=>x.g===g).map(x=>'<h3>'+x.n+'. '+E(x.t)+' · '+x.d+' ditë'+(x.sh?', '+E(x.sh):'')+'</h3><p class="w"><b>Mbulon</b>'+E(x.cov.join('; '))+'.</p>'+(x.prac.length?'<p class="w"><b>Praktikë</b>'+E(x.prac.join('; '))+'.</p>':'')+(nm(x.tl)?'<p class="w"><b>Mjetet</b>'+E(nm(x.tl))+'</p>':'')).join('')+'</div>').join('')+
+ '<div class="pl"><h2>Rolet dhe kualifikimet · Urdhri 181/2025, pika 8.1.3</h2><div class="pc">'+TRI.filter(x=>x.c==='r').map(x=>'<h3>'+E(x.t)+'</h3><p class="w"><b>Përgjegjësitë</b>'+E(x.du.join(' '))+'</p><p class="w"><b>Kualifikimet</b>'+E(x.qu.join(' '))+'</p>').join('')+'</div></div>'+
+ '<div class="pl"><h2>Kërkesat minimale · Urdhri 181/2025, parametrat H dhe T</h2><div class="pc">'+TRI.filter(x=>x.c==='k').map(x=>'<h3>'+x.n+' '+E(x.t)+'</h3><p class="w">'+E(x.k)+'</p>').join('')+'</div></div>'+
+ '<div class="pl"><h2>Mjetet e rekomanduara · Urdhri 458/2024, Aneksi 2</h2><div class="pc">'+['log','mal','inf','sca'].map(g=>'<h3>'+E(TRGR[g][2])+'</h3>'+TRI.filter(x=>x.g===g).map(x=>'<p class="w"><b>'+E(x.t)+'</b>'+E(x.u)+'</p>').join('')).join('')+'</div></div>'+
+ '<div class="pf">'+$('upd').textContent+' · '+E(location.href.split(/[?#]/)[0]+'#trajnime')+'</div></div>'}
+
 /* ---------- lidhjet që ndahen ---------- */
 const slug=s=>s.toLowerCase().replace(/ë/g,'e').replace(/ç/g,'c').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const SLUG={cert:'certifikimi',proj:'projektet',comp:'perputhshmeria',stat:'statistika',fin:'financa',soc:'soc-csirt',an:'analiza',tik:'tik',ks:'koordinimi-sektorial',dp:'drejtori-i-pergjithshem',coord:'koordinatori',base:'baza-ligjore',ce:'cert',km:'kryeministri',pol:'policia',prt:'partneret',min:'ministrite',akshi:'akshi',gbi:'grupi-inteligjenca',p6:'pa-csirt'};
 SA.concat(SB).forEach(s=>SLUG[s.id]=slug(s.lab));
 const UNSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 function hashNow(){if(sel){const t=$('dc').querySelector('[data-tab="'+dTab+'"]');return 'njesia/'+SLUG[sel]+(dTab&&t?'/'+slug(t.textContent):'')}
- return mode==='inc'?'incidenti':mode==='cri'?'incidenti/krize':mode==='sk'?'incidenti/skema'+(skSel==='r0'?'':'/'+skSel):mode==='pb'?'playbooks':mode==='lig'?(lgS==='nen'&&lgA?'neni/'+lgA.replace('/','-'):'ligji/'+LGS.find(s=>s[0]===lgS)[2]):''}
+ return mode==='inc'?'incidenti':mode==='cri'?'incidenti/krize':mode==='sk'?'incidenti/skema'+(skSel==='r0'?'':'/'+skSel):mode==='pb'?'playbooks':mode==='lig'?(lgS==='nen'&&lgA?'neni/'+lgA.replace('/','-'):'ligji/'+LGS.find(s=>s[0]===lgS)[2]):mode==='trm'?TRK[trG][0]+(trS?'/'+trS:''):''}
 const syncH=()=>{const h=hashNow();try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
 const toWork=()=>{if(wide.matches)scrollTo({top:$('work').getBoundingClientRect().top+scrollY-58})};
 function route(h){try{h=decodeURIComponent(h)}catch(_){}const[a,b,c]=h.replace(/^#/,'').toLowerCase().split('/');
@@ -1456,6 +1703,7 @@ function route(h){try{h=decodeURIComponent(h)}catch(_){}const[a,b,c]=h.replace(/
  else if(a==='neni'&&b&&NEN[b.replace('-','/')]){lgS='nen';lgN='all';lgA=b.replace('-','/');setMode('lig');const d=$('lgv').querySelector('[data-nen="'+lgA+'"]');requestAnimationFrame(()=>d.scrollIntoView({block:'start'}))}
  else if(a==='incidenti'){if(b==='skema'&&FCI[c]){skTrail=[];skSel=c}setMode(b==='skema'?'sk':b==='krize'?'cri':'inc');if(mode==='sk')skScroll()}
  else if(a==='ligji'){lgS=(LGS.find(s=>s[2]===b)||LGS[0])[0];lgA=null;setMode('lig')}
+ else if(Object.values(TRK).some(v=>v[0]===a)){trG=Object.keys(TRK).find(k=>TRK[k][0]===a);trQ='';trS=TRM[b]&&TRM[b].c===trG?b:trDef();setMode('trm')}
  else setMode(a==='playbooks'?'pb':'net')}
 addEventListener('hashchange',()=>{if(location.hash==='#hapja')location.reload();else route(location.hash)});
 async function copyLink(b){const u=location.href.split(/[?#]/)[0]+'#'+(b.dataset.copy||hashNow()),s=b.querySelector('span');let ok=false;
@@ -1476,7 +1724,7 @@ function sheet(id){const d=D[id],t=TOP[id],s=d||t?null:(id[0]==='a'?SA:SB)[+id.s
   '<div class="pl"><h2>Baza ligjore</h2><div class="pc">'+law.map(x=>'<p class="w"><b>'+E(lab0(x[0]))+'</b>'+E(x[1])+'</p>').join('')+'<p class="w"><b>Aktet</b>'+E(acts.join('; '))+'</p></div></div>'+
   '<div class="pf">'+(d?E(DUTN)+' ':'')+$('upd').textContent+' · '+E(location.href.split(/[?#]/)[0]+'#njesia/'+SLUG[id])+'</div>'}
 let ttl0='';
-function prepPrint(){if(!sel)return;const p=$('prt');p.innerHTML=sheet(sel);p.classList.add('meas');let f=10.5*4/3;const max=277*96/25.4;p.style.setProperty('--fs',f+'px');while(p.offsetHeight>max&&f>7*4/3){f-=.2;p.style.setProperty('--fs',f.toFixed(2)+'px')}if(p.offsetHeight>max)p.style.setProperty('--fs',(8.5*4/3).toFixed(2)+'px');p.classList.remove('meas');
+function prepPrint(){const p=$('prt');if(mode==='trm'){p.innerHTML=trSheet();p.style.setProperty('--fs','11.5px');ttl0=document.title;document.title='AKSK - Trajnime dhe mjete';document.body.classList.add('prn');return}if(!sel)return;p.innerHTML=sheet(sel);p.classList.add('meas');let f=10.5*4/3;const max=277*96/25.4;p.style.setProperty('--fs',f+'px');while(p.offsetHeight>max&&f>7*4/3){f-=.2;p.style.setProperty('--fs',f.toFixed(2)+'px')}if(p.offsetHeight>max)p.style.setProperty('--fs',(8.5*4/3).toFixed(2)+'px');p.classList.remove('meas');
  ttl0=document.title;document.title='AKSK - '+(D[sel]?D[sel].full:TOP[sel]?TOP[sel].t:(sel[0]==='a'?SA:SB)[+sel.slice(1)].lab);document.body.classList.add('prn')}
 addEventListener('beforeprint',prepPrint);
 addEventListener('afterprint',()=>{document.body.classList.remove('prn');if(ttl0)document.title=ttl0});
@@ -1493,7 +1741,7 @@ $('dc').addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t
   if(f.dataset.dn){const on=f.dataset.dn==='1';w.classList.toggle('f26',on);w.querySelectorAll('[data-dn]').forEach(b=>b.setAttribute('aria-pressed',String(b===f)));w.querySelectorAll('.dg').forEach(d=>d.open=on||d.dataset.o==='1');lab(on||w.querySelector('.dg').dataset.o==='1')}
   else{const o=f.dataset.dall==='1';w.querySelectorAll('.dg').forEach(d=>d.open=o);lab(o)}return}
  const b=e.target.closest('[data-pbrole]');if(!b)return;pbRole=b.dataset.pbrole;pbView='dt';closeD();setMode('pb');$('stage').scrollIntoView({block:'start',behavior:'smooth'})});
-$('q').addEventListener('input',e=>{if(mode==='lig'){renderLG();return}if(mode!=='net'){mode='net';showStep()}search(e.target.value,true)});
+$('q').addEventListener('input',e=>{if(mode==='lig'){renderLG();return}if(mode==='trm'){renderTR(false);syncH();return}if(mode!=='net'){mode='net';showStep()}search(e.target.value,true)});
 $('chips').addEventListener('click',e=>{const b=e.target.closest('[data-chip]');if(!b)return;const v=b.getAttribute('aria-pressed')==='true'?'':b.dataset.chip;$('q').value=v;$('q').blur();b.blur();if(mode==='lig'){renderLG();return}if(mode!=='net'){mode='net';showStep()}search(v,true)});
 $('chips').addEventListener('mousedown',e=>e.preventDefault());
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{goTab(b.dataset.mode);if(isStepMode())$('steps').scrollIntoView({block:'nearest'})});
@@ -1509,7 +1757,8 @@ document.addEventListener('keydown',e=>{
  if(isStepMode()&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();(k==='ArrowRight'?$('next'):$('prev')).click();return}
  if(mode==='net'&&isPres()&&k==='ArrowRight'){setMode('inc');return}
  if(isStepMode()&&k===' '){e.preventDefault();$('play').click();return}
- if(isPres()&&/^[1-4]$/.test(k)){goTab(['net','inc','pb','lig'][+k-1]);return}
+ if(isPres()&&/^[1-5]$/.test(k)){goTab(['net','inc','pb','lig','trm'][+k-1]);return}
+ if(mode==='trm'&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();trMove(k==='ArrowRight'?1:-1);return}
  if(mode!=='pb'&&!$('console').hidden){if(k==='+'||k==='=')zoomBy(1.35);else if(k==='-')zoomBy(1/1.35);else if(k==='0')fit(600)}});
 if(innerWidth<700||innerHeight<730)$('legend').open=false;
 route(location.hash);booting=false;
