@@ -489,12 +489,11 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 @media(max-width:600px){#lgv{padding:16px 14px}.ivb{gap:6px}.ivb p{display:none}.ivb .rsw button{padding:6px 11px}#lgv .art,#drawer .dut .art{grid-template-columns:minmax(0,1fr);gap:2px}.pin{border-left:0;margin:0;padding:0}.nact .cp{margin-left:0}}
 @media(prefers-reduced-motion:reduce){.blink{animation:none}#drawer{transition:none}.gridbg{animation:none}}
 /* hapja: logoja e AKSK dhe 10 CSIRT-et sektoriale */
-#in{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;color:#eef6f6;background:radial-gradient(60% 70% at 0 0,rgba(102,194,164,.34),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(45,90,140,.55),transparent 72%),#081221;transition:opacity .65s ease .2s;animation:inoff .1s linear 7s forwards}
+#in{position:fixed;inset:0;z-index:100;overflow:hidden;cursor:pointer;color:#eef6f6;background:radial-gradient(60% 70% at 0 0,rgba(102,194,164,.34),transparent 70%),radial-gradient(60% 70% at 100% 100%,rgba(45,90,140,.55),transparent 72%),#081221;transition:opacity .8s ease;animation:inoff .1s linear 7s forwards}
 @keyframes inoff{to{visibility:hidden}}
 .noin #in,#in[hidden]{display:none}#in.out{opacity:0;pointer-events:none}
 #in:before{content:'';position:absolute;inset:0;background:linear-gradient(118deg,rgba(255,255,255,.035) 0 46%,transparent 46.1%);pointer-events:none}
-#inr{position:absolute;left:0;top:0;width:100%;height:76%;transition:transform .75s cubic-bezier(.6,0,.25,1),opacity .4s ease .35s;transform-origin:50% 50%}
-#in.out #inr{opacity:0}
+#inr{position:absolute;left:0;top:0;width:100%;height:76%}
 #inr .t{fill:none;stroke:#66c2a4}#inr .o{fill:none;stroke:#ff9f43}
 #inr .spin{animation:insp 26s linear infinite}#inr .back{animation:insp 38s linear infinite reverse}
 @keyframes insp{to{transform:rotate(360deg)}}
@@ -1528,11 +1527,9 @@ function intro(){const P=(r,a)=>[r*Math.cos(a),r*Math.sin(a)],f=n=>n.toFixed(1),
  /* logoja zyrtare, e pandryshuar, mbi të bardhë */
  s+='<circle r="112" fill="url(#ing)"/><circle r="88" fill="#fff"/><circle class="t draw" pathLength="1" r="88" stroke-width="4"/><svg x="-69" y="-23.4" width="138" height="46.8" viewBox="23 52 848 288"><image href="logo-aksk.png" width="1200" height="400"/></svg>';
  const R=$('inr');R.innerHTML=s;$('inn').textContent=DIRS.length+' drejtori · '+CS.length+' CSIRT sektoriale · Ligji 25/2024, i ndryshuar';under.forEach(e=>e.inert=true);
- /* rrethi i logos bëhet nyja AKSK e hartës */
- const end=e=>{if(done)return;done=true;clearTimeout(tm);removeEventListener('keydown',key,true);under.forEach(x=>x.inert=false);
-  const n=$('console').hidden?null:map.querySelector('.nd[data-n=dp] circle'),h=n&&n.getBoundingClientRect(),v=vp.getBoundingClientRect();
-  if(h&&h.width&&h.left>=v.left&&h.right<=v.right&&h.top>=v.top&&h.bottom<=Math.min(v.bottom,innerHeight)){const r=R.getBoundingClientRect(),k=Math.min(r.width/800,r.height/540)*176;R.style.transform='translate('+(h.left+h.width/2-r.left-r.width/2)+'px,'+(h.top+h.height/2-r.top-r.height/2)+'px) scale('+(h.width/k).toFixed(3)+')'}
-  IN.classList.add('out');setTimeout(()=>IN.remove(),950)};
+ /* logoja zbehet në qendër të ekranit, pa lëvizur */
+ const end=()=>{if(done)return;done=true;clearTimeout(tm);removeEventListener('keydown',key,true);under.forEach(x=>x.inert=false);
+  IN.classList.add('out');setTimeout(()=>IN.remove(),850)};
  const key=e=>{if(e.key==='Tab'||e.metaKey||e.ctrlKey||e.altKey)return;e.preventDefault();e.stopPropagation();end()};
  addEventListener('keydown',key,true);IN.addEventListener('click',end);tm=setTimeout(end,2700)}
 if(document.documentElement.classList.contains('noin'))IN.remove();else intro();
