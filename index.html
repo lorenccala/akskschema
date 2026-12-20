@@ -26,7 +26,7 @@ body:before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 button,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
-.wrap{max-width:1600px;margin:0 auto;padding-inline:max(2vw,16px)}
+.wrap{max-width:max(1600px,90vw);margin:0 auto;padding-inline:max(2vw,16px)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ft{display:flex;flex-wrap:wrap;gap:2px 18px;padding-block:8px 12px;font-size:12.5px;line-height:1.5;color:var(--mute)}
 .ft span:first-child{margin-right:auto}.ft b{color:var(--cream);font-weight:600;margin-right:3px}.ft [hidden]{display:none}
@@ -283,7 +283,7 @@ table.mx{border-collapse:separate;border-spacing:3px;min-width:980px}
 .mx td{border:0;padding:0}
 .mx td button{width:100%;min-width:56px;height:40px;border:0;border-radius:7px;font:700 15px 'Saira Semi Condensed',sans-serif;font-variant-numeric:tabular-nums}
 @media(min-width:1100px){.mx td button{height:clamp(27px,calc((100svh - 380px)/12),40px)}}
-@media(min-width:1100px) and (max-width:1420px){.mx td button{height:clamp(24px,calc((100svh - 446px)/12),40px)}.mx tbody th{padding-block:0;line-height:1.2}#pbv{padding-block:16px}}
+@media(min-width:1000px) and (max-width:1420px){.mx td button{height:clamp(24px,calc((100svh - 446px)/12),40px)}.mx tbody th{padding-block:0;line-height:1.2}#pbv{padding-block:16px}}
 .mx td button:hover{outline:2px solid var(--ink);outline-offset:-2px}
 .mx tbody th,.mx thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:-8px 0 0 var(--card),4px 0 0 var(--card)}
 .mx td.tot{font:700 16px 'Saira Semi Condensed',sans-serif;text-align:right;padding:0 6px;vertical-align:middle}
@@ -296,11 +296,11 @@ table.mx{border-collapse:separate;border-spacing:3px;min-width:980px}
 .pbmsg{color:var(--mute);padding:30px 0}
 /* skema (Urdhri 458, Aneksi 1) */
 #skv:not([hidden]){display:grid;grid-template-columns:minmax(0,1.75fr) minmax(330px,1fr)}
-.skf{padding:18px;border-right:1px solid var(--line);overflow:auto;max-height:clamp(460px,calc(100svh - 178px),1250px)}
+.skf{padding:18px;border-right:1px solid var(--line);overflow:auto;max-height:clamp(440px,calc(100svh - var(--bar,68px) - var(--ft,39px) - 71px),max(1250px,52vw))}
 .skh h2{color:var(--ink);margin:0 0 4px}
 .skh p{margin:0 0 12px;color:var(--mute);font-size:14.5px}
 .skf>svg{width:100%;min-width:700px;display:block}
-.skp{padding:20px 22px;overflow:auto;max-height:clamp(460px,calc(100svh - 178px),1250px)}
+.skp{padding:20px 22px;overflow:auto;max-height:clamp(440px,calc(100svh - var(--bar,68px) - var(--ft,39px) - 71px),max(1250px,52vw))}
 .skp .kind{font-size:13px;font-weight:700;color:var(--blut);margin-bottom:4px}
 .skp h3{font-size:23px;margin-bottom:8px}
 .skp h4{font-size:14px;margin:14px 0 8px}
@@ -409,14 +409,25 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
  body.pres .steps{left:8px;right:8px;bottom:8px;padding:12px 14px}body.pres .clock{font-size:24px}body.pres .steps b{font-size:17px}body.pres .steps p{font-size:14px}body.pres .chs button{font-size:14px;padding:8px 12px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0;display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:8px}.stack td::before{content:attr(data-l);font-size:13px;color:var(--mute)}td.n{white-space:normal}}
 /* skeda Incidenti: skenari dhe pamja */
 /* harta dhe legjenda zënë ekranin, pa rrëshqitje */
-@media(min-width:701px){body:not(.pres) #console:not([hidden]){display:flex;flex-direction:column;height:clamp(540px,calc(100svh - 122px),1110px)}body:not(.pres) #console .vp{flex:1 1 0;height:auto;min-height:0}
- body:not(.pres) .ivb:not([hidden])~.work #console:not([hidden]){height:clamp(540px,calc(100svh - 178px),1110px)}}
+@media(min-width:701px){body:not(.pres) #console:not([hidden]){display:flex;flex-direction:column;height:clamp(320px,calc(100svh - var(--bar,68px) - var(--ft,39px) - 15px),max(1110px,52vw))}body:not(.pres) #console .vp{flex:1 1 0;height:auto;min-height:0}
+ body:not(.pres) .ivb:not([hidden])~.work #console:not([hidden]){height:clamp(320px,calc(100svh - var(--bar,68px) - var(--ft,39px) - 83px - var(--sh,140px)),max(1110px,52vw))}}
+/* hapat: një rresht i ulët, me zgjedhjet djathtas, që harta dhe hapi të shihen bashkë */
+@media(min-width:701px){body:not(.pres) .steps.on{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"c t h n" "c p h n" "c l h n";gap:0 20px;padding:9px 18px 15px;align-content:center}
+ body:not(.pres) .steps>div:nth-child(2){display:contents}body:not(.pres) .steps .clock{grid-area:c;font-size:26px;min-width:4.4em}body:not(.pres) .steps nav{grid-area:n}
+ body:not(.pres) #st{grid-area:t}body:not(.pres) #sd{grid-area:p;margin:0;font-size:14.2px;line-height:1.4}body:not(.pres) #sl{grid-area:l;margin-top:6px}
+ body:not(.pres) #sch{grid-area:h;margin:0;max-width:min(34vw,560px);justify-content:flex-end;gap:6px}body:not(.pres) #sch button{min-height:36px;padding:6px 12px;font-size:13.5px}
+ body:not(.pres) #pips{position:absolute;left:18px;right:18px;bottom:5px;margin:0}body:not(.pres) #pips i{flex:0 1 40px;height:3px}}
+@media(min-width:701px) and (max-width:1180px){body:not(.pres) .steps.on{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"c t n" "p p p" "l l h";gap:4px 14px;padding:8px 14px 14px}body:not(.pres) .steps .clock{font-size:23px;min-width:0}body:not(.pres) .steps nav button{width:38px;height:38px}body:not(.pres) .steps nav button.pl{width:auto;padding:0 13px}
+ body:not(.pres) #sl{margin-top:0;align-self:center}body:not(.pres) #sch{max-width:62vw}}
+/* telefoni i kthyer anash: harta më e ulët se ekrani dhe vend për të rrëshqitur faqen */
+@media(max-height:500px){.bar{position:relative}body:not(.pres) .steps{position:static}body:not(.pres) #console:not([hidden]),body:not(.pres) .ivb:not([hidden])~.work #console:not([hidden]){height:auto}body:not(.pres) #console .vp{flex:none;height:calc(100svh - 64px);min-height:220px}}
 .ivb[hidden],.pin[hidden]{display:none}
 .ivb{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:12px}
 .ivb p{margin:0;font-size:13.5px;color:var(--mute)}
 .ivb .rsw{gap:3px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
 .ivb .rsw button{border-color:transparent;background:none;color:var(--mute)}
 .ivb .rsw button[aria-pressed=true]{background:var(--blu);color:var(--on)}
+@media(max-width:900px){.ivb p{display:none}}
 .pin{display:inline-flex;gap:2px;border-left:1px solid var(--line);margin-left:4px;padding-left:4px}
 .pin i{width:1px;background:var(--line);margin:4px}
 /* paneli i detajeve pranë hartës */
@@ -578,14 +589,18 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 .trp .dact button{background:#19191b;border-color:#3a3a3e}
 .chips[hidden]{display:none!important}
 /* zë ekranin pa rrëshqitje, si harta */
-@media(min-width:1000px){#trv:not([hidden]){display:flex;flex-direction:column;height:clamp(440px,calc(100svh - 122px),1000px);padding-block:16px}.trb{flex:1 1 0;min-height:0}
+@media(min-width:1000px){#trv:not([hidden]){display:flex;flex-direction:column;height:clamp(440px,calc(100svh - var(--bar,68px) - var(--ft,39px) - 15px),max(1000px,50vw));padding-block:16px}.trb{flex:1 1 0;min-height:0}
  .trf .trs>ul>li>button,.trf.ds .trs>ul>li>button{min-height:var(--rh,36px);padding-block:1px}.trf.col .trs>ul>li>button{font-size:15px}.trf.lg .trs>ul>li>button{min-height:min(64px,calc(var(--rh)*1.7))}
  body.pres #trv:not([hidden]){height:100svh;padding-top:58px}}
-@media(min-width:1000px) and (max-width:1180px){#trv:not([hidden]){height:clamp(440px,calc(100svh - 142px),1000px)}}
 @media(min-width:1000px) and (max-height:880px){.trh{align-items:center;margin-bottom:6px}.trh .sks{display:none}.trh>div{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}.trh h2{font-size:29px;margin:0}.trh p{font-size:14px}.trpr{min-height:36px}
  .trc{gap:10px}.trc button{min-height:66px;padding:9px 13px}.trp{font-size:14px;line-height:1.42;padding:12px 16px 12px}.trp h3{font-size:22px}.trp h4{margin:8px 0 3px}.trp li{margin-bottom:1px}.trr{margin-top:6px!important}.trg{padding:4px 12px}.trn{margin-top:6px!important}.trs+.trs{margin-top:8px}}
 @media(min-width:1000px) and (max-height:720px){.trc button{min-height:56px;padding:6px 12px}.trp{font-size:13.5px;line-height:1.4}.trp h3{font-size:20px}.trg{padding:5px 12px!important;margin-top:8px!important}.trg svg{width:44px!important;height:44px!important}}
 body.pres .trpr{display:none}
+/* monitorë të mëdhenj */
+@media(min-width:1660px){#lgv,#pbv{padding-inline:max(22px,calc((100% - 1560px)/2))}}
+@media(min-width:1800px){.trb{grid-template-columns:minmax(220px,260px) 205px minmax(0,1fr) minmax(420px,480px);column-gap:clamp(40px,2.7vw,90px)}.trf{padding-left:clamp(70px,5vw,170px)!important;--arc:clamp(44px,3vw,100px)!important}.trs>ul>li>button{max-width:560px}}
+@media(min-width:2500px){.trh p{font-size:17px}.trh .sks{font-size:15px}.trb{grid-template-columns:minmax(280px,380px) 270px minmax(0,1fr) minmax(540px,680px)}.tro b{font-size:44px}.tro span{font-size:20px}.trc{gap:20px}.trc button{min-height:100px;padding:18px 20px}.trc b{font-size:36px}.trc span{font-size:21px}.trc small{font-size:15px}
+ .trf .trs>ul>li>button,.trf.ds .trs>ul>li>button{font-size:18px}.trs>h3,.trs>h3 small{font-size:15px!important}.trs>ul>li>button b,.trs>ul>li>button small{font-size:15px}.trp{font-size:17px;padding:22px 26px 24px}.trp h3{font-size:31px}.trp h4{font-size:17px}.trp .kind{font-size:14.5px}.trr>b{font-size:16.5px}.trr{grid-template-columns:6.4em minmax(0,1fr)}.trr .trx button,.trr .trx span{font-size:15.5px}.trn{font-size:14.5px!important}.ft{font-size:14px}}
 .trs .grp{color:#f4f4f5;font-weight:600}.trs .grp>i{width:15px!important;height:15px!important;border-width:3px!important}
 .trs .grp small:after{content:'';display:inline-block;width:6px;height:6px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg) translate(-2px,-1px);margin-left:9px}
 /* paneli i ngjeshur: veprimet lart, lidhjet në rreshta */
@@ -606,7 +621,7 @@ body.pres .trpr{display:none}
  .trp{position:static;max-height:none;margin-top:16px}.trf .trp{margin:0 0 10px;border:1px solid var(--acc);border-top:0;border-radius:0 0 12px 12px;padding:12px 14px 16px}.trs.red .trp{border-color:#ffe7d0}
  }
 @media(max-width:700px){body.pres #trv{padding-top:140px}}
-@media(max-width:350px){.trc svg{display:none}.trc button{grid-template-columns:auto minmax(0,1fr)}.trc small{font-size:11.5px}.trc span{font-size:15px}}
+@media(max-width:350px){.trc svg{display:none}.trc button{grid-template-columns:auto minmax(0,1fr)}.trc small{font-size:11.5px}.trc span{font-size:15px}.trc small{white-space:normal}.steps .clock{font-size:16px!important}}
 #prt .trsh h3{break-inside:avoid}#prt .trsh>.pc{margin-bottom:2.4mm}#prt .trsh .pc p{break-inside:avoid}
 @media(max-width:600px){.trpr span{display:none}.trpr{padding:0 12px}.trh p:last-child{font-size:14px}}
 @media(prefers-reduced-motion:reduce){.tro .sp,.tro .gl{animation:none}}
@@ -1283,14 +1298,23 @@ function showStep(changed){document.querySelectorAll('.blink').forEach(e=>e.clas
  if(showLV&&!$('lv').innerHTML)renderLV();
  if(isPB){$('steps').classList.remove('on');renderPB();return}
  if(isSK){$('steps').classList.remove('on');renderSK();return}
- if(mode==='net'){$('steps').classList.remove('on');search($('q').value);if(changed&&!showLV)home(900);return}
- const s=curStep(),n=mode==='inc'?incPath.length:step+1;$('steps').classList.add('on');$('clock').textContent=s.c;$('st').textContent=n+'. '+s.t;$('sd').textContent=s.d;
+ if(mode==='net'){$('steps').classList.remove('on');scrFit();search($('q').value);if(changed&&!showLV)home(900);return}
+ const s=curStep(),n=mode==='inc'?incPath.length:step+1;$('steps').classList.add('on');scrFit();stFill(s,n);
+ paint(s.hot);if(s.blink)map.querySelectorAll('.op[data-n="'+s.blink+'"]').forEach(e=>e.classList.add('blink'));stepT=0;pulseT=99;
+ if(!showLV)requestAnimationFrame(()=>{boxTo(boxOf(s.hot),isPres()?1.45:1.15,1000);setCamBtn('')})}
+function stFill(s,n){$('clock').textContent=s.c;$('st').textContent=n+'. '+s.t;$('sd').textContent=s.d;
  $('sl').innerHTML=s.law.map(x=>'<span>'+esc(x)+'</span>').join('');
  $('pips').innerHTML=mode==='inc'?incPath.map(()=>'<i class="on"></i>').join(''):STEPS.cri.map((x,i)=>'<i class="'+(i<=step?'on':'')+'"></i>').join('');
  $('sch').innerHTML=s.ch?'<span>Zgjidhni:</span>'+s.ch.map(c=>'<button data-go="'+c[1]+'">'+esc(c[0])+'</button>').join(''):s.end?'<span>Fundi i rrugës.</span><button data-go="__restart">Fillo nga e para</button>':'';
- $('next').disabled=mode==='inc'&&!!s.ch;$('prev').disabled=mode==='inc'&&incPath.length<2;$('play').textContent=playing?'Ndal':'Luaj';
- paint(s.hot);if(s.blink)map.querySelectorAll('.op[data-n="'+s.blink+'"]').forEach(e=>e.classList.add('blink'));stepT=0;pulseT=99;
- if(!showLV)requestAnimationFrame(()=>{boxTo(boxOf(s.hot),isPres()?1.45:1.15,1000);setCamBtn('')})}
+ $('next').disabled=mode==='inc'&&!!s.ch;$('prev').disabled=mode==='inc'&&incPath.length<2;$('play').textContent=playing?'Ndal':'Luaj'}
+/* shiriti, fundi i faqes dhe hapi më i gjatë maten, që çdo skedë të zërë ekranin që ka */
+let stKey='',lgShut=false;
+function barFit(){const B=document.body.style;B.setProperty('--bar',document.querySelector('.bar').offsetHeight+'px');B.setProperty('--ft',($('ft').offsetHeight||39)+'px')}
+function scrFit(){const B=document.body.style,on=isStepMode(),e=$('steps'),lg=$('legend');barFit();
+ if(!on||isPres()||innerWidth<701){e.style.minHeight='';stKey='';if(lgShut&&!on){lgShut=false;lg.open=true}return}
+ if(stKey!==innerWidth+''){stKey=innerWidth+'';e.style.minHeight='';let m=0;[...Object.values(INC),...STEPS.cri].forEach(s=>{stFill(s,10);m=Math.max(m,e.offsetHeight)});e.style.minHeight=m+'px';B.setProperty('--sh',m+'px');const s=curStep();if(s)stFill(s,mode==='inc'?incPath.length:step+1)}
+ if(lg.open&&innerHeight<1000){lgShut=true;lg.open=false}}
+addEventListener('resize',scrFit);{const o=new ResizeObserver(scrFit);o.observe(document.querySelector('.bar'));o.observe($('ft'))}if(document.fonts)document.fonts.ready.then(()=>{stKey='';scrFit()});
 function setMode(m,at){const from=mode;mode=m;step=at&&at.step||0;playing=!at;if(m==='inc')incPath=at&&at.path||['det'];if(m!=='net'||from==='lig'||from==='trm'){$('q').value='';$('qn').textContent=''}closeD();showStep(true)}
 function setPres(on){document.body.classList.toggle('pres',on);$('presb').setAttribute('aria-pressed',String(on));
  if(on){try{const r=document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();if(r&&r.catch)r.catch(()=>{})}catch(_){}closeD()}
@@ -1680,7 +1704,7 @@ function trDraw(){const L=trOf(trG),G=[...new Set(L.map(x=>x.g))],op=trCol?(TRM[
   const it=I.map(x=>li(x,'',(x.n?'<b>'+x.n+'</b>':'')+'<span>'+esc(x.l)+'</span>'+(x.d?'<small>'+x.d+(x.sh?' ditë*':' ditë')+'</small>':'')));
   return c+'<h3'+it[0].match(/ style="[^"]*"/)[0]+'>'+esc(TRGR[g][0])+' <small>'+esc(TRGR[g][1])+'</small></h3><ul>'+it.join('')+'</ul></div>'}).join('')+(trG==='t'&&!trQ&&(!op||op==='red')?'<p class="trn" style="--a:.2">* Temat 3 dhe 4 zhvillohen në të njëjtën ditë.</p>':''):'<p class="lgm">Asnjë gjetje në këtë pjesë. Numrat te kartat tregojnë ku ka.</p>'}
 function trFan(){const F=$('trf');trCol=false;trDraw();if(trN.matches)return;const n=()=>F.querySelectorAll('.tri').length,h=()=>{F.style.setProperty('--rh','26px');return F.lastElementChild.getBoundingClientRect().bottom-F.firstElementChild.getBoundingClientRect().top},av=F.clientHeight-12;
- let H=h();if(H>av&&F.querySelectorAll('.trs').length>1){trCol=true;trDraw();H=h()}if(n())F.style.setProperty('--rh',Math.max(26,Math.min(38,26+Math.floor((av-H)/n())))+'px')}
+ let H=h();if(H>av&&F.querySelectorAll('.trs').length>1){trCol=true;trDraw();H=h()}if(n())F.style.setProperty('--rh',Math.max(26,Math.min(innerWidth<2500?38:52,26+Math.floor((av-H)/n())))+'px')}
 /* vijat: qendra, kartat, elementet */
 function trWire(an){const w=$('trw'),b=$('trb');if(!w||mode!=='trm')return;if(trN.matches){w.innerHTML='';trKey='';return}
  const B=b.getBoundingClientRect(),f=n=>n.toFixed(1),cr=(x,y,X,Y)=>'M'+f(x)+' '+f(y)+'C'+f(x+(X-x)*.5)+' '+f(y)+' '+f(X-(X-x)*.6)+' '+f(Y)+' '+f(X)+' '+f(Y),R=e=>{const r=e.getBoundingClientRect();return {l:r.left-B.left,r:r.right-B.left,y:(r.top+r.bottom)/2-B.top}};
@@ -1735,7 +1759,7 @@ function ftSet(){const n=g=>TRI.filter(x=>x.g===g||x.c===g).length,inc=scen()===
    pb:['Playbooks','çfarë bën çdo CSIRT sipas llojit të incidentit: 12 kategori, 11 faza, 3 role','Urdhri 458/2024, Aneksi 3'],
    lig:{akt:['Aktet','çfarë rregullon çdo akt, drejtoria përgjegjëse dhe statusi i tij',L25,FT0[2]],nen:['Nenet','pikat e ligjit që përdor ky aplikacion, fjalë për fjalë',L25],afa:['Afatet','sa kohë ka secili për të raportuar, njoftuar dhe përditësuar','Ligji 25/2024 dhe aktet zbatuese'],gjo:['Gjobat','kundërvajtjet administrative dhe gjobat përkatëse','Ligji 25/2024, nenet 44 dhe 45']}[lgS],
    trm:{t:['Trajnimet',n('soc')+' module SOC (10 ditë), pastaj '+n('red')+' tema Red Team (5 ditë) për ekipin e CSIRT-it','Neni 16 ë · Urdhri 181/2025, H-5','Plani · propozim'],m:['Mjetet',n('m')+' mjete të rekomanduara për monitorim dhe analizë; lista nuk është kufizuese','Urdhri 458/2024, Aneksi 2'],r:['Rolet',n('r')+' role bazë në një CSIRT, me përgjegjësitë dhe kualifikimet e rekomanduara','Urdhri 181/2025, pika 8.1.3'],k:['Kërkesat',n('h')+' kërkesa minimale për stafin (H) dhe '+n('kt')+' për mjetet (T)','Urdhri 181/2025, pikat 8.1.2 dhe 8.1.4']}[trG]}[mode];
- const v=X?['<b>'+X[0]+':</b> '+X[1],X[2],X[3]||'','Material i brendshëm pune']:FT0;['ftl','fts','ftw','ftn'].forEach((i,k)=>{const e=$(i);if(e.innerHTML!==v[k])e.innerHTML=v[k];e.hidden=!v[k]})}
+ const v=X?['<b>'+X[0]+':</b> '+X[1],X[2],X[3]||'','Material i brendshëm pune']:FT0;['ftl','fts','ftw','ftn'].forEach((i,k)=>{const e=$(i);if(e.innerHTML!==v[k])e.innerHTML=v[k];e.hidden=!v[k]});barFit()}
 const syncH=()=>{ftSet();const h=hashNow();try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
 const toWork=()=>{if(wide.matches)scrollTo({top:$('work').getBoundingClientRect().top+scrollY-58})};
 function route(h){try{h=decodeURIComponent(h)}catch(_){}const[a,b,c]=h.replace(/^#/,'').toLowerCase().split('/');
