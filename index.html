@@ -29,7 +29,8 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-
 .wrap{max-width:1600px;margin:0 auto;padding-inline:max(2vw,16px)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .ft{display:flex;flex-wrap:wrap;gap:2px 18px;padding-block:8px 12px;font-size:12.5px;line-height:1.5;color:var(--mute)}
-.ft span:first-child{margin-right:auto}.ft .w{color:var(--orgt);font-weight:600}
+.ft span:first-child{margin-right:auto}.ft b{color:var(--cream);font-weight:600;margin-right:3px}.ft [hidden]{display:none}
+@media(min-width:1200px) and (max-width:1400px){.ft{font-size:12px;column-gap:12px;letter-spacing:-.005em}}.ft .w{color:var(--orgt);font-weight:600}
 .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-block:1px solid var(--line)}
 .bar .wrap{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding-block:9px}
 .seg{display:flex;gap:3px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
@@ -282,6 +283,7 @@ table.mx{border-collapse:separate;border-spacing:3px;min-width:980px}
 .mx td{border:0;padding:0}
 .mx td button{width:100%;min-width:56px;height:40px;border:0;border-radius:7px;font:700 15px 'Saira Semi Condensed',sans-serif;font-variant-numeric:tabular-nums}
 @media(min-width:1100px){.mx td button{height:clamp(27px,calc((100svh - 380px)/12),40px)}}
+@media(min-width:1100px) and (max-width:1420px){.mx td button{height:clamp(24px,calc((100svh - 446px)/12),40px)}.mx tbody th{padding-block:0;line-height:1.2}#pbv{padding-block:16px}}
 .mx td button:hover{outline:2px solid var(--ink);outline-offset:-2px}
 .mx tbody th,.mx thead th:first-child{position:sticky;left:0;z-index:1;background:var(--card);box-shadow:-8px 0 0 var(--card),4px 0 0 var(--card)}
 .mx td.tot{font:700 16px 'Saira Semi Condensed',sans-serif;text-align:right;padding:0 6px;vertical-align:middle}
@@ -703,8 +705,8 @@ try{var nv=performance.getEntriesByType('navigation')[0],hs=location.hash;if(mat
 
 </main>
 <footer class="wrap ft" id="ft">
-  <span>Autoriteti Kombëtar për Sigurinë Kibernetike · Rrjeti i CSIRT-eve sektoriale · material i brendshëm pune</span>
-  <span>Ligji 25/2024 · ndr. 147/2026</span><span class="w">Projekt-VKM · në hartim</span><span id="ftn"></span><span id="upd" title="Data kur u publikua kjo faqe, merret automatikisht"></span>
+  <span id="ftl">Autoriteti Kombëtar për Sigurinë Kibernetike · Rrjeti i CSIRT-eve sektoriale · material i brendshëm pune</span>
+  <span id="fts">Ligji 25/2024 · ndr. 147/2026</span><span class="w" id="ftw">Projekt-VKM · në hartim</span><span id="ftn"></span><span id="upd" title="Data kur u publikua kjo faqe, merret automatikisht"></span>
 </footer>
 
 <div id="prt" aria-hidden="true"></div>
@@ -1724,7 +1726,17 @@ SA.concat(SB).forEach(s=>SLUG[s.id]=slug(s.lab));
 const UNSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 function hashNow(){if(sel){const t=$('dc').querySelector('[data-tab="'+dTab+'"]');return 'njesia/'+SLUG[sel]+(dTab&&t?'/'+slug(t.textContent):'')}
  return mode==='inc'?'incidenti':mode==='cri'?'incidenti/krize':mode==='sk'?'incidenti/skema'+(skSel==='r0'?'':'/'+skSel):mode==='pb'?'playbooks':mode==='lig'?(lgS==='nen'&&lgA?'neni/'+lgA.replace('/','-'):'ligji/'+LGS.find(s=>s[0]===lgS)[2]):mode==='trm'?TRK[trG][0]+(trS?'/'+trS:''):''}
-const syncH=()=>{const h=hashNow();try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
+/* fundi i faqes shpjegon skedën e hapur: çfarë tregon, burimi dhe statusi. Struktura mban tekstin e vet */
+const FT0=['ftl','fts','ftw','ftn'].map(i=>$(i).innerHTML),L25='Ligji 25/2024 · ndr. 147/2026';
+function ftSet(){const n=g=>TRI.filter(x=>x.g===g||x.c===g).length,inc=scen()==='inc',
+  X={inc:['Incidenti','rruga e një incidenti, nga zbulimi te operatori deri te mësimet e nxjerra','Urdhrat 299/2024 dhe 458/2024'],
+   cri:['Kriza','si arrin kërcënimi te Kryeministri, si shpallet kriza dhe kush vepron','Ligji 25/2024, nenet 28 dhe 29'],
+   sk:inc?['Skema','hapat e menaxhimit të incidentit, kush vepron dhe baza ligjore e çdo hapi','Urdhri 458/2024, Aneksi 1']:['Skema','hapat e krizës kibernetike, kush vepron dhe baza ligjore e çdo hapi','Ligji 25/2024, nenet 28 dhe 29'],
+   pb:['Playbooks','çfarë bën çdo CSIRT sipas llojit të incidentit: 12 kategori, 11 faza, 3 role','Urdhri 458/2024, Aneksi 3'],
+   lig:{akt:['Aktet','çfarë rregullon çdo akt, drejtoria përgjegjëse dhe statusi i tij',L25,FT0[2]],nen:['Nenet','pikat e ligjit që përdor ky aplikacion, fjalë për fjalë',L25],afa:['Afatet','sa kohë ka secili për të raportuar, njoftuar dhe përditësuar','Ligji 25/2024 dhe aktet zbatuese'],gjo:['Gjobat','kundërvajtjet administrative dhe gjobat përkatëse','Ligji 25/2024, nenet 44 dhe 45']}[lgS],
+   trm:{t:['Trajnimet',n('soc')+' module SOC (10 ditë), pastaj '+n('red')+' tema Red Team (5 ditë) për ekipin e CSIRT-it','Neni 16 ë · Urdhri 181/2025, H-5','Plani · propozim'],m:['Mjetet',n('m')+' mjete të rekomanduara për monitorim dhe analizë; lista nuk është kufizuese','Urdhri 458/2024, Aneksi 2'],r:['Rolet',n('r')+' role bazë në një CSIRT, me përgjegjësitë dhe kualifikimet e rekomanduara','Urdhri 181/2025, pika 8.1.3'],k:['Kërkesat',n('h')+' kërkesa minimale për stafin (H) dhe '+n('kt')+' për mjetet (T)','Urdhri 181/2025, pikat 8.1.2 dhe 8.1.4']}[trG]}[mode];
+ const v=X?['<b>'+X[0]+':</b> '+X[1],X[2],X[3]||'','Material i brendshëm pune']:FT0;['ftl','fts','ftw','ftn'].forEach((i,k)=>{const e=$(i);if(e.innerHTML!==v[k])e.innerHTML=v[k];e.hidden=!v[k]})}
+const syncH=()=>{ftSet();const h=hashNow();try{history.replaceState(null,'',h?'#'+h:location.pathname+location.search)}catch(_){}};
 const toWork=()=>{if(wide.matches)scrollTo({top:$('work').getBoundingClientRect().top+scrollY-58})};
 function route(h){try{h=decodeURIComponent(h)}catch(_){}const[a,b,c]=h.replace(/^#/,'').toLowerCase().split('/');
  if(a==='njesia'&&UNSLUG[b]){setMode('net');openN(UNSLUG[b],c);toWork()}
