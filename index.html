@@ -145,7 +145,7 @@ body.pres .steps .lw span{border-color:rgba(10,14,19,.3)}
 body.pres .clock{font-size:clamp(40px,5vw,60px);color:#d46b00}
 body.pres .steps b{font-size:clamp(22px,2.4vw,30px)}
 body.pres .steps p{font-size:clamp(16px,1.5vw,20px);opacity:.85}
-body.pres #pbv,body.pres #lgv{padding-top:64px}
+body.pres #pbv,body.pres #lgv,body.pres #kpv{padding-top:64px}
 body.pres .skf,body.pres .skp{max-height:100svh;height:100svh;padding-top:66px}
 body.pres #skv{min-height:100svh}
 /* drawer */
@@ -392,7 +392,7 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 @media(max-width:800px),(max-width:950px) and (max-height:500px){#mini{display:none}}
 @media(max-width:700px){#mini{display:none}.vp{height:70svh}.lg2{display:none}
  .pctl{left:8px;right:8px;top:8px;flex-wrap:wrap;justify-content:center}.pctl small{display:none}.pctl button{min-height:34px;padding:0 8px;font-size:12.5px}
- body.pres #pbv,body.pres #lgv,body.pres .skf,body.pres .skp{padding-top:140px}
+ body.pres #pbv,body.pres #lgv,body.pres #kpv,body.pres .skf,body.pres .skp{padding-top:140px}
  .mx tbody th{white-space:normal;min-width:118px;max-width:132px;font-size:12.5px;line-height:1.25}}
 @media(max-width:600px){.ctl{gap:4px;left:8px;right:8px;top:8px}.ctl [data-z=fit]{display:none}.ctl button{padding:0 8px;min-width:34px;min-height:36px;font-size:13px}
  .seg{flex:1 1 100%;gap:1px}.seg button{flex:1 1 auto;min-width:min-content;padding:4px 2px;font-size:13px;line-height:1.15;min-height:40px}
@@ -456,6 +456,27 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 #drawer .dut.f26 .art:not(.n26),.dut.f26 .dg:not(.n26),.dut.f26 .dsrc:not(.n26){display:none}
 #drawer .dut .dsub{margin:-2px 0 8px}
 #lgv h2,#lgv h3,.pbh h2,.phinfo h3,.mxh b,#drawer h3,.lvh h2{color:var(--cream)}
+/* Kriza: procedura sipas VKM 814/2025 */
+#kpv{padding:22px}#kpv h2,#kpv h3{color:var(--cream)}#kpv h3{font-size:22px;margin:0 0 10px}#kpv .rsw button span{font-weight:500;margin-left:2px}
+.kpl{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;margin-bottom:14px}
+.kpl button{--k:0%;display:flex;flex-direction:column;justify-content:space-between;gap:4px;text-align:left;border:1px solid var(--line);border-top:5px solid color-mix(in srgb,var(--blu) var(--k),var(--grey));border-radius:12px;background:color-mix(in srgb,var(--blu) calc(var(--k)*.22),var(--bg));color:var(--ink);padding:10px 14px;min-height:var(--h);min-width:0}
+.kpl b{font:700 24px/1.1 'Saira Semi Condensed',sans-serif;color:var(--cream)}.kpl span{font-size:14px;line-height:1.3;color:var(--ink)}
+.kpl button[aria-pressed=true]{outline:2px solid var(--cream);outline-offset:1px}
+.kpd{border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:16px 18px;margin-bottom:18px}
+.kpd>p{margin:0 0 12px;font-size:15.5px;max-width:95ch}
+.kp2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.kp2 h4,.kpc h4{margin:0 0 6px;font:700 18px/1.25 'Saira Semi Condensed',sans-serif;color:var(--orgt)}
+#kpv ul{margin:0;padding:0;list-style:none}#kpv li{font-size:15px;line-height:1.45;padding:7px 0;border-top:1px solid var(--line)}#kpv li:first-child{border-top:0}#kpv li b{color:var(--cream)}
+.kpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:10px}
+.kpc{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:13px 15px;display:flex;flex-direction:column;min-width:0}
+.kpc p{margin:0 0 8px;font-size:15px;line-height:1.45}.kpc small{margin-top:auto;padding-top:6px;color:var(--mute);font-size:12.5px}.kpc li{padding:4px 0!important}
+#prt .kpprt .rpz table{width:calc(100% - .5mm)}
+.kps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 18px;padding:0;list-style:none;counter-reset:k}
+#kpv .kps li{border:1px solid var(--line);border-radius:12px;background:var(--bg);padding:13px 15px}
+.kps i{font:700 30px/1 'Saira Semi Condensed',sans-serif;color:var(--blut);margin-right:9px}.kps em{font:600 14px/1.3 Inter,sans-serif;color:var(--cream)}.kps p{margin:8px 0 0;font-size:15px;line-height:1.45}
+@media(min-width:960px){.k3 .kpg{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.kps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){#kpv{padding:16px 14px}.kp2,.kps{grid-template-columns:minmax(0,1fr)}.kpl{gap:5px}.kpl button{padding:8px 2px;min-height:64px;justify-content:center;text-align:center}.kpl b{font-size:19px}.kpl .w,.kpl span{display:none}.kpl button:first-child b{font-size:14px;text-transform:capitalize}}
 /* skeda Baza ligjore */
 #lgv{padding:22px}
 .lgh{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:end;justify-content:space-between;margin-bottom:16px}
@@ -593,7 +614,7 @@ body.pres .chs button{font-size:18px;padding:11px 18px}
 @media(min-width:1000px) and (max-height:720px){.trc button{min-height:56px;padding:6px 12px}.trp{font-size:13.5px;line-height:1.4}.trp h3{font-size:20px}.trg{padding:5px 12px!important;margin-top:8px!important}.trg svg{width:44px!important;height:44px!important}}
 body.pres .trpr{display:none}
 /* monitorë të mëdhenj */
-@media(min-width:1660px){#lgv,#pbv{padding-inline:max(22px,calc((100% - 1560px)/2))}}
+@media(min-width:1660px){#lgv,#kpv,#pbv{padding-inline:max(22px,calc((100% - 1560px)/2))}}
 @media(min-width:1800px){.trb{grid-template-columns:minmax(220px,260px) 205px minmax(0,1fr) minmax(420px,480px);column-gap:clamp(40px,2.7vw,90px)}.trf{padding-left:clamp(70px,5vw,170px)!important;--arc:clamp(44px,3vw,100px)!important}.trs>ul>li>button{max-width:560px}}
 @media(min-width:2500px){.trh p{font-size:17px}.trh .sks{font-size:15px}.trb{grid-template-columns:minmax(280px,380px) 270px minmax(0,1fr) minmax(540px,680px)}.tro b{font-size:44px}.tro span{font-size:20px}.trc{gap:20px}.trc button{min-height:100px;padding:18px 20px}.trc b{font-size:36px}.trc span{font-size:21px}.trc small{font-size:15px}
  .trf .trs>ul>li>button,.trf.ds .trs>ul>li>button{font-size:18px}.trs>h3,.trs>h3 small{font-size:15px!important}.trs>ul>li>button b,.trs>ul>li>button small{font-size:15px}.trp{font-size:17px;padding:22px 26px 24px}.trp h3{font-size:31px}.trp h4{font-size:17px}.trp .kind{font-size:14.5px}.trr>b{font-size:16.5px}.trr{grid-template-columns:6.4em minmax(0,1fr)}.trr .trx button,.trr .trx span{font-size:15.5px}.trn{font-size:14.5px!important}#ft{font-size:14px}}
@@ -900,12 +921,12 @@ try{var nv=performance.getEntriesByType('navigation')[0],hs=location.hash;if(mat
 </div></div>
 
 <main class="wrap">
-  <div class="ivb" id="ivb" hidden><div class="rsw" role="group" aria-label="Skenari"><button data-sc="inc" aria-pressed="true">Incident</button><button data-sc="cri" aria-pressed="false">Krizë</button></div><div class="rsw" role="group" aria-label="Pamja e procesit"><button data-iv="map" aria-pressed="true">Harta</button><button data-iv="sk" aria-pressed="false">Skema</button></div></div>
+  <div class="ivb" id="ivb" hidden><div class="rsw" role="group" aria-label="Skenari"><button data-sc="inc" aria-pressed="true">Incident</button><button data-sc="cri" aria-pressed="false">Krizë</button></div><div class="rsw" role="group" aria-label="Pamja e procesit"><button data-iv="map" aria-pressed="true">Harta</button><button data-iv="sk" aria-pressed="false">Skema</button><button data-iv="pr" aria-pressed="false" hidden>Procedura</button></div></div>
   <div class="work" id="work">
   <div class="stage" id="stage">
 <div class="pctl" id="pctl" role="group" aria-label="Kontrollet e prezantimit">
           <button data-pm="net">Struktura</button><button data-pm="inc">Incidenti</button><button data-pm="pb">Playbooks</button><button data-pm="lig">Baza ligjore</button><button data-pm="trm">Trajnime</button><button data-pm="rap">Raportimi</button><button data-pm="sek">Sektorët</button><button data-pm="kls">Klasifikimi</button><button data-pm="mat">Maturiteti</button><button data-pm="rrg" hidden></button>
-          <span class="pin" id="pin" hidden><button data-sc="inc">Incident</button><button data-sc="cri">Krizë</button><i></i><button data-iv="map">Harta</button><button data-iv="sk">Skema</button></span>
+          <span class="pin" id="pin" hidden><button data-sc="inc">Incident</button><button data-sc="cri">Krizë</button><i></i><button data-iv="map">Harta</button><button data-iv="sk">Skema</button><button data-iv="pr" hidden>Procedura</button></span>
           <small id="pmh">1–9 pamjet</small><button data-pres="0">Dil (Esc)</button>
         </div>
     <div class="console" id="console">
@@ -936,6 +957,7 @@ try{var nv=performance.getEntriesByType('navigation')[0],hs=location.hash;if(mat
     <div id="lv" hidden></div>
     <div id="pbv" hidden></div>
     <div id="lgv" hidden></div>
+    <div id="kpv" hidden></div>
     <div id="trv" hidden></div>
     <div id="rpv" hidden></div>
     <div id="sev" hidden></div>
@@ -1510,17 +1532,20 @@ function frame(now){const dt=Math.min((now-last)/1000,.05);last=now;
 requestAnimationFrame(frame);
 
 /* ---------- views, steps, presentation ---------- */
-const TABOF={net:'net',inc:'inc',cri:'inc',sk:'inc',pb:'pb',lig:'lig',trm:'trm',rap:'rap',sek:'sek',kls:'kls',mat:'mat',rrg:'rrg'};
+const TABOF={net:'net',inc:'inc',cri:'inc',sk:'inc',krp:'inc',pb:'pb',lig:'lig',trm:'trm',rap:'rap',sek:'sek',kls:'kls',mat:'mat',rrg:'rrg'};
 let incLast='inc';
 /* i njëjti hap në hartë dhe në skemë */
 const I2F={det:'s1',alarm:'d2',fp:'ll',reg:'r1',rep4:'r1',conf:'d3',nc:'ll',tf:'tf',cat:'cat',crisis:'crisis',prot:'kp',py:'py',po:'po',pr:'pr',pk:'pk',ctrl:'ctrl',logs:'ctrl',rec:'rec',final:'close',inv:'inv',ll:'ll'};
 const F2I={plan:'det',r0:'det',s1:'det',s2:'alarm',s3:'alarm',s4:'alarm',s5:'alarm',q1:'alarm',a1:'alarm',d1:'alarm',d2:'alarm',r1:'reg',g1:'conf',d3:'conf',tf:'tf',crime:'tf',police:'tf',an:'cat',cat:'cat',inc:'cat',d4:'cat',kp:'prot',py:'py',po:'po',pr:'pr',pk:'pk',ctrl:'ctrl',rec:'rec',close:'final',inv:'inv',rev:'inv',ll:'ll'};
 const C2F=['d5','crisis','crisis','ccp'],F2C={d5:0,crisis:1,sup:2,ccp:3};
 function pathTo(t){const q=[['det']],seen=new Set(['det']),pc='p'+katCol();while(q.length){const p=q.shift(),k=p[p.length-1];if(k===t)return p;const s=INC[k];(s.ch?s.ch.map(c=>c[1]):s.nx?[s.nx]:[]).forEach(n=>{if(seen.has(n)||(k==='prot'&&n!==t&&n!==pc))return;seen.add(n);q.push([...p,n])})}return ['det']}
-const scen=()=>mode==='cri'||(mode==='sk'&&skSel in F2C)?'cri':'inc';
-function ivBtns(){document.querySelectorAll('[data-iv]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.iv==='sk')===(mode==='sk'))));document.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===scen())))}
-function setIV(v){if((v==='sk')===(mode==='sk'))return;
- if(v==='sk'){skTrail=[];skSel=mode==='cri'?C2F[step]:I2F[incPath[incPath.length-1]];setMode('sk');skScroll()}
+const scen=()=>mode==='cri'||mode==='krp'||(mode==='sk'&&skSel in F2C)?'cri':'inc';
+const ivNow=()=>mode==='sk'?'sk':mode==='krp'?'pr':'map';
+function ivBtns(){document.querySelectorAll('[data-iv]').forEach(b=>{b.setAttribute('aria-pressed',String(b.dataset.iv===ivNow()));if(b.dataset.iv==='pr')b.hidden=scen()!=='cri'});document.querySelectorAll('[data-sc]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.sc===scen())))}
+function setIV(v){if(v===ivNow())return;
+ if(v==='pr'){setMode('krp');return}
+ if(v==='map'&&mode==='krp'){setMode('cri');return}
+ if(v==='sk'){skTrail=[];skSel=mode==='krp'?'crisis':mode==='cri'?C2F[step]:I2F[incPath[incPath.length-1]];setMode('sk');skScroll()}
  else if(skSel in F2C)setMode('cri',{step:F2C[skSel]});else setMode('inc',{path:pathTo(F2I[skSel])})}
 function setSc(v){if(scen()===v)return;if(mode==='sk'){skTrail=[];skSel=v==='cri'?'crisis':'r0';renderSK();ivBtns();syncH();skScroll()}else setMode(v)}
 const goTab=t=>{if(t==='inc'){if(TABOF[mode]!=='inc')setMode(incLast)}else setMode(t)};
@@ -1528,11 +1553,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-iv],[data-
 function setLV(v){lv=v;closeD();showStep(true)}
 function showStep(changed){document.querySelectorAll('.blink').forEach(e=>e.classList.remove('blink'));
  document.querySelectorAll('[data-mode],[data-pm]').forEach(b=>b.setAttribute('aria-pressed',String((b.dataset.mode||b.dataset.pm)===TABOF[mode])));
-  const tab=TABOF[mode],isLG=mode==='lig',isTR=mode==='trm',isRP=mode==='rap',isSE=mode==='sek',isKL=mode==='kls',isMT=mode==='mat',isRR=mode==='rrg';if(tab==='inc')incLast=mode;$('ivb').hidden=$('pin').hidden=tab!=='inc';ivBtns();$('q').placeholder=isLG?'Kërko në ligj dhe akte…':isTR?'Kërko trajnim ose mjet…':isSE?'Kërko sektor ose subjekt…':isKL?'Kërko shërbim ose prag…':isMT?'Kërko kërkesë…':isRR?'Kërko në nene…':'Kërko nen ose sektor…';$('chips').hidden=isTR||isSE||isKL||isMT||isRR;$('pmh').textContent=(isStepMode()?'← → hapat · Hapësira luaj/ndal · ':isTR?'← → elementet · ':isKL?'← → sektorët · ':isRR&&rrV!=='k'?'← → '+(rrV==='d'?'rolet':rrV==='r'?'rrjedhat':'krerët')+' · ':'')+(RR?'0–9':'1–9')+' pamjet';syncH();
+  const tab=TABOF[mode],isLG=mode==='lig',isTR=mode==='trm',isRP=mode==='rap',isSE=mode==='sek',isKL=mode==='kls',isMT=mode==='mat',isRR=mode==='rrg',isKP=mode==='krp';if(tab==='inc')incLast=mode;$('ivb').hidden=$('pin').hidden=tab!=='inc';ivBtns();$('q').placeholder=isLG?'Kërko në ligj dhe akte…':isTR?'Kërko trajnim ose mjet…':isSE?'Kërko sektor ose subjekt…':isKL?'Kërko shërbim ose prag…':isMT?'Kërko kërkesë…':isRR?'Kërko në nene…':'Kërko nen ose sektor…';$('chips').hidden=isTR||isSE||isKL||isMT||isRR;$('pmh').textContent=(isStepMode()?'← → hapat · Hapësira luaj/ndal · ':isTR?'← → elementet · ':isKP?'← → pjesët · ':isKL?'← → sektorët · ':isRR&&rrV!=='k'?'← → '+(rrV==='d'?'rolet':rrV==='r'?'rrjedhat':'krerët')+' · ':'')+(RR?'0–9':'1–9')+' pamjet';syncH();
  pulses.splice(0).forEach(q=>{q.p.remove();q.g.remove()});
  const isPB=mode==='pb',isSK=mode==='sk',showLV=lv&&mode==='net'&&!isPres();
- $('console').hidden=isPB||isSK||isLG||isTR||isRP||isSE||isKL||isMT||isRR||showLV;$('lv').hidden=!showLV;$('pbv').hidden=!isPB;$('skv').hidden=!isSK;$('lgv').hidden=!isLG;$('trv').hidden=!isTR;$('rpv').hidden=!isRP;$('sev').hidden=!isSE;$('klv').hidden=!isKL;$('matv').hidden=!isMT;$('rrv').hidden=!isRR;
+ $('console').hidden=isPB||isSK||isLG||isTR||isRP||isSE||isKL||isMT||isRR||isKP||showLV;$('kpv').hidden=!isKP;$('lv').hidden=!showLV;$('pbv').hidden=!isPB;$('skv').hidden=!isSK;$('lgv').hidden=!isLG;$('trv').hidden=!isTR;$('rpv').hidden=!isRP;$('sev').hidden=!isSE;$('klv').hidden=!isKL;$('matv').hidden=!isMT;$('rrv').hidden=!isRR;
   if(isLG){$('steps').classList.remove('on');renderLG();return}
+  if(isKP){$('steps').classList.remove('on');scrFit();renderKP();return}
   if(isTR){$('steps').classList.remove('on');renderTR();return}
   if(isRP){$('steps').classList.remove('on');scrFit();rpDraw(true);return}
   if(isRR){$('steps').classList.remove('on');scrFit();renderRR();return}
@@ -1834,6 +1860,86 @@ $('lgv').addEventListener('click',e=>{const b=e.target.closest('[data-lgs],[data
  if(d.open){setMode('net');openN(d.open);toWork();return}
  if(d.lgs)lgS=d.lgs;else if(d.lf)lgF=d.lf;else if(d.ln)lgN=d.ln;else lgG=d.lg;renderLG();syncH()});
 $('lgv').addEventListener('toggle',e=>{const k=e.target.dataset&&e.target.dataset.nen;if(!k)return;if(e.target.open)lgA=k;else if(lgA===k)lgA=null;syncH()},true);
+
+/* ---------- Kriza: procedura sipas VKM 814/2025 ---------- */
+const KPS=[['niv','Nivelet e alarmit','nivelet'],['hap','Hapat e shpalljes','hapat'],['rap','Raportet','raportet'],['det','CSIRT-i sektorial','csirt-sektorial']];
+const KPT='përcaktohet pas vlerësimit të situatës, kur përmbushet të paktën një nga treguesit e mëposhtëm';
+const KPL=[
+ ['r','Mbrojtja rutinë','Situata e paracaktuar','Përfaqëson situatën e paracaktuar, kur rrethanat në hapësirën kibernetike dhe në hapësirën fizike nuk shfaqin tregues për një ndërprerje të funksionimit normal të infrastrukturës së informacionit ose ndonjë nevojë për të rritur nivelin e mbrojtjes.',
+  [['','Kanë ndodhur incidente të dukshme kibernetike, por pa ndërprerë funksionimin e infrastrukturës së informacionit ose nuk kanë ndodhur incidente të dukshme kibernetike.']],[['','Alarme të përgjithshme për mundësinë e ndodhjes së incidenteve kibernetike.']]],
+ ['A','Niveli A','Shërbim jokritik','Niveli A i alarmit kibernetik (incident në nivel të ulët) '+KPT+'.',
+  [['Paralajmërim për një incident kibernetik','Ka ndodhur një incident kibernetik i izoluar, i cili tregon për ndërprerje të mundshme të funksionimit normal të një shërbimi jokritik në një operator të infrastrukturës së informacionit, por nuk ka tregues që prekin të gjithë sektorin apo degë të operatorit të infrastrukturës së informacionit.'],
+   ['Marrja e një alarmi informativ','Informacion lidhur me një kërcënim, dobësi në sistemet e informacionit, të cilat mund të prekin një ose disa shërbime jokritike të operatorit të infrastrukturës së informacionit.'],
+   ['Ngjarje botërore që prekin direkt ose indirekt Republikën e Shqipërisë','Sulme kibernetike që ndodhin jashtë territorit të Republikës së Shqipërisë, por që prekin direkt apo indirekt shtetin tonë, p.sh. sulme kibernetike ndaj kompanive që kanë filiale në vendin tonë ose sulme ndaj vendeve aleate.']],
+  [['Problem operacional ose teknik','Një mosfunksionim operacional ose teknik në një shërbim jokritik dhe/ose në vendin ku infrastruktura përkatëse e informacionit ndodhet.'],
+   ['Ngjarje botërore që prekin indirekt Shqipërinë','Paralajmërimi i një ngjarjeje jonormale sigurie (si p.sh. një përshkallëzim i lëshimit të raketave drejt vendeve aleate).']]],
+ ['B','Niveli B','Shërbim kritik','Niveli B i alarmit kibernetik '+KPT+'.',
+  [['Paralajmërim për një sulm kibernetik','CSIRT-i kombëtar informohet nga shërbimet e inteligjencës, CSIRT-et e shteteve aleate ose organizata ndërkombëtare për sulme të mundshme kibernetike drejt një shërbimi të një sektori kritik.'],
+   ['Dëmtimi i shërbimeve kritike si pasojë e sulmit kibernetik','Rezultati konsiston në ndërprerjen e mundshme të vazhdimësisë së një shërbimi kritik të infrastrukturës së informacionit, por nuk ka të dhëna për përhapje në të gjithë sektorin.']],
+  [['Dëmtime fizike','Dëmtime fizike të shërbimeve që janë kritike (si: ndërprerja e energjisë elektrike, ndërprerja e shërbimeve shëndetësore), por që janë të lokalizuara vetëm në një operator të infrastrukturës së informacionit.'],
+   ['Ngjarje botërore që prekin drejtpërdrejt Shqipërinë','Një sulm i ndodhur diku në një vend tjetër, por që i atribuohet Shqipërisë.']]],
+ ['C','Niveli C','Disa shërbime kritike','Niveli C i alarmit kibernetik është niveli i lartë i alarmit kibernetik, ku rrethanat që nxitën shpalljen e kësaj gjendjeje mund të përshkallëzohen deri në një gjendje emergjence kombëtare. Niveli C i alarmit kibernetik '+KPT+'.',
+  [['Dëmtime të disa shërbimeve kritike, si pasojë e sulmeve kibernetike','Dëmtime ndaj disa shërbimeve kritike të operatorit të infrastrukturës së informacionit, të cilat çojnë në ndërprerje të disa proceseve bazë dhe në vazhdimësinë funksionale të ekonomisë (siç është dëmtimi ndërsektorial).']],
+  [['Dëmtime fizike të vazhdueshme','Dëmtime fizike të disa infrastrukturave, shërbimeve që janë të rëndësishme për ekonominë e vendit.'],
+   ['Përgatitje për fillimin e një lufte','Përgatitje serioze për luftë ose një operacion ushtarak në shkallë të gjerë.']]],
+ ['D','Niveli D','Emergjencë kombëtare','Niveli D është gjendja e emergjencës kombëtare, që është niveli më i lartë i alarmit kibernetik. Niveli D i alarmit kibernetik '+KPT+'.',
+  [['Dëmtime në shkallë të gjerë të shërbimeve kritike si pasojë e sulmeve kibernetike','Dëmtime të mëdha dhe/ose të vazhdueshme ndaj shërbimeve kritike të operatorit të infrastrukturës kritike e të rëndësishme të informacionit, të cilat çojnë në ndërprerje të shumë shërbimeve bazë jetësore, si edhe të ekonomisë (siç është dëmtimi ndërsektorial).']],
+  [['Dëmtime fizike të vazhdueshme','Dëmtime fizike të shumta dhe/ose të vazhdueshme ndaj infrastrukturave të informacionit që mundësojnë ofrimin e shërbimeve, që janë të rëndësishme për ekonominë e vendit.'],
+   ['Situata e një lufte','Luftë ose një operacion ushtarak në shkallë të gjerë.'],
+   ['Gjendja e jashtëzakonshme','Shpallja e një gjendjeje të jashtëzakonshme, e kushtëzuar me qëndrimin në shtëpi / “ngjarje emergjence civile”.']]]];
+const KPR=[
+ ['Kush e përcakton',['Përcaktimi i gjendjes së alarmit kibernetik përcaktohet nga Autoriteti pas koordinimit me infrastrukturën e prekur, bazuar në një raport të vlerësimit të situatës.'],'Pika 2.2.1.4'],
+ ['Si përdoren treguesit',['Një tregues i caktuar nuk përcakton automatikisht një nivel specifik të alarmit kibernetik.','Një alarm kibernetik mund të aktivizohet edhe pa konstatimin e një dëmtimi konkret të shërbimeve kritike.'],'Pika 2.2.1.2'],
+ ['Rritja e nivelit',['Niveli i alarmit duhet të përcaktohet dhe të rritet gradualisht.','Në situata ekstreme, mund të shpallet menjëherë niveli i emergjencës kibernetike, pa kaluar përmes niveleve të tjera të alarmit.'],'Pika 2.2.1.5'],
+ ['Ulja e nivelit',['Niveli i alarmit ulet gradualisht, nga një kategori çdo herë, derisa të rikthehet mbrojtja kibernetike rutinë.'],'Pika 2.2.1.5']];
+const KPH=[
+ ['Autoriteti','Kur Autoriteti merr njoftim për një incident të rëndë të sigurisë kibernetike, që ka ndikim dhe shtrirje të gjerë në operatorët e infrastrukturave kritike të informacionit, Autoriteti fillon një vlerësim paraprak mbi incidentin për të përcaktuar ndikimin politik, ekonomik dhe të sigurisë.'],
+ ['Autoriteti','Pas vlerësimit të situatës, Autoriteti harton një raport paraprak.'],
+ ['Autoriteti','Kur nga raporti paraprak arrihet në përfundimin se situata konsiston në një krizë të mundshme kibernetike, Autoriteti njofton menjëherë subjektet e tjera përgjegjëse të sigurisë dhe mbrojtjes, sipas shkronjës “a”, të nenit 11, të ligjit nr. 25/2024, “Për sigurinë kibernetike”, duke filluar një proces koordinues dhe konsultues për vlerësimin e situatës në nivel kombëtar.'],
+ ['Autoriteti dhe subjektet e sigurisë e mbrojtjes','Pas një vlerësimi të koordinuar me subjektet e tjera përgjegjëse të sigurisë dhe mbrojtjes, merret një vendim për propozimin ose jo të shpalljes së gjendjes së krizës kibernetike.'],
+ ['Autoriteti','Në rastin kur vendoset të propozohet shpallja e gjendjes së krizës kibernetike, Autoriteti i dërgon Kryeministrit propozimin për shpalljen e krizës kibernetike dhe masat për zgjidhjen e situatës.'],
+ ['Kryeministri','Kryeministri, me marrjen e propozimit nga Autoriteti, i propozon Këshillit të Ministrave shpalljen e gjendjes së krizës kibernetike.'],
+ ['Këshilli i Ministrave','Shpallja e gjendjes së krizës kibernetike bëhet me vendim të Këshillit të Ministrave.'],
+ ['Këshilli i Ministrave','Këshilli i Ministrave mund të vendosë zgjatjen e periudhës së gjendjes së krizës kibernetike, por jo më shumë se 30 ditë.']];
+const KPI=[
+ ['Fillimi i vlerësimit',['Vlerësimi i situatës nis sapo gjendja e alarmit kibernetik arrin nivelin C.'],'Faza e vlerësimit të situatës'],
+ ['Identifikimi i krizës',['Kriza kibernetike përcaktohet, sipas rastit, duke marrë parasysh:',['Shkallën e ndikimit për shërbimet kritike;','Kohëzgjatjen e ndërprerjes së funksionimit normal;','Pamundësinë për rikthim të shpejtë të sigurisë dhe funksionalitetit të infrastrukturës.']],'Faza e vlerësimit të situatës'],
+ ['Kohëzgjatja',['Këshilli i Ministrave merr vendim për shpalljen e gjendjes së krizës kibernetike për një periudhë 7-ditore.'],'Pika 3.3.2.1 a']];
+const KPP=[
+ ['Raporti paraprak',['Pas vlerësimit të situatës, Autoriteti harton një raport paraprak.'],'Para shpalljes · pika 2.2.2.1, hapi 2'],
+ ['Raporti i situatës, çdo 24 orë',['Autoriteti përditëson raportin e situatës çdo 24 (njëzet e katër) orë ose sipas nevojës.'],'Gjatë krizës · pika 3.1.2'],
+ ['Mbledhjet e përditshme',['Organizohen mbledhje të përditshme me:',['CSIRT-et pranë operatorit dhe CSIRT-et sektoriale;','CERT-in;','Agjencitë e sigurisë (Policia e Shtetit, SHISH);','Agjencitë partnere ndërkombëtare (p.sh. ENISA, EUROPOL EC3, NATO CCDCOE).']],'Gjatë krizës · pika 3.1.3'],
+ ['Raporti final',['Përgatit raportin final të krizës kibernetike, që përfshin:',['përshkrimin teknik të ngjarjes;','vlerësimin e dëmit dhe kostove;','masat e marra;','rekomandimet për përmirësim.']],'Pas krizës · pika 4.1.1 c'],
+ ['Kujt i dërgohet',['Ky raport i dërgohet Kryeministrit dhe, sipas rastit, Komisionit Parlamentar të Sigurisë Kombëtare.'],'Pas krizës · pika 4.1.2'],
+ ['Çfarë përditësohet',['Në bazë të raportit final të krizës kibernetike, Autoriteti harton ose përditëson:',['Procedurat e reagimit ndaj incidenteve kibernetike;','Politikat kombëtare të sigurisë digjitale;','Planet e trajnimit dhe ndërgjegjësimit për personelin publik dhe operatorët e infrastrukturave kritike.']],'Pas krizës · pika 4.1.3']];
+const KPC=[
+ ['Raporton',['raporton pranë CSIRT-it kombëtar incidentin kibernetik të ndodhur në infrastrukturat e informacionit të sektorit përkatës;'],'Pika 3.3.2.5 a'],
+ ['Koordinon',['koordinon me CSIRT-et pranë operatorëve për t’iu përgjigjur situatës.'],'Pika 3.3.2.5 b'],
+ ['Jep të dhëna në kohë reale',['Autoriteti, në bashkëpunim me CERT-in mbledh dhe menaxhon të dhëna në kohë reale nga CSIRT-et pranë operatorëve si dhe nga CSIRT-et sektoriale, për sistemet dhe rrjetet e prekura.'],'Pika 3.1.2'],
+ ['Merr pjesë në mbledhje',['Organizohen mbledhje të përditshme me:',['CSIRT-et pranë operatorit dhe CSIRT-et sektoriale (p.sh. financa, energji, telekomunikacion, transport).']],'Pika 3.1.3 a']];
+const KPO=[
+ ['Kriza në nivel sektorial',['Shpallja e gjendjes së krizës kibernetike në nivel sektorial bën të detyrueshëm që të gjitha strukturat, që janë pjesë e atij sektori, të kalojnë në gjendje alarmi.'],'Faza e vlerësimit të situatës'],
+ ['Sektorët e tjerë',['Shpallja e gjendjes së alarmit kibernetik në një sektor të caktuar nuk është detyruese për sektorët e tjerë, por tregon se ekzistojnë rrethana të caktuara në hapësirën kibernetike, të cilat duhet të adresohen edhe nga sektorët e tjerë.'],'Faza e vlerësimit të situatës'],
+ ['CSIRT-i pranë operatorit',['raporton incidentin e ndodhur në infrastrukturat e informacionit […] CSIRT-it kombëtar dhe CSIRT-it sektorial;','koordinon me CSIRT-in kombëtar dhe CSIRT-in sektorial për t’iu përgjigjur situatës.'],'Pika 3.3.2.6']];
+let kpS='niv',kpL='A';
+const kpT=x=>(x[0].toUpperCase()+x.slice(1)).replace(/;$/,'.');
+const kpBody=b=>b.map(x=>Array.isArray(x)?'<ul>'+x.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ul>':'<p>'+esc(kpT(x))+'</p>').join('');
+const kpCards=a=>'<div class="kpg">'+a.map(c=>'<div class="kpc"><h4>'+esc(c[0])+'</h4>'+kpBody(c[1])+'<small>'+esc(c[2])+'</small></div>').join('')+'</div>';
+const kpInd=a=>'<ul>'+a.map(x=>'<li>'+(x[0]?'<b>'+esc(x[0])+':</b> ':'')+esc(x[1])+'</li>').join('')+'</ul>';
+function renderKP(){let h='<div class="lgh"><div><h2>Procedura e krizës kibernetike</h2><p>VKM nr. 814, datë 30.12.2025, për identifikimin, klasifikimin, përshkallëzimin dhe menaxhimin e krizës kibernetike.</p></div><div class="rsw" role="group" aria-label="Pjesa">'+KPS.map(x=>'<button data-kps="'+x[0]+'" aria-pressed="'+(kpS===x[0])+'">'+x[1]+'</button>').join('')+'</div></div>';
+ if(kpS==='niv'){const L=KPL.find(x=>x[0]===kpL);
+  h+='<div class="kpl" role="group" aria-label="Gjendja e alarmit">'+KPL.map((x,i)=>'<button data-kpl="'+x[0]+'" aria-pressed="'+(x===L)+'" style="--k:'+i*25+'%;--h:'+(72+i*14)+'px"><b>'+(i?'<i class="w" style="font-style:normal">Niveli </i>'+x[0]:'<i class="w" style="font-style:normal">Mbrojtja </i>rutinë')+'</b><span>'+esc(x[2])+'</span></button>').join('')+'</div>'+
+  '<div class="kpd" aria-live="polite"><h3>'+esc(L[1])+' · '+esc(L[2].toLowerCase())+'</h3><p>'+esc(L[3])+'</p><div class="kp2"><div><h4>Treguesit në hapësirën kibernetike</h4>'+kpInd(L[4])+'</div><div><h4>Treguesit në hapësirën fizike</h4>'+kpInd(L[5])+'</div></div></div>'+kpCards(KPR)}
+ else if(kpS==='hap')h+='<h3>8 hapat për shpalljen e gjendjes së krizës kibernetike</h3><ol class="kps">'+KPH.map((x,i)=>'<li><i>'+(i+1)+'</i><em>'+esc(x[0])+'</em><p>'+esc(x[1])+'</p></li>').join('')+'</ol>'+kpCards(KPI);
+ else if(kpS==='rap')h+='<h3>Raportet dhe mbledhjet</h3><div class="k3">'+kpCards(KPP)+'</div>';
+ else h+='<h3>Detyrat e CSIRT-it sektorial në krizë</h3>'+kpCards(KPC)+'<h3 style="margin-top:20px">Çfarë ndodh në sektor</h3>'+kpCards(KPO);
+ $('kpv').innerHTML=h+'<div class="nact"><button class="cp" data-print="1">'+IC2.prt+'<span>Printo ose PDF</span></button><button class="cp" style="margin-left:0" data-copy="incidenti/krize/'+KPS.find(x=>x[0]===kpS)[2]+'">'+IC2.link+'<span>Kopjo lidhjen</span></button></div>'}
+function kpGo(v){kpS=v;renderKP();syncH()}
+$('kpv').addEventListener('click',e=>{const b=e.target.closest('[data-kps],[data-kpl]');if(!b)return;if(b.dataset.kps){kpGo(b.dataset.kps);return}kpL=b.dataset.kpl;renderKP();$('kpv').querySelector('[data-kpl="'+kpL+'"]').focus({preventScroll:true})});
+function kpSheet(){const T=(hd,w,rows)=>'<table><colgroup>'+w.map(x=>'<col style="width:'+x+'%">').join('')+'</colgroup><thead><tr>'+hd.map(x=>'<th class="sh">'+x+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+c+'</td>').join('')+'</tr>').join('')+'</tbody></table>',
+  I=a=>a.map(x=>(x[0]?'<b>'+esc(x[0])+':</b> ':'')+esc(x[1])).join('<br>'),C=a=>a.map(c=>['<b>'+esc(c[0])+'</b>',c[1].map(x=>Array.isArray(x)?x.map(y=>'– '+esc(y)).join('<br>'):esc(kpT(x))).join('<br>'),esc(c[2])]),W=[24,54,22],H=['Çfarë','Teksti','VKM 814/2025'];
+ return '<div class="ph"><p>Autoriteti Kombëtar për Sigurinë Kibernetike · material i brendshëm pune</p><h1>Procedura e krizës kibernetike</h1><p>VKM nr. 814, datë 30.12.2025</p></div><div class="mtprt kpprt"><div class="rpz"><h2>Nivelet e alarmit kibernetik</h2>'+T(['Niveli','Hapësira kibernetike','Hapësira fizike'],[18,43,39],KPL.map(x=>['<b>'+esc(x[1])+'</b><br>'+esc(x[2]),I(x[4]),I(x[5])]))+T(H,W,C(KPR))+
+  '<h2>Hapat për shpalljen e gjendjes së krizës</h2>'+T(['Hapi','Kush','Veprimi'],[8,24,68],KPH.map((x,i)=>[i+1,esc(x[0]),esc(x[1])]))+T(H,W,C(KPI))+'<h2>Raportet dhe mbledhjet</h2>'+T(H,W,C(KPP))+'<h2>Detyrat e CSIRT-it sektorial në krizë</h2>'+T(H,W,C(KPC.concat(KPO)))+'</div><div class="pf">'+$('upd').textContent+' · '+esc(location.href.split(/[?#]/)[0]+'#incidenti/krize/nivelet')+'</div></div>'}
 
 /* ---------- skeda Trajnime dhe mjete ---------- */
 /* Urdhri 181/2025; Urdhri 458/2024, Aneksi 2; plani SOC dhe Red Team. '?' para një id: lidhje e propozuar */
@@ -2397,12 +2503,13 @@ SA.concat(SB).forEach(s=>SLUG[s.id]=slug(s.lab));
 const UNSLUG=Object.fromEntries(Object.entries(SLUG).map(([k,v])=>[v,k]));
 UNSLUG['pa-csirt']='p6';UNSLUG['sherb-e-besuara-prodhimi']=SX.pr.id;
 function hashNow(){if(sel){const t=$('dc').querySelector('[data-tab="'+dTab+'"]');return 'njesia/'+SLUG[sel]+(dTab&&t?'/'+slug(t.textContent):'')}
- return mode==='inc'?'incidenti':mode==='cri'?'incidenti/krize':mode==='sk'?'incidenti/skema'+(skSel==='r0'?'':'/'+skSel):mode==='pb'?'playbooks':mode==='lig'?(lgS==='nen'&&lgA?'neni/'+lgA.replace('/','-'):'baza-ligjore/'+LGS.find(s=>s[0]===lgS)[2]):mode==='trm'?TRK[trG][0]+(trS?'/'+trS:''):mode==='rap'?'raportimi/'+RPK[rpA][0]:mode==='sek'?'sektoret'+({anx:'/anekset',vkm:'/projekt-vkm'}[seV]||''):mode==='kls'?'klasifikimi'+(klU===-1?'':klU===-2?'/pasqyra'+(klV==='str'?'/struktura':''):'/'+klG()[klU].sl+(klS===klG()[klU].S[0]?'':'/'+klS.sl)):mode==='mat'?'maturiteti'+(mtV==='k'?(mtF?'/'+mtF.toLowerCase():''):'/'+MTK.find(k=>k[0]===mtV)[1]):mode==='rrg'?rrHash():''}
+ return mode==='inc'?'incidenti':mode==='cri'?'incidenti/krize':mode==='krp'?'incidenti/krize/'+KPS.find(x=>x[0]===kpS)[2]:mode==='sk'?'incidenti/skema'+(skSel==='r0'?'':'/'+skSel):mode==='pb'?'playbooks':mode==='lig'?(lgS==='nen'&&lgA?'neni/'+lgA.replace('/','-'):'baza-ligjore/'+LGS.find(s=>s[0]===lgS)[2]):mode==='trm'?TRK[trG][0]+(trS?'/'+trS:''):mode==='rap'?'raportimi/'+RPK[rpA][0]:mode==='sek'?'sektoret'+({anx:'/anekset',vkm:'/projekt-vkm'}[seV]||''):mode==='kls'?'klasifikimi'+(klU===-1?'':klU===-2?'/pasqyra'+(klV==='str'?'/struktura':''):'/'+klG()[klU].sl+(klS===klG()[klU].S[0]?'':'/'+klS.sl)):mode==='mat'?'maturiteti'+(mtV==='k'?(mtF?'/'+mtF.toLowerCase():''):'/'+MTK.find(k=>k[0]===mtV)[1]):mode==='rrg'?rrHash():''}
 /* fundi i faqes shpjegon skedën e hapur: çfarë tregon, burimi dhe statusi. Struktura mban tekstin e vet */
 const FT0=['ftl','fts','ftw','ftn'].map(i=>$(i).innerHTML),L25='Ligji 25/2024 · ndr. 147/2026';
 function ftSet(){const n=g=>TRI.filter(x=>x.g===g||x.c===g).length,inc=scen()==='inc',
   X={inc:['Incidenti','rruga e një incidenti, nga zbulimi te operatori deri te mësimet e nxjerra','Urdhrat 299/2024 dhe 458/2024'],
    cri:['Kriza','si arrin kërcënimi te Kryeministri, si shpallet kriza dhe kush vepron','Ligji 25/2024, nenet 28 dhe 29'],
+   krp:['Procedura e krizës',{niv:'gjendjet e alarmit kibernetik dhe treguesit për secilin nivel',hap:'hapat nga njoftimi për incidentin deri te shpallja e gjendjes së krizës',rap:'raportet dhe mbledhjet para, gjatë dhe pas krizës',det:'çfarë bën CSIRT-i sektorial në një krizë kibernetike'}[kpS],'VKM 814/2025'],
    sk:inc?['Skema','hapat e menaxhimit të incidentit, kush vepron dhe baza ligjore e çdo hapi','Urdhri 458/2024, Aneksi 1']:['Skema','hapat e krizës kibernetike, kush vepron dhe baza ligjore e çdo hapi','Ligji 25/2024, nenet 28 dhe 29'],
    pb:['Playbooks','çfarë bën çdo CSIRT sipas llojit të incidentit: 12 kategori, 11 faza, 3 role','Urdhri 458/2024, Aneksi 3'],
    lig:{akt:['Aktet','çfarë rregullon çdo akt, drejtoria përgjegjëse dhe statusi i tij',L25,FT0[2]],nen:['Nenet','detyrat dhe përgjegjësitë sipas neneve të ligjit',L25],afa:['Afatet','sa kohë ka secili për të raportuar, njoftuar dhe përditësuar','Ligji 25/2024 dhe aktet zbatuese'],gjo:['Gjobat','kundërvajtjet administrative dhe gjobat përkatëse','Ligji 25/2024, nenet 44 dhe 45']}[lgS],
@@ -2418,7 +2525,7 @@ const toWork=()=>{if(wide.matches)scrollTo({top:$('work').getBoundingClientRect(
 function route(h){try{h=decodeURIComponent(h)}catch(_){}const[a,b,c]=h.replace(/^#/,'').toLowerCase().split('/');
  if(a==='njesia'&&UNSLUG[b]){setMode('net');openN(UNSLUG[b],c);toWork()}
  else if(a==='neni'&&b&&NEN[b.replace('-','/')]){lgS='nen';lgN='all';lgA=b.replace('-','/');setMode('lig');const d=$('lgv').querySelector('[data-nen="'+lgA+'"]');requestAnimationFrame(()=>d.scrollIntoView({block:'start'}))}
- else if(a==='incidenti'){if(b==='skema'&&FCI[c]){skTrail=[];skSel=c}setMode(b==='skema'?'sk':b==='krize'?'cri':'inc');if(mode==='sk')skScroll()}
+ else if(a==='incidenti'){if(b==='skema'&&FCI[c]){skTrail=[];skSel=c}const ks=b==='krize'&&KPS.find(x=>x[2]===c);if(ks)kpS=ks[0];setMode(b==='skema'?'sk':ks?'krp':b==='krize'?'cri':'inc');if(mode==='sk')skScroll()}
  else if(a==='baza-ligjore'||a==='ligji'){lgS=(LGS.find(s=>s[2]===b)||LGS[0])[0];lgA=null;setMode('lig')}
  else if(a==='sektoret'){seV={anekset:'anx','projekt-vkm':'vkm'}[b]||'str';setMode('sek')}
  else if(a==='maturiteti'||a==='kerkesat'){const k=MTK.find(k=>k[1]===b);if(MTX[b])mtGo(b);else{mtV=k?k[0]:'k';mtF=/^[ohtp]$/.test(b||'')?b.toUpperCase():'';setMode('mat')}}
@@ -2446,7 +2553,7 @@ function sheet(id){const d=D[id],t=TOP[id],s=d||t?null:(id[0]==='a'?SA:SB)[+id.s
   '<div class="pl"><h2>Baza ligjore</h2><div class="pc">'+law.map(x=>'<p class="w"><b>'+E(lab0(x[0]))+'</b>'+E(x[1])+'</p>').join('')+'<p class="w"><b>Aktet</b>'+E(acts.join('; '))+'</p></div></div>'+
   '<div class="pf">'+(d?'Ndarja e detyrave sipas drejtorive: propozim · ':'')+$('upd').textContent+' · '+E(location.href.split(/[?#]/)[0]+'#njesia/'+SLUG[id])+'</div>'}
 let ttl0='';
-function prepPrint(){const p=$('prt');if(mode==='rrg'){p.innerHTML=rrSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - '+rrTtl();document.body.classList.add('prn');return}if(mode==='mat'){p.innerHTML=mtSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - '+(mtV==='k'?'Kërkesat për CSIRT-et':(mtV==='v'?'Vetëvlerësimi':'Plani i përmirësimit')+(mtD.cs?' - '+((SEU.find(u=>u[0]===mtD.cs)||[0,mtD.cs])[1]):''));document.body.classList.add('prn');return}if(mode==='kls'){p.innerHTML=klSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - Klasifikimi'+(klU===-1?'':klU===-2?' - Pasqyra':' - '+klG()[klU].m);document.body.classList.add('prn');return}if(mode==='sek'){p.innerHTML=seSheet();p.style.setProperty('--fs','11.5px');ttl0=document.title;document.title='AKSK - '+(seV==='vkm'?'Sektorët sipas projekt-VKM-së':'Sektorët dhe adresat');document.body.classList.add('prn');return}if(mode==='rap'){p.innerHTML=rpSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - '+RPK[rpA][1]+' - '+RPK[rpA][2];document.body.classList.add('prn');return}if(mode==='trm'){p.innerHTML=trSheet();p.style.setProperty('--fs','11.5px');ttl0=document.title;document.title='AKSK - Trajnime dhe mjete';document.body.classList.add('prn');return}if(!sel)return;p.innerHTML=sheet(sel);p.classList.add('meas');let f=10.5*4/3;const max=277*96/25.4;p.style.setProperty('--fs',f+'px');while(p.offsetHeight>max&&f>7*4/3){f-=.2;p.style.setProperty('--fs',f.toFixed(2)+'px')}if(p.offsetHeight>max)p.style.setProperty('--fs',(8.5*4/3).toFixed(2)+'px');p.classList.remove('meas');
+function prepPrint(){const p=$('prt');if(mode==='krp'){p.innerHTML=kpSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - Procedura e krizës kibernetike';document.body.classList.add('prn');return}if(mode==='rrg'){p.innerHTML=rrSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - '+rrTtl();document.body.classList.add('prn');return}if(mode==='mat'){p.innerHTML=mtSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - '+(mtV==='k'?'Kërkesat për CSIRT-et':(mtV==='v'?'Vetëvlerësimi':'Plani i përmirësimit')+(mtD.cs?' - '+((SEU.find(u=>u[0]===mtD.cs)||[0,mtD.cs])[1]):''));document.body.classList.add('prn');return}if(mode==='kls'){p.innerHTML=klSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - Klasifikimi'+(klU===-1?'':klU===-2?' - Pasqyra':' - '+klG()[klU].m);document.body.classList.add('prn');return}if(mode==='sek'){p.innerHTML=seSheet();p.style.setProperty('--fs','11.5px');ttl0=document.title;document.title='AKSK - '+(seV==='vkm'?'Sektorët sipas projekt-VKM-së':'Sektorët dhe adresat');document.body.classList.add('prn');return}if(mode==='rap'){p.innerHTML=rpSheet();p.style.setProperty('--fs','12px');ttl0=document.title;document.title='AKSK - '+RPK[rpA][1]+' - '+RPK[rpA][2];document.body.classList.add('prn');return}if(mode==='trm'){p.innerHTML=trSheet();p.style.setProperty('--fs','11.5px');ttl0=document.title;document.title='AKSK - Trajnime dhe mjete';document.body.classList.add('prn');return}if(!sel)return;p.innerHTML=sheet(sel);p.classList.add('meas');let f=10.5*4/3;const max=277*96/25.4;p.style.setProperty('--fs',f+'px');while(p.offsetHeight>max&&f>7*4/3){f-=.2;p.style.setProperty('--fs',f.toFixed(2)+'px')}if(p.offsetHeight>max)p.style.setProperty('--fs',(8.5*4/3).toFixed(2)+'px');p.classList.remove('meas');
  ttl0=document.title;document.title='AKSK - '+(D[sel]?D[sel].full:TOP[sel]?TOP[sel].t:(sel[0]==='a'?SA:SB)[+sel.slice(1)].lab);document.body.classList.add('prn')}
 addEventListener('beforeprint',prepPrint);
 addEventListener('afterprint',()=>{document.body.classList.remove('prn');if(ttl0)document.title=ttl0});
@@ -2482,6 +2589,7 @@ document.addEventListener('keydown',e=>{
  if(isPres()&&/^[1-9]$/.test(k)){goTab(['net','inc','pb','lig','trm','rap','sek','kls','mat'][+k-1]);return}
  if(isPres()&&k==='0'&&RR){goTab('rrg');return}
  if(mode==='rrg'&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();rrMove(k==='ArrowRight'?1:-1);return}
+ if(mode==='krp'&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();const i=KPS.findIndex(x=>x[0]===kpS),n=KPS.length;kpGo(KPS[(i+(k==='ArrowRight'?1:n-1))%n][0]);return}
  if(mode==='kls'&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();klMove(k==='ArrowRight'?1:-1);return}
  if(mode==='trm'&&(k==='ArrowRight'||k==='ArrowLeft')){e.preventDefault();trMove(k==='ArrowRight'?1:-1);return}
  if(mode!=='pb'&&!$('console').hidden){if(k==='+'||k==='=')zoomBy(1.35);else if(k==='-')zoomBy(1/1.35);else if(k==='0')fit(600)}});
