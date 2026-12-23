@@ -75,6 +75,7 @@ button:focus-visible,input:focus-visible,[tabindex]:focus-visible,summary:focus-
 @keyframes fadein{from{opacity:0}}
 .w{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;transition:opacity .25s}
 .w.o{stroke:var(--org)}.w.b{stroke:var(--blu)}.w.k{stroke:var(--ink);stroke-width:2}
+.w.jn{stroke:#5fd096;stroke-width:2.5}.jt{fill:#5fd096;transition:opacity .25s}
 .w.bt{stroke:var(--blu);stroke-width:2.5}
 .w.r{stroke:var(--red);stroke-width:2.5;stroke-dasharray:3 6}
 .w.g{stroke:var(--grey);stroke-width:2.5;stroke-dasharray:7 6}
@@ -946,6 +947,7 @@ try{var nv=performance.getEntriesByType('navigation')[0],hs=location.hash;if(mat
         <span><i style="width:26px;height:4px;background:var(--blu);border-radius:2px"></i>Operacionet dhe CSIRT-et sektoriale</span>
         <span><i style="width:26px;border-top:3px dotted var(--red)"></i>E kuqe: CSIRT-i Kombëtar dhe raportimi drejt tij</span>
         <span><i style="width:26px;border-top:3px dashed var(--grey)"></i>AKSHI dhe sektorët e bashkuar</span>
+        <span><i style="width:26px;height:3px;background:#5fd096;border-radius:2px"></i>E gjelbër: sektori i bashkuar dhe sektori i strukturës ku përfshihet</span>
         <span><i style="width:26px;border-top:3px dotted var(--grey)"></i>Pikë-pikë: bashkëpunim me institucione jashtë AKSK</span>
         <span><i style="width:26px;height:2px;background:var(--ink)"></i>Përshkallëzimi i krizës te Kryeministri</span>
         <span><i style="width:10px;height:10px;background:var(--grey)"></i>Operator IKI (CSIRT) · <i style="width:9px;height:9px;border-radius:50%;background:var(--grey)"></i> IRI (person)</span>
@@ -1236,10 +1238,12 @@ const OVN={cert:'Certifikimi & ligji',proj:'Projektet & strategjia',comp:'Përpu
 let yL=330,yR=330;
 DIRS.forEach(d=>{d.r=RAD[d.id]||30;const y=d.s==='L'?yL:yR;d.x=d.s==='L'?LX:RX;d.y=y;d.f=d.r+28;d.end=y+d.f+(d.u.length-1)*24;d.lawY=d.end+28;const nx=d.lawY+82;if(d.s==='L')yL=nx;else yR=nx});
 const D=Object.fromEntries(DIRS.map(d=>[d.id,d]));
-const REPY=268,BUSY=1272,BAX=1530,NAX=1572,OPXA=1860,RAX=1900,BBX=1960,NBX=2002,OPXB=2290,RBX=2330;
+const REPY=268,BUSY=1272,BAX=1530,NAX=1572,OPXA=1860,RAX=1900,BBX=2000,NBX=2042,OPXB=2330,RBX=2370;
 const AK={x:BBX,y:480},GB={x:2256,y:126},PG={x:BBX,y:660},PO={x:1640,y:126},PR={x:1948,y:126};
 SA.forEach((s,i)=>{s.x=NAX;s.y=352+i*84+(s.h?80:0);s.opx=OPXA;s.rx=RAX});
-let pj=0;SB.forEach((s,i)=>{s.x=NBX;s.y=s.ak?AK.y+80:PG.y+66+(pj++)*56;s.opx=OPXB;s.rx=RBX});
+/* sektorët e bashkuar renditen si sektorët e strukturës ku përfshihen; çdo lidhje ka korsinë e vet */
+const PJ9=P6R.slice().sort((a,b)=>SA.indexOf(UJ(a))-SA.indexOf(UJ(b))),JL=[...new Set(PJ9.map(s=>s.pa))],JX=1822;
+SB.forEach(s=>{s.x=NBX;s.y=s.ak?AK.y+80:PG.y+66+PJ9.indexOf(s)*56;s.opx=OPXB;s.rx=RBX});
 const NODE={dp:{x:700,y:190},base:{x:460,y:90},coord:{x:940,y:90},ce:{x:880,y:190},km:{x:1250,y:190},min:{x:BAX+40,y:MINR[0].y-52},akshi:AK,gbi:GB,p6:PG,pol:PO,prt:PR};
 DIRS.forEach(d=>NODE[d.id]={x:d.x,y:d.y});
 SA.concat(SB).forEach(s=>NODE[s.id]={x:s.x,y:s.y});
@@ -1255,6 +1259,7 @@ const toSoc=[[RX,REPY],[RX,socTop]];
 const P={
  opsec:s=>[[s.opx-16,s.y],[s.x+20,s.y]],
  opsoc:s=>[[s.opx-16,s.y],[s.rx,s.y],[s.rx,REPY],...toSoc],
+ join:s=>{const u=UJ(s),x=1964-JL.indexOf(s.pa)*8.5,y=u.y+19;return[[s.x-20,s.y],[x,s.y],[x,y],[JX,y],[JX,u.y+7]]},
  kssec:s=>[[RX,D.ks.end],[RX,BUSY],[BAX,BUSY],[BAX,s.y],[s.x-20,s.y]],
  secsoc:s=>s.id[0]==='a'?[[s.x-20,s.y],[BAX,s.y],[BAX,BUSY],[RX,BUSY],[RX,D.ks.y],[TRr,D.ks.y],[TRr,D.soc.y],[RX-D.soc.r,D.soc.y]]:[[s.x+20,s.y],[s.rx,s.y],[s.rx,REPY],...toSoc],
  socsec:s=>rev(P.secsoc(s)),
@@ -1274,7 +1279,7 @@ const FLOW={
 function BOX(k){
  if(D[k]){const d=D[k];return d.s==='L'?[d.x-380,d.y-50,d.x+d.r+12,d.lawY+8]:[d.x-d.r-12,d.y-50,d.x+400,d.lawY+8]}
  if(/^[ab]\d/.test(k)){const s=(k[0]==='a'?SA:SB)[+k.slice(1)];return[s.x-60,s.y-36,s.rx+24,s.y+28]}
- return{dp:[590,30,810,262],base:[250,60,490,115],coord:[905,55,1310,125],ce:[855,168,1040,212],km:[1190,165,1310,255],min:[1520,MINR[0].y-80,1990,MINR[0].y-30],akshi:[1930,450,2290,512],p6:[1930,630,2290,692],gbi:[2140,96,2372,194],pol:[1570,96,1710,194],prt:[1800,96,2096,194]}[k]||null}
+ return{dp:[590,30,810,262],base:[250,60,490,115],coord:[905,55,1310,125],ce:[855,168,1040,212],km:[1190,165,1310,255],min:[1520,MINR[0].y-80,1990,MINR[0].y-30],akshi:[1970,450,2330,512],p6:[1970,630,2330,692],gbi:[2140,96,2372,194],pol:[1570,96,1710,194],prt:[1800,96,2096,194]}[k]||null}
 
 /* ---------- drawing ---------- */
 const hc=s=>s==='L'?'var(--org)':'var(--blu)';
@@ -1304,9 +1309,9 @@ function draw(){
  /* branches */
  DIRS.forEach(d=>{s+=wire(d.s==='L'?'o':'b',d.id,branch(d),22)});
  /* buses and the reporting line */
- const lastA=SA[SA.length-1].y,lastB=SB[SB.length-1].y;
+ const lastA=SA[SA.length-1].y,lastB=Math.max(...SB.map(s=>s.y));
  s+=wire('b','busA',[[RX,D.ks.end],[RX,BUSY],[BAX,BUSY],[BAX,SA[0].y]],22);
- s+='<path class="w g" data-n="busC" d="M'+AK.x+' '+(AK.y+26)+' V'+GOV.y+'"/><path class="w g" data-n="busD" style="stroke-dasharray:2 7" d="M'+PG.x+' '+(PG.y+22)+' V'+P6R[P6R.length-1].y+'"/>';
+ s+='<path class="w g" data-n="busC" d="M'+AK.x+' '+(AK.y+26)+' V'+GOV.y+'"/><path class="w g" data-n="busD" style="stroke-dasharray:2 7" d="M'+PG.x+' '+(PG.y+22)+' V'+lastB+'"/>';
  s+='<path class="gl r" data-n="rep" d="'+rp([[RBX,lastB],[RBX,REPY],[RX,REPY],[RX,socTop]])+'"/>';
  s+='<path class="w r" data-n="rep" d="M'+RAX+' '+lastA+' V'+REPY+'"/><path class="w r" data-n="rep" d="'+rp([[RBX,lastB],[RBX,REPY],[RX,REPY],[RX,socTop]])+'"/>';
  s+=txt(2010,258,'Raportimi te CSIRT-i Kombëtar · 4 orë (neni 23.3)','sub dt',null,'rep')+txt(2010,256,'Raportimi · 4 orë','ovs ov r',null,'rep');
@@ -1317,6 +1322,8 @@ function draw(){
  s+=ring('akshi',AK.x,AK.y,26,'var(--grey)',1,'server','AKSHI, operatori qeveritar');
  s+=txt(PG.x+38,PG.y-4,'SEKTORËT E BASHKUAR','ttl k dt',null,'p6')+txt(PG.x+38,PG.y+14,P6R.length+' sektorë · Anekset I dhe II','sub dt',null,'p6')+txt(PG.x+38,PG.y+10,'Të bashkuar · '+P6R.length,'ovh ov g',null,'p6');
  s+=ring('p6',PG.x,PG.y,22,'var(--grey)',1,'link','Sektorët e bashkuar');
+ /* lidhjet e sektorëve të bashkuar me sektorët e strukturës */
+ PJ9.forEach(t=>{s+='<path class="w jn" data-n="'+t.id+'" d="'+rp(P.join(t),9)+'"/><path class="jt" data-n="'+t.id+'" d="M'+JX+' '+(UJ(t).y+1)+' l-5.5 9 h11 z"/>'});
  /* sector rows */
  const row=(t,A)=>{const k=t.id,col=A?'var(--blu)':'var(--grey)';
   s+=A?'<path class="w bt" data-n="'+k+'" d="M'+BAX+' '+t.y+' H'+(t.x-20)+'"/>':'<path class="w g" data-n="'+k+'"'+(t.pa?' style="stroke-dasharray:2 7"':'')+' d="M'+BBX+' '+t.y+' H'+(t.x-20)+'"/>';
@@ -1424,7 +1431,7 @@ function rel(id){
  if(id==='dp')return null;
  if(id==='ks')return['ks','busA','p6','busD',...allA,...P6R.map(s=>s.id)];
  if(id==='soc')return['soc','rep','busA','busC','busD','akshi','p6',...allA,...allB];
- if(id==='p6')return['p6','busD',...P6R.map(s=>s.id),'rep','soc'];
+ if(id==='p6')return['p6','busD',...P6R.map(s=>s.id),...JL.map(SI),'rep','soc'];
  if(id==='min')return['min','coord',...MINR.map(s=>s.id)];
  if(id==='akshi')return['akshi','busC',GOV.id,'rep','soc'];
  if(id==='gbi')return['gbi','cpart','coord','an','soc','dp'];
