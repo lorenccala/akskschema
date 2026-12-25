@@ -7682,7 +7682,7 @@ function mtSheet(){const E=x=>esc(x).replace(/\n/g,'<br>'),C=w=>'<colgroup>'+w.m
   (mtV==='v'?'<h2>Përmbledhje</h2><table>'+C([40,20,20,20])+H(['Parametri','Të vlerësuara','Mesatarja','Nën synim'])+G.map(g=>'<tr><td>'+g+' · '+MTP[g][0]+'</td><td>'+mtDone(mtOf(g))+' nga '+mtOf(g).length+'</td><td>'+mtN(mtAvg(mtOf(g)))+'</td><td>'+L.filter(x=>x.g===g).length+'</td></tr>').join('')+'</table>'+G.map(g=>'<h2>'+g+' · '+MTP[g][0]+'</h2><table>'+C([8,37,20,35])+H(['Nr','Parametri','Niveli','Prova'])+mtOf(g).map(x=>'<tr><td>'+x.n+'</td><td>'+E(x.t)+'</td><td'+(mtHas(x.id)&&mtL(x.id)<mtD.tg?' class="lo"':'')+'>'+lv(mtL(x.id))+'</td><td>'+E(mtR(x.id).p||'')+'</td></tr>').join('')+'</table>').join(''):'')+pl+'</div>'+ft+'</div>'}
 
 /* ---------- skeda Rregullorja: detyrat sipas rolit, rrjedhat, nenet, kalendari ---------- */
-const RRL=true,RRK=[['d','detyrat','Detyrat e mia'],['r','rrjedhat','Rrjedhat e punës'],['n','nenet','Nenet'],['k','kalendari','Kalendari']],RRM=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
+const RRL=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname),RRK=[['d','detyrat','Detyrat e mia'],['r','rrjedhat','Rrjedhat e punës'],['n','nenet','Nenet'],['k','kalendari','Kalendari']],RRM=['Janar','Shkurt','Mars','Prill','Maj','Qershor','Korrik','Gusht','Shtator','Tetor','Nëntor','Dhjetor'];
 let EM=null,emH=false,emO=0,emV='e';
 let RR=null,rrV='d',rrR='d',rrF=1,rrS=0,rrC=0,rrQ='',rrH='';
 /* nenet që lidhen me një skedë tjetër të aplikacionit */
@@ -7784,8 +7784,8 @@ function rrSheet(){const E=x=>rrT(x,1),C=w=>'<colgroup>'+w.map(x=>'<col style="w
  else h=hd('Kalendari i detyrave',sub)+T([17,43,24,16],['Kur','Detyra','Kush','Baza'],RR.cal.map(c=>c.slice(0,4).map(E)));
  return '<div class="rrprt"><div class="rpz">'+h+'</div><div class="pf">'+$('upd').textContent+'</div></div>'}
 const rrTtl=()=>rrV==='d'?'Detyrat - '+rrRo(rrR)[2]:rrV==='r'?(RR.fl[rrF-1].k||'Rrjedha '+rrF):rrV==='n'?(rrQ?'Nenet':'Kreu '+RR.ch[rrC].n):'Kalendari i detyrave';
-if(RRL)new Promise(r=>r({ok:true,json:()=>JSON.parse(document.getElementById('data-emertimi').textContent)})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{EM=d;document.querySelectorAll('[data-mode=emr],[data-pm=emr]').forEach(b=>{b.hidden=false;b.innerHTML='<b>'+esc(d.t)+'</b><span>'+esc(d.tag)+'</span>'});if(emH){emH=false;setMode('emr')}else if(mode==='pan')renderPN()}).catch(()=>{});
-if(RRL)new Promise(r=>r({ok:true,json:()=>JSON.parse(document.getElementById('data-rregullorja').textContent)})).then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RR=d;document.querySelectorAll('[data-mode=rrg],[data-pm=rrg]').forEach(b=>{b.hidden=false;b.innerHTML='<b>'+esc(d.t)+'</b><span>'+esc(d.st)+'</span>'});if(rrH){const h=rrH;rrH='';route(h)}else if(mode!=='net'||isPres())showStep()}).catch(()=>{});
+if(RRL)fetch('emertimi.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{EM=d;document.querySelectorAll('[data-mode=emr],[data-pm=emr]').forEach(b=>{b.hidden=false;b.innerHTML='<b>'+esc(d.t)+'</b><span>'+esc(d.tag)+'</span>'});if(emH){emH=false;setMode('emr')}else if(mode==='pan')renderPN()}).catch(()=>{});
+if(RRL)fetch('rregullorja.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{RR=d;document.querySelectorAll('[data-mode=rrg],[data-pm=rrg]').forEach(b=>{b.hidden=false;b.innerHTML='<b>'+esc(d.t)+'</b><span>'+esc(d.st)+'</span>'});if(rrH){const h=rrH;rrH='';route(h)}else if(mode!=='net'||isPres())showStep()}).catch(()=>{});
 
 const SLUG={cert:'certifikimi',proj:'projektet',comp:'perputhshmeria',stat:'statistika',fin:'financa',soc:'soc-csirt',an:'analiza',tik:'tik',ks:'koordinimi-sektorial',dp:'drejtori-i-pergjithshem',coord:'koordinatori',base:'baza-ligjore',ce:'cert',km:'kryeministri',pol:'policia',prt:'partneret',min:'ministrite',akshi:'akshi',gbi:'grupi-inteligjenca'};
 SA.concat(SB).forEach(s=>SLUG[s.id]=slug(s.lab));
